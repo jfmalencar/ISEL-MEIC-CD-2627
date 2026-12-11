@@ -1,0 +1,35 @@
+// Contrato do agendador (enunciado do TP2, secção 3.2), sem alterações nas operações nem nas mensagens.
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "cron.grpc";
+
+package cron;
+
+service Scheduler {
+  rpc RegisterTask (TaskDef) returns (TaskId);                // unária
+  rpc TriggerNow (TaskId) returns (ExecId);                   // unária
+  rpc ListTasks (Empty) returns (stream TaskDef);             // stream de servidor, termina
+  rpc ListExecutions (TaskId) returns (stream Execution);     // stream de servidor, termina
+  rpc WatchExecutions (Empty) returns (stream Execution);     // stream de servidor, fica aberto
+}
+
+message TaskDef {
+  string id = 1;                    // atribuído pelo agendador; vazio no pedido de registo
+  string type = 2;                  // report, archive, checksum
+  int32 interval_seconds = 3;
+  string input_dir = 4;             // ex.: input/sales (relativo a /data)
+}
+
+message Execution {
+  string exec_id = 1;               // taskId-scheduledTime (ex.: s1-1-1761566435)
+  string task_id = 2;
+  int64 scheduled_time = 3;         // segundos desde a epoch
+  string state = 4;                 // DISPATCHED, DONE, FAILED
+  string result_path = 5;           // preenchido em DONE
+  string error = 6;                 // preenchido em FAILED
+}
+
+message TaskId { string id = 1; }
+message ExecId { string id = 1; }
+message Empty {}
