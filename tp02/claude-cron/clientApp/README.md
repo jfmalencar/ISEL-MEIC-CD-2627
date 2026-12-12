@@ -39,4 +39,4 @@ Na fase 3 pode ligar-se a qualquer réplica do agendador, indicando o respetivo 
 java -jar build/libs/clientApp-1.0-jar-with-dependencies.jar [host] [porto]     # por omissão: localhost 9000
 ```
 
-Exemplos de `input_dir` (relativos a `/data`): `input/sales` para `report`, `input/documents` para `archive` e `checksum`.
+O `input_dir` tem de ser relativo a `/data` e estar dentro de `input/`: `input/sales` para `report`, `input/documents` para `archive` e `checksum`. O agendador rejeita outros caminhos (por exemplo `C:\...`) com `INVALID_ARGUMENT`.

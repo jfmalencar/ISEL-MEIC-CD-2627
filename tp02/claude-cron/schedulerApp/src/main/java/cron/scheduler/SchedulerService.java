@@ -1,5 +1,6 @@
 package cron.scheduler;
 
+import cron.common.InputDirs;
 import cron.common.TaskTypes;
 import cron.grpc.Empty;
 import cron.grpc.ExecId;
@@ -22,6 +23,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Implementação do contrato gRPC (enunciado 3.2).
+ * O RegisterTask valida o tipo, o intervalo e o input_dir (só input/..., ver InputDirs).
  *
  * Os handlers correm nas threads do gRPC, mas tudo o que lê ou altera o estado é executado na thread de estado
  * (onState), tal como os ticks. Assim não há corridas entre pedidos, ticks e resultados.
@@ -59,12 +61,14 @@ public final class SchedulerService extends SchedulerGrpc.SchedulerImplBase {
             if (req.getIntervalSeconds() <= 0) {
                 throw invalid("interval_seconds tem de ser > 0");
             }
-            if (req.getInputDir().isBlank()) {
-                throw invalid("input_dir em falta");
+            // só caminhos relativos dentro de input/ (ex.: input/sales): ver InputDirs
+            String inputProblem = InputDirs.problem(req.getInputDir());
+            if (inputProblem != null) {
+                throw invalid(inputProblem);
             }
             String id = replicaName + "-" + nextTaskNumber.getAndIncrement();
             SchedulerState.TaskDefinition def = new SchedulerState.TaskDefinition(
-                    id, req.getType(), req.getIntervalSeconds(), req.getInputDir());
+                    id, req.getType(), req.getIntervalSeconds(), InputDirs.normalize(req.getInputDir()));
             long t0 = Ticker.nowSeconds();   // t0 fixado uma única vez, por quem recebe o pedido
             onState(() -> log.submit(new SchedulerState.Register(def, t0)))
                     .get(STATE_TIMEOUT_S, TimeUnit.SECONDS);

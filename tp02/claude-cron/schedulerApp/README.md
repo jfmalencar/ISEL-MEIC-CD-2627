@@ -47,7 +47,7 @@ aplicadas, sem alterar o resto do código.
 | `Ticker.java` | Ciclo de disparo (enunciado 2.2, a partir do `SchedulerMock`). A cada segundo, para cada ocorrência em atraso: publica o job, espera a confirmação do broker e só depois submete `Dispatched`. Se a publicação falhar, as ocorrências seguintes dessa tarefa esperam pelo próximo tick, por ordem. `triggerNow` faz o mesmo com hora planeada = agora e sem mexer no `k`. O conjunto `inFlight` impede publicar duas vezes a mesma ocorrência enquanto o `Dispatched` não é aplicado (relevante na fase 3); `setEnabled` liga e desliga o disparo (fase 3: só o líder dispara). |
 | `JobPublisher.java` | Publica o job no exchange `jobs` com routing key = tipo, em mensagem persistente, e espera a confirmação do broker (publisher confirms). Usa `waitForConfirms` e não `waitForConfirmsOrDie`, que fecharia o canal à primeira falha. |
 | `ResultConsumer.java` | Consome a fila `results` com ack manual. Por cada mensagem: converte-a numa operação `Finished`, entrega-a à thread de estado, espera que seja aplicada e só depois faz o ack. Mensagens malformadas são descartadas (nack sem reposição); falhas a aplicar repõem a mensagem na fila. `start`/`stop` ligam e desligam o consumo (fase 3: só o líder consome). |
-| `SchedulerService.java` | Implementação das 5 operações gRPC. Valida o `RegisterTask` (tipo válido, intervalo > 0, `input_dir` preenchido), gera o id `nomeDaRéplica-contador` (ex.: `s1-3`) e fixa o `t0`. Entrega todo o acesso ao estado à thread de estado. Os erros seguem `Status` (CD-04.2 p19): `INVALID_ARGUMENT`, `NOT_FOUND` para tarefas inexistentes, `UNAVAILABLE` se o RabbitMQ falhar. |
+| `SchedulerService.java` | Implementação das 5 operações gRPC. Valida o `RegisterTask` (tipo válido, intervalo > 0, `input_dir` só da forma `input/...`, ver `InputDirs` no cronCommon), gera o id `nomeDaRéplica-contador` (ex.: `s1-3`) e fixa o `t0`. Entrega todo o acesso ao estado à thread de estado. Os erros seguem `Status` (CD-04.2 p19): `INVALID_ARGUMENT`, `NOT_FOUND` para tarefas inexistentes, `UNAVAILABLE` se o RabbitMQ falhar. |
 | `ExecutionWatchers.java` | Clientes ligados ao `WatchExecutions`. Recebe do estado cada mudança de execução e envia-a a todos (sempre a partir da thread de estado, porque um `StreamObserver` não pode ser usado por várias threads ao mesmo tempo). Remove os clientes que cancelam. |
 | `Protos.java` | Converte o estado interno nas mensagens do contrato (`TaskDef`, `Execution`). |
 | `src/test/java/.../SchedulerStateCheck.java` | Verificação do `SchedulerState` sem bibliotecas (34 verificações): exemplo da secção 2.2 do enunciado, tick atrasado, `TriggerNow` sem mexer no `k`, operações repetidas, resultados de execuções desconhecidas, duas réplicas com as mesmas operações a ficarem iguais. |
@@ -58,7 +58,7 @@ aplicadas, sem alterar o resto do código.
 
 | Situação | Sequência |
 |---|---|
-| RegisterTask | validar → id `s1-N`, `t0` = agora → `Register` na thread de estado → devolve o id |
+| RegisterTask | validar (o `input_dir` tem de ser `input/...`; caminhos do Windows ou absolutos dão `INVALID_ARGUMENT`) → id `s1-N`, `t0` = agora → `Register` na thread de estado → devolve o id |
 | Tick | `overdue(agora)` → por ocorrência: publicar job → confirmação → `Dispatched` (o `k` avança) → `WatchExecutions` recebe DISPATCHED |
 | TriggerNow | igual ao tick, com hora planeada = agora e `periodic = false` |
 | Resultado | ler JSON → `Finished` aplicado na thread de estado → ack → `WatchExecutions` recebe DONE/FAILED |

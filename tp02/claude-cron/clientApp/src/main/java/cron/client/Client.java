@@ -63,7 +63,7 @@ public final class Client {
     private static void registerTask(SchedulerGrpc.SchedulerBlockingStub stub, Scanner in) {
         String type = read(in, "Tipo (report, archive, checksum)? ");
         int interval = readInt(in, "Intervalo em segundos? ");
-        String inputDir = read(in, "Diretoria de entrada (ex.: input/sales, input/documents)? ");
+        String inputDir = read(in, "Diretoria de entrada, relativa a /data (input/sales para report, input/documents para archive e checksum)? ");
         TaskId id = stub.registerTask(TaskDef.newBuilder()
                 .setType(type).setIntervalSeconds(interval).setInputDir(inputDir).build());
         System.out.println("Tarefa registada: " + id.getId());

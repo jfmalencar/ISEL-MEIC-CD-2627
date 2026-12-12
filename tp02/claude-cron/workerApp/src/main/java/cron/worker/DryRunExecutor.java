@@ -4,8 +4,8 @@ import cron.common.JobMessage;
 import cron.common.ResultMessage;
 
 /**
- * Fase 1 (enunciado 3.1): o worker não executa nada, só escreve o comando que executaria e espera
- * sleepSeconds para simular um job longo (útil para a demonstração da reentrega).
+ * Modo --dry-run (fase 1, enunciado 3.1): o worker não executa nada, só escreve o comando que executaria e espera
+ * --duration segundos para simular um job longo (útil para a demonstração da reentrega).
  * Publica DONE com result_path vazio, como no exemplo da secção 3.4.
  */
 public final class DryRunExecutor implements JobExecutor {

@@ -1,0 +1,132 @@
+> Task :cron.client.Client.main()
+Ligado ao agendador em localhost:9000
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+1
+Tipo (report, archive, checksum)? report
+Intervalo em segundos? 20
+Diretoria de entrada, relativa a /data (input/sales para report, input/documents para archive e checksum)? input/sales
+Tarefa registada: s1-1
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+4
+Id da tarefa? s1-1
+0 execu��o(�es).
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+4
+Id da tarefa? s1-1
+  s1-1-1797075361          DONE       planeada 11:36:01  resultado=results/s1-1/1797075361
+  s1-1-1797075381          DONE       planeada 11:36:21  resultado=results/s1-1/1797075381
+  s1-1-1797075401          DONE       planeada 11:36:41  resultado=results/s1-1/1797075401
+  s1-1-1797075421          DONE       planeada 11:37:01  resultado=results/s1-1/1797075421
+  s1-1-1797075441          DONE       planeada 11:37:21  resultado=results/s1-1/1797075441
+  s1-1-1797075461          DONE       planeada 11:37:41  resultado=results/s1-1/1797075461
+  s1-1-1797075481          DONE       planeada 11:38:01  resultado=results/s1-1/1797075481
+  s1-1-1797075501          DONE       planeada 11:38:21  resultado=results/s1-1/1797075501
+  s1-1-1797075521          DONE       planeada 11:38:41  resultado=results/s1-1/1797075521
+  s1-1-1797075541          DONE       planeada 11:39:01  resultado=results/s1-1/1797075541
+  s1-1-1797075561          DONE       planeada 11:39:21  resultado=results/s1-1/1797075561
+11 execu��o(�es).
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+1
+Tipo (report, archive, checksum)? archive
+Intervalo em segundos? 15
+Diretoria de entrada, relativa a /data (input/sales para report, input/documents para archive e checksum)? input/documents
+Tarefa registada: s1-2
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+4
+Id da tarefa? s1-2
+  s1-2-1797075632          DONE       planeada 11:40:32  resultado=results/s1-2/1797075632
+  s1-2-1797075647          DONE       planeada 11:40:47  resultado=results/s1-2/1797075647
+  s1-2-1797075662          DONE       planeada 11:41:02  resultado=results/s1-2/1797075662
+  s1-2-1797075677          DONE       planeada 11:41:17  resultado=results/s1-2/1797075677
+  s1-2-1797075692          DONE       planeada 11:41:32  resultado=results/s1-2/1797075692
+  s1-2-1797075707          DONE       planeada 11:41:47  resultado=results/s1-2/1797075707
+  s1-2-1797075722          DONE       planeada 11:42:02  resultado=results/s1-2/1797075722
+  s1-2-1797075737          DONE       planeada 11:42:17  resultado=results/s1-2/1797075737
+  s1-2-1797075752          DONE       planeada 11:42:32  resultado=results/s1-2/1797075752
+  s1-2-1797075767          DONE       planeada 11:42:47  resultado=results/s1-2/1797075767
+  s1-2-1797075782          DONE       planeada 11:43:02  resultado=results/s1-2/1797075782
+  s1-2-1797075797          DONE       planeada 11:43:17  resultado=results/s1-2/1797075797
+  s1-2-1797075812          DONE       planeada 11:43:32  resultado=results/s1-2/1797075812
+  s1-2-1797075827          DONE       planeada 11:43:47  resultado=results/s1-2/1797075827
+  s1-2-1797075842          DONE       planeada 11:44:02  resultado=results/s1-2/1797075842
+  s1-2-1797075857          DONE       planeada 11:44:17  resultado=results/s1-2/1797075857
+  s1-2-1797075872          DONE       planeada 11:44:32  resultado=results/s1-2/1797075872
+  s1-2-1797075887          DISPATCHED planeada 11:44:47
+18 execu��o(�es).
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+4
+Id da tarefa? s1-2
+  s1-2-1797075632          DONE       planeada 11:40:32  resultado=results/s1-2/1797075632
+  s1-2-1797075647          DONE       planeada 11:40:47  resultado=results/s1-2/1797075647
+  s1-2-1797075662          DONE       planeada 11:41:02  resultado=results/s1-2/1797075662
+  s1-2-1797075677          DONE       planeada 11:41:17  resultado=results/s1-2/1797075677
+  s1-2-1797075692          DONE       planeada 11:41:32  resultado=results/s1-2/1797075692
+  s1-2-1797075707          DONE       planeada 11:41:47  resultado=results/s1-2/1797075707
+  s1-2-1797075722          DONE       planeada 11:42:02  resultado=results/s1-2/1797075722
+  s1-2-1797075737          DONE       planeada 11:42:17  resultado=results/s1-2/1797075737
+  s1-2-1797075752          DONE       planeada 11:42:32  resultado=results/s1-2/1797075752
+  s1-2-1797075767          DONE       planeada 11:42:47  resultado=results/s1-2/1797075767
+  s1-2-1797075782          DONE       planeada 11:43:02  resultado=results/s1-2/1797075782
+  s1-2-1797075797          DONE       planeada 11:43:17  resultado=results/s1-2/1797075797
+  s1-2-1797075812          DONE       planeada 11:43:32  resultado=results/s1-2/1797075812
+  s1-2-1797075827          DONE       planeada 11:43:47  resultado=results/s1-2/1797075827
+  s1-2-1797075842          DONE       planeada 11:44:02  resultado=results/s1-2/1797075842
+  s1-2-1797075857          DONE       planeada 11:44:17  resultado=results/s1-2/1797075857
+  s1-2-1797075872          DONE       planeada 11:44:32  resultado=results/s1-2/1797075872
+  s1-2-1797075887          DONE       planeada 11:44:47  resultado=results/s1-2/1797075887
+  s1-2-1797075902          DONE       planeada 11:45:02  resultado=results/s1-2/1797075902
+  s1-2-1797075917          DONE       planeada 11:45:17  resultado=results/s1-2/1797075917
+  s1-2-1797075932          DONE       planeada 11:45:32  resultado=results/s1-2/1797075932
+  s1-2-1797075947          DONE       planeada 11:45:47  resultado=results/s1-2/1797075947
+22 execu��o(�es).
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+99

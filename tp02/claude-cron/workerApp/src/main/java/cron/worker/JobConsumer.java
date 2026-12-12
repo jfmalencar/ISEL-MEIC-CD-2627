@@ -28,6 +28,7 @@ public final class JobConsumer {
 
     private static final DateTimeFormatter HMS = DateTimeFormatter.ofPattern("HH:mm:ss");
     private static final long CONFIRM_TIMEOUT_MS = 5_000;
+    private static final long RETRY_PAUSE_MS = 2_000;
 
     private final String workerName;
     private final Channel jobs;        // consumo e acks (thread do consumidor)
@@ -80,6 +81,22 @@ public final class JobConsumer {
             System.err.printf("[%s] falha a publicar o estado de %s: %s; job reposto na fila%n",
                     workerName, job.execId(), e.getMessage());
             jobs.basicNack(deliveryTag, false, true);
+        } catch (RuntimeException e) {
+            // erro de infraestrutura (ex.: Docker inacessível): não é falha da tarefa, por isso não se publica FAILED.
+            // O job volta à fila para este ou outro worker. Uma exceção que saísse deste callback fazia o cliente
+            // RabbitMQ fechar o canal, e o worker deixava de receber jobs sem aviso.
+            System.err.printf("[%s] erro a executar %s: %s; job reposto na fila%n", workerName, job.execId(), e);
+            pauseBeforeRetry();
+            jobs.basicNack(deliveryTag, false, true);
+        }
+    }
+
+    /** Evita um ciclo apertado de reentregas quando o problema é deste worker (ex.: Docker parado). */
+    private static void pauseBeforeRetry() {
+        try {
+            Thread.sleep(RETRY_PAUSE_MS);
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
         }
     }
 
