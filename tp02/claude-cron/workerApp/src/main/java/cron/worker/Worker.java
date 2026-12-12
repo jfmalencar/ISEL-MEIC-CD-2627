@@ -36,7 +36,7 @@ import java.util.concurrent.CountDownLatch;
  */
 public final class Worker {
 
-    final static String data_path = "C:/ISEL/1_Semestre/CD/Pratica/repo/tp02/data";
+    final static String data_path = "/data";
 
     public static void main(String[] argv) throws Exception {
         Args args = new Args(argv);
