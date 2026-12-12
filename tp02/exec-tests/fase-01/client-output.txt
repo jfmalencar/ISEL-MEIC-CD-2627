@@ -1,0 +1,24 @@
+> Task :cron.client.Client.main()
+Ligado ao agendador em localhost:9000
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+1
+Tipo (report, archive, checksum)? report
+Intervalo em segundos? 2
+Diretoria de entrada (ex.: input/sales, input/documents)? C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents
+Tarefa registada: s1-1
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+99

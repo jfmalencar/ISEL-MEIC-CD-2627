@@ -1,0 +1,157 @@
+> Task :cron.scheduler.SchedulerServer.main()
+Agendador s1: gRPC no porto 9000, RabbitMQ em amqp://guest:***@localhost:5672
+[grpc] RegisterTask s1-1 (report, de 2 em 2 s, C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents)
+10:46:51  publish jobs.report   execId=s1-1-1797072411        scheduled=10:46:51 atraso=0s
+[results] s1-1-1797072411 DONE
+10:46:53  publish jobs.report   execId=s1-1-1797072413        scheduled=10:46:53 atraso=0s
+[results] s1-1-1797072413 DONE
+10:46:55  publish jobs.report   execId=s1-1-1797072415        scheduled=10:46:55 atraso=0s
+[results] s1-1-1797072415 DONE
+10:46:57  publish jobs.report   execId=s1-1-1797072417        scheduled=10:46:57 atraso=0s
+[results] s1-1-1797072417 DONE
+10:46:59  publish jobs.report   execId=s1-1-1797072419        scheduled=10:46:59 atraso=0s
+[results] s1-1-1797072419 DONE
+10:47:01  publish jobs.report   execId=s1-1-1797072421        scheduled=10:47:01 atraso=0s
+[results] s1-1-1797072421 DONE
+10:47:03  publish jobs.report   execId=s1-1-1797072423        scheduled=10:47:03 atraso=0s
+[results] s1-1-1797072423 DONE
+10:47:05  publish jobs.report   execId=s1-1-1797072425        scheduled=10:47:05 atraso=0s
+[results] s1-1-1797072425 DONE
+10:47:07  publish jobs.report   execId=s1-1-1797072427        scheduled=10:47:07 atraso=0s
+[results] s1-1-1797072427 DONE
+10:47:09  publish jobs.report   execId=s1-1-1797072429        scheduled=10:47:09 atraso=0s
+[results] s1-1-1797072429 DONE
+10:47:11  publish jobs.report   execId=s1-1-1797072431        scheduled=10:47:11 atraso=0s
+[results] s1-1-1797072431 DONE
+10:47:13  publish jobs.report   execId=s1-1-1797072433        scheduled=10:47:13 atraso=0s
+[results] s1-1-1797072433 DONE
+10:47:15  publish jobs.report   execId=s1-1-1797072435        scheduled=10:47:15 atraso=0s
+[results] s1-1-1797072435 DONE
+10:47:17  publish jobs.report   execId=s1-1-1797072437        scheduled=10:47:17 atraso=0s
+[results] s1-1-1797072437 DONE
+10:47:19  publish jobs.report   execId=s1-1-1797072439        scheduled=10:47:19 atraso=0s
+[results] s1-1-1797072439 DONE
+10:47:21  publish jobs.report   execId=s1-1-1797072441        scheduled=10:47:21 atraso=0s
+[results] s1-1-1797072441 DONE
+10:47:23  publish jobs.report   execId=s1-1-1797072443        scheduled=10:47:23 atraso=0s
+[results] s1-1-1797072443 DONE
+10:47:25  publish jobs.report   execId=s1-1-1797072445        scheduled=10:47:25 atraso=0s
+[results] s1-1-1797072445 DONE
+10:47:27  publish jobs.report   execId=s1-1-1797072447        scheduled=10:47:27 atraso=0s
+[results] s1-1-1797072447 DONE
+10:47:29  publish jobs.report   execId=s1-1-1797072449        scheduled=10:47:29 atraso=0s
+[results] s1-1-1797072449 DONE
+10:47:31  publish jobs.report   execId=s1-1-1797072451        scheduled=10:47:31 atraso=0s
+[results] s1-1-1797072451 DONE
+10:47:33  publish jobs.report   execId=s1-1-1797072453        scheduled=10:47:33 atraso=0s
+[results] s1-1-1797072453 DONE
+10:47:35  publish jobs.report   execId=s1-1-1797072455        scheduled=10:47:35 atraso=0s
+[results] s1-1-1797072455 DONE
+10:47:37  publish jobs.report   execId=s1-1-1797072457        scheduled=10:47:37 atraso=0s
+[results] s1-1-1797072457 DONE
+10:47:39  publish jobs.report   execId=s1-1-1797072459        scheduled=10:47:39 atraso=0s
+[results] s1-1-1797072459 DONE
+10:47:41  publish jobs.report   execId=s1-1-1797072461        scheduled=10:47:41 atraso=0s
+[results] s1-1-1797072461 DONE
+10:47:43  publish jobs.report   execId=s1-1-1797072463        scheduled=10:47:43 atraso=0s
+[results] s1-1-1797072463 DONE
+10:47:45  publish jobs.report   execId=s1-1-1797072465        scheduled=10:47:45 atraso=0s
+[results] s1-1-1797072465 DONE
+10:47:47  publish jobs.report   execId=s1-1-1797072467        scheduled=10:47:47 atraso=0s
+[results] s1-1-1797072467 DONE
+10:47:49  publish jobs.report   execId=s1-1-1797072469        scheduled=10:47:49 atraso=0s
+[results] s1-1-1797072469 DONE
+10:47:51  publish jobs.report   execId=s1-1-1797072471        scheduled=10:47:51 atraso=0s
+[results] s1-1-1797072471 DONE
+10:47:53  publish jobs.report   execId=s1-1-1797072473        scheduled=10:47:53 atraso=0s
+[results] s1-1-1797072473 DONE
+10:47:55  publish jobs.report   execId=s1-1-1797072475        scheduled=10:47:55 atraso=0s
+[results] s1-1-1797072475 DONE
+10:47:57  publish jobs.report   execId=s1-1-1797072477        scheduled=10:47:57 atraso=0s
+[results] s1-1-1797072477 DONE
+10:47:59  publish jobs.report   execId=s1-1-1797072479        scheduled=10:47:59 atraso=0s
+[results] s1-1-1797072479 DONE
+10:48:01  publish jobs.report   execId=s1-1-1797072481        scheduled=10:48:01 atraso=0s
+[results] s1-1-1797072481 DONE
+10:48:03  publish jobs.report   execId=s1-1-1797072483        scheduled=10:48:03 atraso=0s
+[results] s1-1-1797072483 DONE
+10:48:05  publish jobs.report   execId=s1-1-1797072485        scheduled=10:48:05 atraso=0s
+[results] s1-1-1797072485 DONE
+10:48:07  publish jobs.report   execId=s1-1-1797072487        scheduled=10:48:07 atraso=0s
+[results] s1-1-1797072487 DONE
+10:48:09  publish jobs.report   execId=s1-1-1797072489        scheduled=10:48:09 atraso=0s
+[results] s1-1-1797072489 DONE
+10:48:11  publish jobs.report   execId=s1-1-1797072491        scheduled=10:48:11 atraso=0s
+[results] s1-1-1797072491 DONE
+10:48:13  publish jobs.report   execId=s1-1-1797072493        scheduled=10:48:13 atraso=0s
+[results] s1-1-1797072493 DONE
+10:48:15  publish jobs.report   execId=s1-1-1797072495        scheduled=10:48:15 atraso=0s
+[results] s1-1-1797072495 DONE
+10:48:17  publish jobs.report   execId=s1-1-1797072497        scheduled=10:48:17 atraso=0s
+[results] s1-1-1797072497 DONE
+10:48:19  publish jobs.report   execId=s1-1-1797072499        scheduled=10:48:19 atraso=0s
+[results] s1-1-1797072499 DONE
+10:48:21  publish jobs.report   execId=s1-1-1797072501        scheduled=10:48:21 atraso=0s
+[results] s1-1-1797072501 DONE
+10:48:23  publish jobs.report   execId=s1-1-1797072503        scheduled=10:48:23 atraso=0s
+[results] s1-1-1797072503 DONE
+10:48:25  publish jobs.report   execId=s1-1-1797072505        scheduled=10:48:25 atraso=0s
+[results] s1-1-1797072505 DONE
+10:48:27  publish jobs.report   execId=s1-1-1797072507        scheduled=10:48:27 atraso=0s
+[results] s1-1-1797072507 DONE
+10:48:29  publish jobs.report   execId=s1-1-1797072509        scheduled=10:48:29 atraso=0s
+[results] s1-1-1797072509 DONE
+10:48:31  publish jobs.report   execId=s1-1-1797072511        scheduled=10:48:31 atraso=0s
+[results] s1-1-1797072511 DONE
+10:48:33  publish jobs.report   execId=s1-1-1797072513        scheduled=10:48:33 atraso=0s
+[results] s1-1-1797072513 DONE
+10:48:35  publish jobs.report   execId=s1-1-1797072515        scheduled=10:48:35 atraso=0s
+[results] s1-1-1797072515 DONE
+10:48:37  publish jobs.report   execId=s1-1-1797072517        scheduled=10:48:37 atraso=0s
+[results] s1-1-1797072517 DONE
+10:48:39  publish jobs.report   execId=s1-1-1797072519        scheduled=10:48:39 atraso=0s
+[results] s1-1-1797072519 DONE
+10:48:41  publish jobs.report   execId=s1-1-1797072521        scheduled=10:48:41 atraso=0s
+[results] s1-1-1797072521 DONE
+10:48:43  publish jobs.report   execId=s1-1-1797072523        scheduled=10:48:43 atraso=0s
+[results] s1-1-1797072523 DONE
+10:48:45  publish jobs.report   execId=s1-1-1797072525        scheduled=10:48:45 atraso=0s
+[results] s1-1-1797072525 DONE
+10:48:47  publish jobs.report   execId=s1-1-1797072527        scheduled=10:48:47 atraso=0s
+[results] s1-1-1797072527 DONE
+10:48:49  publish jobs.report   execId=s1-1-1797072529        scheduled=10:48:49 atraso=0s
+[results] s1-1-1797072529 DONE
+10:48:51  publish jobs.report   execId=s1-1-1797072531        scheduled=10:48:51 atraso=0s
+[results] s1-1-1797072531 DONE
+10:48:53  publish jobs.report   execId=s1-1-1797072533        scheduled=10:48:53 atraso=0s
+[results] s1-1-1797072533 DONE
+10:48:55  publish jobs.report   execId=s1-1-1797072535        scheduled=10:48:55 atraso=0s
+[results] s1-1-1797072535 DONE
+10:48:57  publish jobs.report   execId=s1-1-1797072537        scheduled=10:48:57 atraso=0s
+[results] s1-1-1797072537 DONE
+10:48:59  publish jobs.report   execId=s1-1-1797072539        scheduled=10:48:59 atraso=0s
+[results] s1-1-1797072539 DONE
+10:49:01  publish jobs.report   execId=s1-1-1797072541        scheduled=10:49:01 atraso=0s
+[results] s1-1-1797072541 DONE
+10:49:03  publish jobs.report   execId=s1-1-1797072543        scheduled=10:49:03 atraso=0s
+[results] s1-1-1797072543 DONE
+10:49:05  publish jobs.report   execId=s1-1-1797072545        scheduled=10:49:05 atraso=0s
+[results] s1-1-1797072545 DONE
+10:49:07  publish jobs.report   execId=s1-1-1797072547        scheduled=10:49:07 atraso=0s
+[results] s1-1-1797072547 DONE
+10:49:09  publish jobs.report   execId=s1-1-1797072549        scheduled=10:49:09 atraso=0s
+[results] s1-1-1797072549 DONE
+10:49:11  publish jobs.report   execId=s1-1-1797072551        scheduled=10:49:11 atraso=0s
+[results] s1-1-1797072551 DONE
+10:49:13  publish jobs.report   execId=s1-1-1797072553        scheduled=10:49:13 atraso=0s
+[results] s1-1-1797072553 DONE
+10:49:15  publish jobs.report   execId=s1-1-1797072555        scheduled=10:49:15 atraso=0s
+[results] s1-1-1797072555 DONE
+10:49:17  publish jobs.report   execId=s1-1-1797072557        scheduled=10:49:17 atraso=0s
+[results] s1-1-1797072557 DONE
+10:49:19  publish jobs.report   execId=s1-1-1797072559        scheduled=10:49:19 atraso=0s
+[results] s1-1-1797072559 DONE
+10:49:21  publish jobs.report   execId=s1-1-1797072561        scheduled=10:49:21 atraso=0s
+[results] s1-1-1797072561 DONE
+10:49:23  publish jobs.report   execId=s1-1-1797072563        scheduled=10:49:23 atraso=0s
+[results] s1-1-1797072563 DONE

@@ -1,0 +1,236 @@
+> Task :cron.worker.Worker.main()
+[w1] a consumir jobs.report
+[w1] a consumir jobs.archive
+[w1] a consumir jobs.checksum
+Worker w1 pronto (fase 1: dry-run, sleep=0s)
+10:46:51 [w1] job s1-1-1797072411 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072411 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072411
+10:46:51 [w1] s1-1-1797072411 -> DONE (ack)
+10:46:53 [w1] job s1-1-1797072413 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072413 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072413
+10:46:53 [w1] s1-1-1797072413 -> DONE (ack)
+10:46:55 [w1] job s1-1-1797072415 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072415 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072415
+10:46:55 [w1] s1-1-1797072415 -> DONE (ack)
+10:46:57 [w1] job s1-1-1797072417 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072417 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072417
+10:46:57 [w1] s1-1-1797072417 -> DONE (ack)
+10:46:59 [w1] job s1-1-1797072419 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072419 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072419
+10:46:59 [w1] s1-1-1797072419 -> DONE (ack)
+10:47:01 [w1] job s1-1-1797072421 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072421 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072421
+10:47:01 [w1] s1-1-1797072421 -> DONE (ack)
+10:47:03 [w1] job s1-1-1797072423 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072423 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072423
+10:47:03 [w1] s1-1-1797072423 -> DONE (ack)
+10:47:05 [w1] job s1-1-1797072425 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072425 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072425
+10:47:05 [w1] s1-1-1797072425 -> DONE (ack)
+10:47:07 [w1] job s1-1-1797072427 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072427 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072427
+10:47:07 [w1] s1-1-1797072427 -> DONE (ack)
+10:47:09 [w1] job s1-1-1797072429 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072429 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072429
+10:47:09 [w1] s1-1-1797072429 -> DONE (ack)
+10:47:11 [w1] job s1-1-1797072431 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072431 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072431
+10:47:11 [w1] s1-1-1797072431 -> DONE (ack)
+10:47:13 [w1] job s1-1-1797072433 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072433 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072433
+10:47:13 [w1] s1-1-1797072433 -> DONE (ack)
+10:47:15 [w1] job s1-1-1797072435 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072435 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072435
+10:47:15 [w1] s1-1-1797072435 -> DONE (ack)
+10:47:17 [w1] job s1-1-1797072437 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072437 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072437
+10:47:17 [w1] s1-1-1797072437 -> DONE (ack)
+10:47:19 [w1] job s1-1-1797072439 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072439 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072439
+10:47:19 [w1] s1-1-1797072439 -> DONE (ack)
+10:47:21 [w1] job s1-1-1797072441 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072441 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072441
+10:47:21 [w1] s1-1-1797072441 -> DONE (ack)
+10:47:23 [w1] job s1-1-1797072443 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072443 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072443
+10:47:23 [w1] s1-1-1797072443 -> DONE (ack)
+10:47:25 [w1] job s1-1-1797072445 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072445 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072445
+10:47:25 [w1] s1-1-1797072445 -> DONE (ack)
+10:47:27 [w1] job s1-1-1797072447 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072447 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072447
+10:47:27 [w1] s1-1-1797072447 -> DONE (ack)
+10:47:29 [w1] job s1-1-1797072449 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072449 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072449
+10:47:29 [w1] s1-1-1797072449 -> DONE (ack)
+10:47:31 [w1] job s1-1-1797072451 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072451 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072451
+10:47:31 [w1] s1-1-1797072451 -> DONE (ack)
+10:47:33 [w1] job s1-1-1797072453 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072453 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072453
+10:47:33 [w1] s1-1-1797072453 -> DONE (ack)
+10:47:35 [w1] job s1-1-1797072455 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072455 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072455
+10:47:35 [w1] s1-1-1797072455 -> DONE (ack)
+10:47:37 [w1] job s1-1-1797072457 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072457 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072457
+10:47:37 [w1] s1-1-1797072457 -> DONE (ack)
+10:47:39 [w1] job s1-1-1797072459 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072459 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072459
+10:47:39 [w1] s1-1-1797072459 -> DONE (ack)
+10:47:41 [w1] job s1-1-1797072461 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072461 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072461
+10:47:41 [w1] s1-1-1797072461 -> DONE (ack)
+10:47:43 [w1] job s1-1-1797072463 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072463 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072463
+10:47:43 [w1] s1-1-1797072463 -> DONE (ack)
+10:47:45 [w1] job s1-1-1797072465 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072465 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072465
+10:47:45 [w1] s1-1-1797072465 -> DONE (ack)
+10:47:47 [w1] job s1-1-1797072467 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072467 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072467
+10:47:47 [w1] s1-1-1797072467 -> DONE (ack)
+10:47:49 [w1] job s1-1-1797072469 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072469 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072469
+10:47:49 [w1] s1-1-1797072469 -> DONE (ack)
+10:47:51 [w1] job s1-1-1797072471 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072471 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072471
+10:47:51 [w1] s1-1-1797072471 -> DONE (ack)
+10:47:53 [w1] job s1-1-1797072473 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072473 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072473
+10:47:53 [w1] s1-1-1797072473 -> DONE (ack)
+10:47:55 [w1] job s1-1-1797072475 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072475 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072475
+10:47:55 [w1] s1-1-1797072475 -> DONE (ack)
+10:47:57 [w1] job s1-1-1797072477 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072477 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072477
+10:47:57 [w1] s1-1-1797072477 -> DONE (ack)
+10:47:59 [w1] job s1-1-1797072479 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072479 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072479
+10:47:59 [w1] s1-1-1797072479 -> DONE (ack)
+10:48:01 [w1] job s1-1-1797072481 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072481 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072481
+10:48:01 [w1] s1-1-1797072481 -> DONE (ack)
+10:48:03 [w1] job s1-1-1797072483 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072483 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072483
+10:48:03 [w1] s1-1-1797072483 -> DONE (ack)
+10:48:05 [w1] job s1-1-1797072485 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072485 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072485
+10:48:05 [w1] s1-1-1797072485 -> DONE (ack)
+10:48:07 [w1] job s1-1-1797072487 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072487 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072487
+10:48:07 [w1] s1-1-1797072487 -> DONE (ack)
+10:48:09 [w1] job s1-1-1797072489 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072489 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072489
+10:48:09 [w1] s1-1-1797072489 -> DONE (ack)
+10:48:11 [w1] job s1-1-1797072491 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072491 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072491
+10:48:11 [w1] s1-1-1797072491 -> DONE (ack)
+10:48:13 [w1] job s1-1-1797072493 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072493 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072493
+10:48:13 [w1] s1-1-1797072493 -> DONE (ack)
+10:48:15 [w1] job s1-1-1797072495 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072495 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072495
+10:48:15 [w1] s1-1-1797072495 -> DONE (ack)
+10:48:17 [w1] job s1-1-1797072497 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072497 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072497
+10:48:17 [w1] s1-1-1797072497 -> DONE (ack)
+10:48:19 [w1] job s1-1-1797072499 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072499 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072499
+10:48:19 [w1] s1-1-1797072499 -> DONE (ack)
+10:48:21 [w1] job s1-1-1797072501 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072501 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072501
+10:48:21 [w1] s1-1-1797072501 -> DONE (ack)
+10:48:23 [w1] job s1-1-1797072503 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072503 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072503
+10:48:23 [w1] s1-1-1797072503 -> DONE (ack)
+10:48:25 [w1] job s1-1-1797072505 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072505 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072505
+10:48:25 [w1] s1-1-1797072505 -> DONE (ack)
+10:48:27 [w1] job s1-1-1797072507 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072507 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072507
+10:48:27 [w1] s1-1-1797072507 -> DONE (ack)
+10:48:29 [w1] job s1-1-1797072509 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072509 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072509
+10:48:29 [w1] s1-1-1797072509 -> DONE (ack)
+10:48:31 [w1] job s1-1-1797072511 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072511 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072511
+10:48:31 [w1] s1-1-1797072511 -> DONE (ack)
+10:48:33 [w1] job s1-1-1797072513 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072513 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072513
+10:48:33 [w1] s1-1-1797072513 -> DONE (ack)
+10:48:35 [w1] job s1-1-1797072515 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072515 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072515
+10:48:35 [w1] s1-1-1797072515 -> DONE (ack)
+10:48:37 [w1] job s1-1-1797072517 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072517 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072517
+10:48:37 [w1] s1-1-1797072517 -> DONE (ack)
+10:48:39 [w1] job s1-1-1797072519 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072519 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072519
+10:48:39 [w1] s1-1-1797072519 -> DONE (ack)
+10:48:41 [w1] job s1-1-1797072521 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072521 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072521
+10:48:41 [w1] s1-1-1797072521 -> DONE (ack)
+10:48:43 [w1] job s1-1-1797072523 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072523 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072523
+10:48:43 [w1] s1-1-1797072523 -> DONE (ack)
+10:48:45 [w1] job s1-1-1797072525 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072525 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072525
+10:48:45 [w1] s1-1-1797072525 -> DONE (ack)
+10:48:47 [w1] job s1-1-1797072527 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072527 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072527
+10:48:47 [w1] s1-1-1797072527 -> DONE (ack)
+10:48:49 [w1] job s1-1-1797072529 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072529 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072529
+10:48:49 [w1] s1-1-1797072529 -> DONE (ack)
+10:48:51 [w1] job s1-1-1797072531 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072531 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072531
+10:48:51 [w1] s1-1-1797072531 -> DONE (ack)
+10:48:53 [w1] job s1-1-1797072533 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072533 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072533
+10:48:53 [w1] s1-1-1797072533 -> DONE (ack)
+10:48:55 [w1] job s1-1-1797072535 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072535 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072535
+10:48:55 [w1] s1-1-1797072535 -> DONE (ack)
+10:48:57 [w1] job s1-1-1797072537 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072537 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072537
+10:48:57 [w1] s1-1-1797072537 -> DONE (ack)
+10:48:59 [w1] job s1-1-1797072539 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072539 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072539
+10:48:59 [w1] s1-1-1797072539 -> DONE (ack)
+10:49:01 [w1] job s1-1-1797072541 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072541 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072541
+10:49:01 [w1] s1-1-1797072541 -> DONE (ack)
+10:49:03 [w1] job s1-1-1797072543 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072543 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072543
+10:49:03 [w1] s1-1-1797072543 -> DONE (ack)
+10:49:05 [w1] job s1-1-1797072545 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072545 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072545
+10:49:05 [w1] s1-1-1797072545 -> DONE (ack)
+10:49:07 [w1] job s1-1-1797072547 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072547 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072547
+10:49:07 [w1] s1-1-1797072547 -> DONE (ack)
+10:49:09 [w1] job s1-1-1797072549 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072549 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072549
+10:49:09 [w1] s1-1-1797072549 -> DONE (ack)
+10:49:11 [w1] job s1-1-1797072551 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072551 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072551
+10:49:11 [w1] s1-1-1797072551 -> DONE (ack)
+10:49:13 [w1] job s1-1-1797072553 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072553 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072553
+10:49:13 [w1] s1-1-1797072553 -> DONE (ack)
+10:49:15 [w1] job s1-1-1797072555 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072555 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072555
+10:49:15 [w1] s1-1-1797072555 -> DONE (ack)
+10:49:17 [w1] job s1-1-1797072557 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072557 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072557
+10:49:17 [w1] s1-1-1797072557 -> DONE (ack)
+10:49:19 [w1] job s1-1-1797072559 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072559 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072559
+10:49:19 [w1] s1-1-1797072559 -> DONE (ack)
+10:49:21 [w1] job s1-1-1797072561 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072561 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072561
+10:49:21 [w1] s1-1-1797072561 -> DONE (ack)
+10:49:23 [w1] job s1-1-1797072563 (report)
+[w1]   executaria: docker run --rm --name job-s1-1-1797072563 -v /data:/data tp2-tasks:1.0 report --input C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data\input\documents --output results/s1-1/1797072563
+10:49:23 [w1] s1-1-1797072563 -> DONE (ack)
