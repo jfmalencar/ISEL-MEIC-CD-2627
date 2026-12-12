@@ -10,4 +10,10 @@ import cron.common.ResultMessage;
 public interface JobExecutor {
 
     ResultMessage execute(JobMessage job) throws InterruptedException;
+
+    /**
+     * O worker está a terminar (shutdown hook): parar o que estiver a executar. O job em curso não deve ser reportado
+     * como FAILED: volta à fila para outro worker. Por omissão não faz nada.
+     */
+    default void shutdown() { }
 }

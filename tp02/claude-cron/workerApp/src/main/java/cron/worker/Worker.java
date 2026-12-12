@@ -76,9 +76,11 @@ public final class Worker {
         CountDownLatch done = new CountDownLatch(1);
         DockerClient dockerToClose = docker;
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            // 1) parar o contentor em execução: o job é devolvido à fila e não fica um contentor órfão nesta VM
+            //    (o worker que receber o job reentregue pode estar noutra VM e não o conseguiria remover)
+            executor.shutdown();
             try {
-                // o job em curso, sem ack, volta à fila; o contentor dele continua e é removido (rm -f job-<execId>)
-                // pelo worker que receber o job reentregue
+                // 2) fechar a ligação: o job em curso, sem ack, volta à fila
                 rabbit.close(2_000);
             } catch (Exception ignored) {
                 // a ligação já pode ter caído

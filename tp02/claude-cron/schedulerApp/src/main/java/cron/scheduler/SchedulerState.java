@@ -58,6 +58,12 @@ public final class SchedulerState {
         }
     }
 
+    /** Uma tarefa no snapshot: definição, instante de registo e índice da próxima ocorrência periódica. */
+    public record TaskSnapshot(TaskDefinition task, long t0, long nextK) { }
+
+    /** Estado completo, para o state transfer da fase 3 (enunciado 5.4). Tarefas e execuções pela ordem interna. */
+    public record Snapshot(List<TaskSnapshot> tasks, List<ExecutionRecord> executions) { }
+
     private static final class TaskEntry {
         final TaskDefinition def;
         final long t0;
@@ -148,6 +154,53 @@ public final class SchedulerState {
         executions.put(e.execId(), e);
         executionListener.accept(e);
         return true;
+    }
+
+    // ------------------------------------------------------------------ state transfer
+
+    /** Cópia do estado completo. Os records são imutáveis, por isso a cópia não partilha nada que mude. */
+    public Snapshot snapshot() {
+        List<TaskSnapshot> ts = new ArrayList<>();
+        for (TaskEntry t : tasks.values()) {
+            ts.add(new TaskSnapshot(t.def, t.t0, t.nextK));
+        }
+        return new Snapshot(List.copyOf(ts), List.copyOf(executions.values()));
+    }
+
+    /**
+     * Substitui o estado pelo do snapshot (réplica que entra no grupo). Não avisa o listener: o WatchExecutions só
+     * envia mudanças a partir do momento em que o cliente se liga, e estas execuções já tinham acontecido.
+     */
+    public void install(Snapshot snapshot) {
+        tasks.clear();
+        executions.clear();
+        for (TaskSnapshot t : snapshot.tasks()) {
+            TaskEntry e = new TaskEntry(t.task(), t.t0());
+            e.nextK = t.nextK();
+            tasks.put(t.task().id(), e);
+        }
+        for (ExecutionRecord e : snapshot.executions()) {
+            executions.put(e.execId(), e);
+        }
+    }
+
+    /**
+     * Maior número já usado nos ids "replicaName-N" (0 se nenhum). Uma réplica que reinicia com o mesmo nome continua
+     * a numeração a partir daqui, para não gerar um id que já existe (o REGISTER repetido seria ignorado).
+     */
+    public int maxTaskNumber(String replicaName) {
+        String prefix = replicaName + "-";
+        int max = 0;
+        for (String id : tasks.keySet()) {
+            if (id.startsWith(prefix)) {
+                try {
+                    max = Math.max(max, Integer.parseInt(id.substring(prefix.length())));
+                } catch (NumberFormatException ignored) {
+                    // id com outro formato: não conta
+                }
+            }
+        }
+        return max;
     }
 
     // ------------------------------------------------------------------ consultas

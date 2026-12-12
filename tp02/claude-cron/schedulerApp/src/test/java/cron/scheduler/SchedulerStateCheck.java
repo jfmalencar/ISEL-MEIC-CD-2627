@@ -30,6 +30,7 @@ public final class SchedulerStateCheck {
         resultadosIdempotentes();
         duasReplicasComAsMesmasOpsFicamIguais();
         registoRepetidoIgnorado();
+        snapshotEInstall();
 
         if (failures == 0) {
             System.out.println("\nTODAS AS VERIFICAÇÕES PASSARAM");
@@ -168,6 +169,50 @@ public final class SchedulerStateCheck {
         check("primeiro registo", s.apply(new Register(t, T0)), true);
         check("repetido ignorado (mantém o t0 original)", s.apply(new Register(t, T0 + 99)), false);
         check("ocorrência k=1 conta a partir do t0 original", s.overdue(T0 + 10).size(), 1);
+    }
+
+    // Fase 3: state transfer
+    private static void snapshotEInstall() {
+        System.out.println("== snapshot e install (state transfer)");
+        SchedulerState a = new SchedulerState();
+        a.apply(new Register(new TaskDefinition("s1-1", "report", 10, "input/sales"), T0));
+        a.apply(new Register(new TaskDefinition("s2-7", "archive", 30, "input/documents"), T0 + 2));
+        tick(a, T0 + 25);                                                   // s1-1 k=1,2 disparadas
+        a.apply(new Finished("s1-1-" + (T0 + 10), ExecState.DONE, "results/s1-1/" + (T0 + 10), ""));
+
+        SchedulerState b = new SchedulerState();
+        List<String> events = new ArrayList<>();
+        b.setExecutionListener(e -> events.add(e.execId()));
+        b.install(a.snapshot());
+        check("snapshot da cópia igual ao original", b.snapshot(), a.snapshot());
+        check("k preservado", b.nextK("s1-1"), a.nextK("s1-1"));
+        check("install não gera eventos para o WatchExecutions", events, List.of());
+
+        // as mesmas operações depois do install dão o mesmo resultado nas duas
+        List<SchedulerState.Op> later = List.of(
+                new Dispatched("s1-1", T0 + 30, true),
+                new Finished("s1-1-" + (T0 + 20), ExecState.FAILED, "", "código 1"));
+        later.forEach(a::apply);
+        later.forEach(b::apply);
+        check("operações depois do install mantêm as duas iguais", b.snapshot(), a.snapshot());
+        check("install substitui o estado anterior", replaced(), true);
+        check("maxTaskNumber(s2) = 7", a.maxTaskNumber("s2"), 7);
+        check("maxTaskNumber(s3) = 0", a.maxTaskNumber("s3"), 0);
+        boolean immutable;      // o snapshot não pode ser alterado por quem o recebe
+        try {
+            a.snapshot().tasks().clear();
+            immutable = false;
+        } catch (UnsupportedOperationException e) {
+            immutable = true;
+        }
+        check("snapshot imutável", immutable, true);
+    }
+
+    private static boolean replaced() {
+        SchedulerState x = new SchedulerState();
+        x.apply(new Register(new TaskDefinition("old-1", "report", 5, "input/sales"), T0));
+        x.install(new SchedulerState().snapshot());
+        return x.listTasks().isEmpty() && !x.hasTask("old-1");
     }
 
     private static void check(String what, Object actual, Object expected) {

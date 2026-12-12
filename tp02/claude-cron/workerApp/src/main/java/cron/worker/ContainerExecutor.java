@@ -48,6 +48,8 @@ public final class ContainerExecutor implements JobExecutor {
     private final String image;
     private final int durationSeconds;  // --duration da imagem: simula uma tarefa longa (demonstrações)
     private final boolean fail;         // --fail da imagem: a tarefa falha de propósito (demonstrações)
+    private volatile String runningContainer;   // contentor em execução (para o shutdown o parar)
+    private volatile boolean shuttingDown;
 
     public ContainerExecutor(String workerName, DockerClient docker, Path dataRoot, String image,
                              int durationSeconds, boolean fail) {
@@ -92,6 +94,9 @@ public final class ContainerExecutor implements JobExecutor {
         }
         HostConfig hostConfig = HostConfig.newHostConfig()
                 .withBinds(new Bind(dataRoot.toString(), new Volume("/data")));
+        if (shuttingDown) {
+            throw new IllegalStateException("worker a terminar");
+        }
         String containerId = docker.createContainerCmd(image)
                 .withName(name)
                 .withHostConfig(hostConfig)
@@ -100,11 +105,21 @@ public final class ContainerExecutor implements JobExecutor {
                 .getId();
         System.out.printf("[%s]   contentor %s: %s %s%n", workerName, name, image, String.join(" ", cmd));
 
+        runningContainer = containerId;
         try {
+            if (shuttingDown) {
+                // o shutdown chegou entre a criação e o registo do contentor: não o arrancar (o finally remove-o)
+                throw new IllegalStateException("worker a terminar: job " + job.execId() + " devolvido à fila");
+            }
             docker.startContainerCmd(containerId).exec();
             int exitCode = docker.waitContainerCmd(containerId)
                     .exec(new WaitContainerResultCallback())
                     .awaitStatusCode();
+            if (shuttingDown) {
+                // o contentor foi parado porque o worker está a terminar: não é uma falha da tarefa.
+                // A exceção faz o JobConsumer devolver o job à fila (sem publicar FAILED).
+                throw new IllegalStateException("worker a terminar: job " + job.execId() + " devolvido à fila");
+            }
             Output out = readOutput(containerId);
 
             // 4) estado pelo código de saída
@@ -116,8 +131,33 @@ public final class ContainerExecutor implements JobExecutor {
             System.out.printf("[%s]   %s%n", workerName, error);
             return ResultMessage.failed(job, workerName, truncate(error));
         } finally {
+            runningContainer = null;
             // o contentor é sempre removido, mesmo em erro (lição do TP1)
-            removeIfExists(containerId, false);
+            try {
+                removeIfExists(containerId, false);
+            } catch (RuntimeException e) {
+                System.err.printf("[%s]   não foi possível remover %s: %s%n", workerName, name, e.getMessage());
+            }
+        }
+    }
+
+    /**
+     * Fase 4: chamado pelo shutdown hook do worker (Ctrl+C, Stop no IntelliJ, SIGTERM). Para e remove o contentor em
+     * execução. Sem isto, o contentor continuava a correr nesta VM enquanto o job reentregue era executado noutra:
+     * o "docker rm -f job-&lt;execId&gt;" do outro worker só chega aos contentores da VM dele.
+     * Com kill -9 o shutdown hook não corre, e o contentor fica a correr até terminar (limitação conhecida).
+     */
+    @Override
+    public void shutdown() {
+        shuttingDown = true;
+        String id = runningContainer;
+        if (id != null) {
+            try {
+                docker.removeContainerCmd(id).withForce(true).exec();
+                System.out.printf("[%s] contentor em execução parado (o job volta à fila)%n", workerName);
+            } catch (RuntimeException e) {
+                System.err.printf("[%s] não foi possível parar o contentor: %s%n", workerName, e.getMessage());
+            }
         }
     }
 

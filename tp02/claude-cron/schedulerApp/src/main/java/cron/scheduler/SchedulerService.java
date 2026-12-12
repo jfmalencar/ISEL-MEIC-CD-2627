@@ -13,17 +13,19 @@ import io.grpc.StatusRuntimeException;
 import io.grpc.stub.ServerCallStreamObserver;
 import io.grpc.stub.StreamObserver;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.BooleanSupplier;
 
 /**
  * Implementação do contrato gRPC (enunciado 3.2).
- * O RegisterTask valida o tipo, o intervalo e o input_dir (só input/..., ver InputDirs).
+ * O RegisterTask valida o tipo, o intervalo e o input_dir (só input/..., ver InputDirs; com --data-root, que existe).
  *
  * Os handlers correm nas threads do gRPC, mas tudo o que lê ou altera o estado é executado na thread de estado
  * (onState), tal como os ticks. Assim não há corridas entre pedidos, ticks e resultados.
@@ -33,23 +35,38 @@ public final class SchedulerService extends SchedulerGrpc.SchedulerImplBase {
 
     private static final long STATE_TIMEOUT_S = 30;
 
+    /**
+     * Como se executa um TriggerNow (corre na thread de estado, depois de confirmar que a tarefa existe).
+     * Fases 1–2: o Ticker publica logo. Fase 3: a réplica difunde TRIGGER e só o líder publica (enunciado 5.1).
+     */
+    public interface Trigger {
+        String trigger(String taskId) throws Exception;
+    }
+
     private final String replicaName;
     private final SchedulerState state;
     private final StateLog log;
-    private final Ticker ticker;
+    private final Trigger trigger;
+    private final BooleanSupplier ready;     // fase 3: false até a réplica receber o estado (state transfer)
     private final ExecutorService stateThread;
     private final ExecutionWatchers watchers;
-    // id = nome da réplica + contador local: único sem coordenação, mesmo com várias réplicas (enunciado 5.1)
-    private final AtomicInteger nextTaskNumber = new AtomicInteger(1);
+    // fase 4: pasta de dados partilhada (/data, volume Gluster) para confirmar que o input_dir existe; null = não verifica
+    private final Path dataRoot;
+    // id = nome da réplica + contador local: único sem coordenação, mesmo com várias réplicas (enunciado 5.1).
+    // Só usado na thread de estado; continua a partir dos ids que já existem no estado (réplica que reinicia).
+    private int nextTaskNumber = 1;
 
-    public SchedulerService(String replicaName, SchedulerState state, StateLog log, Ticker ticker,
-                            ExecutorService stateThread, ExecutionWatchers watchers) {
+    public SchedulerService(String replicaName, SchedulerState state, StateLog log, Trigger trigger,
+                            BooleanSupplier ready, ExecutorService stateThread, ExecutionWatchers watchers,
+                            Path dataRoot) {
         this.replicaName = replicaName;
         this.state = state;
         this.log = log;
-        this.ticker = ticker;
+        this.trigger = trigger;
+        this.ready = ready;
         this.stateThread = stateThread;
         this.watchers = watchers;
+        this.dataRoot = dataRoot;
     }
 
     @Override
@@ -66,12 +83,27 @@ public final class SchedulerService extends SchedulerGrpc.SchedulerImplBase {
             if (inputProblem != null) {
                 throw invalid(inputProblem);
             }
-            String id = replicaName + "-" + nextTaskNumber.getAndIncrement();
-            SchedulerState.TaskDefinition def = new SchedulerState.TaskDefinition(
-                    id, req.getType(), req.getIntervalSeconds(), InputDirs.normalize(req.getInputDir()));
+            // fase 4 (enunciado 2.1): com /data montado, confirmar já que a diretoria de entrada existe. Sem isto, um
+            // input_dir inexistente só era detetado no worker e cada execução da tarefa terminava em FAILED
+            if (dataRoot != null) {
+                Path input = dataRoot.resolve(InputDirs.normalize(req.getInputDir()));
+                if (!Files.isDirectory(input)) {
+                    throw invalid("input_dir não existe na pasta de dados: " + InputDirs.normalize(req.getInputDir())
+                            + " (procurado em " + input + ")");
+                }
+            }
             long t0 = Ticker.nowSeconds();   // t0 fixado uma única vez, por quem recebe o pedido
-            onState(() -> log.submit(new SchedulerState.Register(def, t0)))
-                    .get(STATE_TIMEOUT_S, TimeUnit.SECONDS);
+            SchedulerState.TaskDefinition[] created = new SchedulerState.TaskDefinition[1];
+            // o future só conclui quando o REGISTER é entregue (fase 3: difundido ao grupo); espera-se fora da thread de estado
+            onState(() -> {
+                int n = Math.max(nextTaskNumber, state.maxTaskNumber(replicaName) + 1);
+                nextTaskNumber = n + 1;
+                created[0] = new SchedulerState.TaskDefinition(replicaName + "-" + n, req.getType(),
+                        req.getIntervalSeconds(), InputDirs.normalize(req.getInputDir()));
+                return log.submit(new SchedulerState.Register(created[0], t0));
+            }).get(STATE_TIMEOUT_S, TimeUnit.SECONDS);
+            SchedulerState.TaskDefinition def = created[0];
+            String id = def.id();
             System.out.printf("[grpc] RegisterTask %s (%s, de %d em %d s, %s)%n",
                     id, def.type(), def.intervalSeconds(), def.intervalSeconds(), def.inputDir());
             obs.onNext(TaskId.newBuilder().setId(id).build());
@@ -88,7 +120,7 @@ public final class SchedulerService extends SchedulerGrpc.SchedulerImplBase {
                 if (!state.hasTask(req.getId())) {
                     throw notFound(req.getId());
                 }
-                return ticker.triggerNow(req.getId());
+                return trigger.trigger(req.getId());
             });
             obs.onNext(ExecId.newBuilder().setId(execId).build());
             obs.onCompleted();
@@ -130,16 +162,32 @@ public final class SchedulerService extends SchedulerGrpc.SchedulerImplBase {
 
     @Override
     public void watchExecutions(Empty req, StreamObserver<Execution> obs) {
+        try {
+            onState(() -> null);    // só para confirmar que a réplica já tem o estado
+        } catch (Exception e) {
+            obs.onError(toStatus(e));
+            return;
+        }
         // o stream fica aberto: não se chama onCompleted aqui
         watchers.add((ServerCallStreamObserver<Execution>) obs);
     }
 
     // ------------------------------------------------------------------ auxiliares
 
-    /** Executa na thread de estado e espera pelo resultado. */
+    /**
+     * Executa na thread de estado e espera pelo resultado. Se a réplica ainda não tem o estado (fase 3, réplica que
+     * acabou de entrar), responde UNAVAILABLE: o enunciado pede o state transfer antes de responder a pedidos.
+     */
     private <T> T onState(Callable<T> work) throws Exception {
+        Callable<T> checked = () -> {
+            if (!ready.getAsBoolean()) {
+                throw Status.UNAVAILABLE.withDescription("a réplica " + replicaName
+                        + " ainda está a receber o estado do grupo; tente daqui a pouco").asRuntimeException();
+            }
+            return work.call();
+        };
         try {
-            return stateThread.submit(work).get(STATE_TIMEOUT_S, TimeUnit.SECONDS);
+            return stateThread.submit(checked).get(STATE_TIMEOUT_S, TimeUnit.SECONDS);
         } catch (ExecutionException e) {
             throw e.getCause() instanceof Exception cause ? cause : e;
         }

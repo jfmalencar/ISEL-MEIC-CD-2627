@@ -43,8 +43,15 @@ public final class Ticker implements Runnable {
         return System.currentTimeMillis() / 1000;
     }
 
+    /**
+     * Liga ou desliga o disparo (fase 3: só o líder dispara). Chamado na thread de estado.
+     * Ao desligar esquece o inFlight: se voltar a ser líder, parte só do estado replicado.
+     */
     public void setEnabled(boolean enabled) {
         this.enabled = enabled;
+        if (!enabled) {
+            inFlight.clear();
+        }
     }
 
     /** Um tick. Corre na thread de estado. */
@@ -90,6 +97,23 @@ public final class Ticker implements Runnable {
         SchedulerState.Occurrence o = new SchedulerState.Occurrence(task, now, false);
         fire(o, now);
         return o.execId();
+    }
+
+    /**
+     * Fase 3: o líder recebeu um TRIGGER difundido por uma réplica (que já fixou o scheduledTime e respondeu ao
+     * cliente). Publica o job e difunde DISPATCHED, sem mexer no k. Corre na thread de estado.
+     * Se falhar, o TriggerNow perde-se (aceite no enunciado, 5.1).
+     */
+    public void fireTrigger(String taskId, long scheduledTime) {
+        SchedulerState.TaskDefinition task = state.task(taskId);
+        if (task == null || !enabled) {
+            return;
+        }
+        try {
+            fire(new SchedulerState.Occurrence(task, scheduledTime, false), clock.getAsLong());
+        } catch (Exception e) {
+            System.err.println("[ticker] TriggerNow perdido (" + taskId + "): " + e.getMessage());
+        }
     }
 
     private void fire(SchedulerState.Occurrence o, long now) throws Exception {
