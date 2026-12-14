@@ -6,14 +6,18 @@ Docker sobre um volume GlusterFS partilhado.
 
 \begin{table}[h]
 \centering
-\begin{tabularx}{\textwidth}{@{}p{3.3cm}LL@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}LL@{}}
 \toprule
 \textbf{Componente} & \textbf{Papel} & \textbf{Tecnologia} \\
 \midrule
 Cliente (\code{clientApp}) & Regista tarefas, força execuções (\code{TriggerNow}), lista tarefas e execuções, acompanha execuções em direto & gRPC, contrato \code{Scheduler.proto} \\
+\linha
 Agendador (\code{schedulerApp}, réplicas s1, s2, s3) & Guarda tarefas e execuções em memória; o líder publica jobs e consome resultados & gRPC, Spread (grupo \code{sched}), RabbitMQ \\
+\linha
 RabbitMQ & Transporta jobs e estados; não guarda o estado da aplicação & Exchange \code{jobs} (direct) para \code{jobs.report}, \code{jobs.archive}, \code{jobs.checksum}; exchange \code{results} (fanout) para a fila \code{results} \\
+\linha
 Worker (\code{workerApp}, N processos) & Consome as três filas, executa um job de cada vez e publica \code{DONE} ou \code{FAILED} & RabbitMQ, docker-java, imagem \code{tp2-tasks:1.0} \\
+\linha
 \code{/data} & Dados de entrada (\code{input/}) e resultados (\code{results/}) & Pasta local nas fases 1 e 2; GlusterFS \code{replica 3} na fase 4 \\
 \bottomrule
 \end{tabularx}
