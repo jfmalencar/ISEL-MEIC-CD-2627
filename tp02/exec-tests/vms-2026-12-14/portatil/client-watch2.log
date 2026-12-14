@@ -1,0 +1,68 @@
+Ligado ao agendador em 34.51.196.205:9000
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+5
+A observar as execuções. Enter para parar.
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/Users/rodrigovitorino/Documents/Universidade/Mestrado/CD/ISEL-MEIC-CD-2627/tp02/claude-cron/clientApp/build/libs/clientApp-1.0-jar-with-dependencies.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+  [watch] s2-1-1797262694          DISPATCHED planeada 15:38:14
+  [watch] s2-1-1797262694          DONE       planeada 15:38:14  resultado=results/s2-1/1797262694
+  [watch] s2-1-1797262714          DISPATCHED planeada 15:38:34
+  [watch] s2-1-1797262714          DONE       planeada 15:38:34  resultado=results/s2-1/1797262714
+  [watch] s2-1-1797262734          DISPATCHED planeada 15:38:54
+  [watch] s2-1-1797262754          DISPATCHED planeada 15:39:14
+  [watch] s2-1-1797262774          DISPATCHED planeada 15:39:34
+  [watch] s2-1-1797262734          DONE       planeada 15:38:54  resultado=results/s2-1/1797262734
+  [watch] s2-1-1797262754          DONE       planeada 15:39:14  resultado=results/s2-1/1797262754
+  [watch] s2-1-1797262774          DONE       planeada 15:39:34  resultado=results/s2-1/1797262774
+  [watch] s2-1-1797262794          DISPATCHED planeada 15:39:54
+  [watch] s2-1-1797262794          DONE       planeada 15:39:54  resultado=results/s2-1/1797262794
+  [watch] s2-1-1797262814          DISPATCHED planeada 15:40:14
+  [watch] s2-1-1797262814          DONE       planeada 15:40:14  resultado=results/s2-1/1797262814
+  [watch] s2-1-1797262834          DISPATCHED planeada 15:40:34
+  [watch] s2-1-1797262834          DONE       planeada 15:40:34  resultado=results/s2-1/1797262834
+  [watch] s2-1-1797262854          DISPATCHED planeada 15:40:54
+  [watch] s2-1-1797262854          DONE       planeada 15:40:54  resultado=results/s2-1/1797262854
+  [watch] s2-1-1797262874          DISPATCHED planeada 15:41:14
+  [watch] s2-1-1797262874          DONE       planeada 15:41:14  resultado=results/s2-1/1797262874
+  [watch] s2-1-1797262894          DISPATCHED planeada 15:41:34
+  [watch] s2-1-1797262894          DONE       planeada 15:41:34  resultado=results/s2-1/1797262894
+  [watch] s2-1-1797262914          DISPATCHED planeada 15:41:54
+  [watch] s2-1-1797262914          DONE       planeada 15:41:54  resultado=results/s2-1/1797262914
+  [watch] s2-1-1797262934          DISPATCHED planeada 15:42:14
+  [watch] s2-1-1797262934          DONE       planeada 15:42:14  resultado=results/s2-1/1797262934
+  [watch] s2-1-1797262954          DISPATCHED planeada 15:42:34
+  [watch] s2-1-1797262954          DONE       planeada 15:42:34  resultado=results/s2-1/1797262954
+  [watch] s2-1-1797262974          DISPATCHED planeada 15:42:54
+  [watch] s2-1-1797262974          DONE       planeada 15:42:54  resultado=results/s2-1/1797262974
+  [watch] s2-1-1797262994          DISPATCHED planeada 15:43:14
+  [watch] s2-1-1797262994          DONE       planeada 15:43:14  resultado=results/s2-1/1797262994
+  [watch] s2-1-1797263014          DISPATCHED planeada 15:43:34
+  [watch] s2-1-1797263014          DONE       planeada 15:43:34  resultado=results/s2-1/1797263014
+  [watch] s2-1-1797263034          DISPATCHED planeada 15:43:54
+  [watch] s2-1-1797263034          DONE       planeada 15:43:54  resultado=results/s2-1/1797263034
+  [watch] s2-1-1797263054          DISPATCHED planeada 15:44:14
+  [watch] s2-1-1797263054          DONE       planeada 15:44:14  resultado=results/s2-1/1797263054
+  [watch] s2-1-1797263074          DISPATCHED planeada 15:44:34
+  [watch] s2-1-1797263074          DONE       planeada 15:44:34  resultado=results/s2-1/1797263074
+  [watch] s2-1-1797263094          DISPATCHED planeada 15:44:54
+  [watch] s2-1-1797263094          DONE       planeada 15:44:54  resultado=results/s2-1/1797263094
+  [watch] s2-1-1797263114          DISPATCHED planeada 15:45:14
+  [watch] s2-1-1797263114          DONE       planeada 15:45:14  resultado=results/s2-1/1797263114
+  [watch] s2-1-1797263134          DISPATCHED planeada 15:45:34
+  [watch] s2-1-1797263134          DONE       planeada 15:45:34  resultado=results/s2-1/1797263134
+  [watch] s2-1-1797263154          DISPATCHED planeada 15:45:54
+  [watch] s2-1-1797263154          DONE       planeada 15:45:54  resultado=results/s2-1/1797263154
+  [watch] s2-1-1797263174          DISPATCHED planeada 15:46:14
+  [watch] s2-1-1797263174          DONE       planeada 15:46:14  resultado=results/s2-1/1797263174
+  [watch] s2-1-1797263194          DISPATCHED planeada 15:46:34
+  [watch] s2-1-1797263194          DONE       planeada 15:46:34  resultado=results/s2-1/1797263194
+  [watch] o agendador terminou a subscrição.

@@ -1,0 +1,48 @@
+\section{Arquitetura}
+
+O sistema executa tarefas periódicas registadas por um cliente. Três réplicas do agendador mantêm o mesmo
+estado através do Spread, só a réplica líder dispara as ocorrências, e N workers executam-nas em contentores
+Docker sobre um volume GlusterFS partilhado.
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{@{}p{3.3cm}LL@{}}
+\toprule
+\textbf{Componente} & \textbf{Papel} & \textbf{Tecnologia} \\
+\midrule
+Cliente (\code{clientApp}) & Regista tarefas, força execuções (\code{TriggerNow}), lista tarefas e execuções, acompanha execuções em direto & gRPC, contrato \code{Scheduler.proto} \\
+Agendador (\code{schedulerApp}, réplicas s1, s2, s3) & Guarda tarefas e execuções em memória; o líder publica jobs e consome resultados & gRPC, Spread (grupo \code{sched}), RabbitMQ \\
+RabbitMQ & Transporta jobs e estados; não guarda o estado da aplicação & Exchange \code{jobs} (direct) para \code{jobs.report}, \code{jobs.archive}, \code{jobs.checksum}; exchange \code{results} (fanout) para a fila \code{results} \\
+Worker (\code{workerApp}, N processos) & Consome as três filas, executa um job de cada vez e publica \code{DONE} ou \code{FAILED} & RabbitMQ, docker-java, imagem \code{tp2-tasks:1.0} \\
+\code{/data} & Dados de entrada (\code{input/}) e resultados (\code{results/}) & Pasta local nas fases 1 e 2; GlusterFS \code{replica 3} na fase 4 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\input{figuras/arquitetura}
+\caption{Arquitetura: o cliente fala com qualquer réplica; só o líder publica jobs e consome \code{results};
+os workers escrevem os resultados no volume partilhado.}
+\label{fig:arquitetura}
+\end{figure}
+
+Uma execução é identificada por \code{execId = taskId-scheduledTime}, com
+$\mathit{scheduledTime}(k) = t_0 + k \times \mathit{interval}$. O seu resultado fica sempre em
+\code{results/<taskId>/<scheduledTime>/}. Uma execução percorre quatro passos:
+
+\begin{enumerate}
+  \item O cliente chama \code{RegisterTask} em qualquer réplica. A operação \code{REGISTER} é difundida no grupo
+        e todas as réplicas guardam a tarefa com $t_0$ e $k$.
+  \item Quando chega $\mathit{scheduledTime}(k)$, o líder publica o job no exchange \code{jobs} (routing key = tipo),
+        espera a confirmação do broker e difunde \code{DISPATCHED}, que avança $k$.
+  \item Um worker recebe o job, remove um contentor \code{job-<execId>} que tenha ficado de uma tentativa anterior,
+        corre o contentor, publica \code{DONE} (com \code{result\_path}) ou \code{FAILED} (com o erro) em
+        \code{results} e só depois faz ack.
+  \item O líder consome \code{results}, difunde \code{FINISHED} e só depois faz ack. Todas as réplicas atualizam
+        o histórico e os clientes em \code{WatchExecutions} recebem a mudança.
+\end{enumerate}
+
+Na fase 4 os componentes ficam distribuídos por 3 VMs no Google Cloud. Cada VM tem um daemon Spread, uma réplica
+do agendador, workers e um brick do volume Gluster montado em \code{/data}. O RabbitMQ corre num contentor numa
+das VMs, com um utilizador próprio, porque o \code{guest} só aceita ligações locais.

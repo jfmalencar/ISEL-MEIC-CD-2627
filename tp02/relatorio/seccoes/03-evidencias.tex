@@ -1,0 +1,139 @@
+\section{Evidências}
+
+Todas as demonstrações foram feitas na configuração final (fase 4): 3 VMs no Google Cloud (\code{tp02-vm01..03}),
+cada uma com um daemon Spread, uma réplica do agendador (s1, s2, s3) e um worker (w1, w2, w3); o RabbitMQ corre na
+vm01 e o volume GlusterFS \code{tp2vol} está montado em \code{/data} nas três. Os clientes correm no portátil: o
+cliente A (\code{WatchExecutions}) ligado ao s3 e o cliente B (pedidos) ligado ao s2. Os logs completos estão em
+\code{exec-tests/vms-2026-12-14/} (uma pasta por VM e outra para os clientes).
+
+\subsection{Infraestrutura (fase 4)}
+
+O daemon Spread de cada VM está num segmento próprio (o GCP não tem \emph{broadcast}) e a configuração junta os três:
+
+\begin{lstlisting}
+Configuration at vm2 is:
+Num Segments 3
+        1       [10.226.0.4]:4803    vm1    10.226.0.4
+        1       [10.226.0.5]:4803    vm2    10.226.0.5
+        1       [10.226.0.6]:4803    vm3    10.226.0.6
+\end{lstlisting}
+
+O volume Gluster tem um brick por VM. Na vm03 aparecem resultados escritos pelos workers da vm01 e da vm02
+(ex.: \code{1797260919} pelo w2 e \code{1797260959} pelo w1):
+
+\begin{lstlisting}
+Volume Name: tp2vol      Type: Replicate      Status: Started      Number of Bricks: 1 x 3 = 3
+Brick1: tp02-vm01:/bricks/tp2vol   Brick2: tp02-vm02:/bricks/tp2vol   Brick3: tp02-vm03:/bricks/tp2vol
+/data/results/s2-1: 1797260839 1797260859 ... 1797260919 1797260939 1797260959 ...
+/data/results/s2-1/1797260839: report.csv summary.json
+\end{lstlisting}
+
+\subsection{Fluxo completo e repartição (fases 1 e 2)}
+
+A tarefa \code{s2-1} (\code{report}, 20\,s, \code{input/sales}) foi registada no s2, que não é líder. O líder s1
+dispara cada ocorrência à hora planeada e o cliente A, ligado ao s3, vê as mudanças de estado em direto:
+
+\begin{lstlisting}
+s1:  15:07:19  publish jobs.report   execId=s2-1-1797260839  scheduled=15:07:19 atraso=0s
+     [results] s2-1-1797260839 DONE
+A:   [watch] s2-1-1797260839  DISPATCHED planeada 15:07:19
+     [watch] s2-1-1797260839  DONE       planeada 15:07:19  resultado=results/s2-1/1797260839
+\end{lstlisting}
+
+Com os três workers livres, o RabbitMQ entrega os jobs à vez: \code{…919} ao w2, \code{…939} ao w3, \code{…959} ao
+w1, \code{…979} ao w2, e assim por diante.
+
+\subsection{Tipos de tarefa, validação e falhas (fase 2)}
+
+Foram registadas tarefas \code{archive} (\code{s2-2}) e \code{checksum} (\code{s2-4}) sobre \code{input/documents},
+ambas com execuções \code{DONE} e os ficheiros esperados em \code{results/}:
+
+\begin{lstlisting}
+/data/results/s2-2/1797261186: documents.tar.gz summary.json
+/data/results/s2-4/.../SHA256SUMS:
+7b41dc7f2717a801c8de7e01e03bbae63107f96b3e29dced38dc2ed5e0729ed5  contracts/contract-1.txt
+\end{lstlisting}
+
+O agendador recusa um tipo ou uma diretoria inválidos:
+
+\begin{lstlisting}
+Erro: INVALID_ARGUMENT - tipo inválido 'chechsum' (válidos: [report, archive, checksum])
+Erro: INVALID_ARGUMENT - input_dir não existe na pasta de dados: input/nãoexiste (procurado em /data/input/nãoexiste)
+\end{lstlisting}
+
+Uma tarefa \code{report} sobre \code{input/documents} (\code{s2-3}) falha em todas as ocorrências, com o erro do
+contentor no histórico, e não é repetida:
+
+\begin{lstlisting}
+s2-3-1797261216  FAILED  planeada 15:13:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+s2-3-1797261246  FAILED  planeada 15:14:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+\end{lstlisting}
+
+O \code{TriggerNow} enviado ao s2 criou \code{s2-1-1797261612} (15:20:12), fora do ciclo da tarefa (segundos :19,
+:39, :59). O líder publicou-o e a ocorrência seguinte do ciclo (\code{…619}, 15:20:19) manteve-se:
+
+\begin{lstlisting}
+15:20:12  publish jobs.report   execId=s2-1-1797261612  scheduled=15:20:12 atraso=0s  (TriggerNow)
+[results] s2-1-1797261612 DONE
+\end{lstlisting}
+
+\textbf{Reentrega.} Com os outros workers parados, o worker \code{wlong} (\code{--duration 40}) foi morto com
+\code{kill -9} a meio de um job. O worker lançado a seguir na mesma VM recebeu o mesmo \code{execId}, removeu o
+contentor órfão e concluiu a tarefa:
+
+\begin{lstlisting}
+15:39:05 [wlong] job s2-1-1797262734 (report)
+[wlong]   contentor job-s2-1-1797262734: ... --output results/s2-1/1797262734 --duration 40
+                                                            <- kill -9
+15:39:51 [w2b] job s2-1-1797262734 (report)  ** REENTREGA **
+[w2b]   removido contentor anterior job-s2-1-1797262734 (job reentregue)
+15:39:52 [w2b] s2-1-1797262734 -> DONE (ack)
+\end{lstlisting}
+
+\subsection{Replicação, falha do líder e transferência de estado (fase 3)}
+
+No arranque, o s1 fica sem líder até haver quórum; quando o s2 entra, o s1 envia-lhe o estado e passa a líder:
+
+\begin{lstlisting}
+[grupo s1] vista [s1] (quórum 2/3, líder nenhum), entrou [s1]
+[grupo s1] vista [s1, s2] (quórum 2/3, líder s1), entrou [s2]
+[grupo s1] estado enviado a s2
+[grupo s1] PASSOU A LÍDER
+\end{lstlisting}
+
+\textbf{Falha do líder.} Depois de \code{kill -9} ao s1, o s2 recebe a nova vista, passa a líder e as ocorrências
+seguintes são disparadas à hora planeada. O cliente A, ligado ao s3, mostra a sequência sem falhas: a
+ocorrência das 15:42:14 foi disparada pelo s1 e a das 15:42:34 já pelo s2:
+
+\begin{lstlisting}
+s1:  15:42:14  publish jobs.report   execId=s2-1-1797262934  scheduled=15:42:14 atraso=0s
+                                                            <- kill -9 ao s1
+s2:  [grupo s2] vista [s2, s3] (quórum 2/3, líder s2), saiu [s1]
+     [grupo s2] PASSOU A LÍDER
+     15:42:34  publish jobs.report   execId=s2-1-1797262954  scheduled=15:42:34 atraso=0s
+A:   [watch] s2-1-1797262934  DONE  planeada 15:42:14  resultado=results/s2-1/1797262934
+     [watch] s2-1-1797262954  DONE  planeada 15:42:34  resultado=results/s2-1/1797262954
+\end{lstlisting}
+
+\textbf{Entrada de uma réplica.} O s1, relançado, recebe o estado antes de responder a pedidos (o s2 e o s3
+enviam-lho; instala o primeiro) e, por ter o nome mais baixo, volta a ser líder; o s2 regista
+\code{deixou de ser líder}:
+
+\begin{lstlisting}
+[grupo s1] vista [s1, s2, s3] (quórum 2/3, líder s1), entrou [s1, s2, s3]
+[grupo s1] à espera do estado de um membro atual
+[grupo s1] pronta: estado recebido de s2 (1 tarefas, 16 execuções, 0 operações guardadas)
+[grupo s1] PASSOU A LÍDER
+\end{lstlisting}
+
+\textbf{Perda de quórum.} No fim, ao parar as réplicas uma a uma, o s2 ficou sozinho e deixou de disparar:
+
+\begin{lstlisting}
+[grupo s2] vista [s2] (quórum 2/3, líder nenhum), saiu [s3]
+[grupo s2] deixou de ser líder
+[s2] não é líder: não dispara nem consome results
+\end{lstlisting}
+
+\textbf{Perda total de réplicas.} Durante os testes as três réplicas foram paradas ao mesmo tempo. As tarefas
+perderam-se, como previsto (secção~\ref{sec:limitacoes}), e a mensagem pendente em \code{results} ficou sem consumidor até haver de
+novo um líder.

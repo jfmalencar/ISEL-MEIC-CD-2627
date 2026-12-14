@@ -1,0 +1,32 @@
+nohup: ignoring input
+[spread] s2 ligado ao daemon localhost:4803 (grupo privado #s2#vm2)
+Réplica s2 no grupo sched (3 réplicas configuradas, quórum 2)
+[grupo s2] vista [s1, s2] (quórum 2/3, líder s1), entrou [s1, s2]
+[grupo s2] à espera do estado de um membro atual
+[grupo s2] pronta: estado recebido de s1 (0 tarefas, 0 execuções, 0 operações guardadas)
+Agendador s2 (spread): gRPC no porto 9000, RabbitMQ em amqp://tp2:***@tp02-vm01:5672, input_dir verificado em /data
+[grupo s2] vista [s1, s2, s3] (quórum 2/3, líder s1), entrou [s3]
+[grupo s2] estado enviado a s3
+[grpc] RegisterTask s2-1 (report, de 20 em 20 s, input/sales)
+[grupo s2] vista [s2, s3] (quórum 2/3, líder s2), saiu [s1]
+[grupo s2] PASSOU A LÍDER
+[s2] líder: dispara tarefas e consome results
+15:42:34  publish jobs.report   execId=s2-1-1797262954        scheduled=15:42:34 atraso=0s
+[results] s2-1-1797262954 DONE
+15:42:54  publish jobs.report   execId=s2-1-1797262974        scheduled=15:42:54 atraso=0s
+[results] s2-1-1797262974 DONE
+15:43:14  publish jobs.report   execId=s2-1-1797262994        scheduled=15:43:14 atraso=0s
+[results] s2-1-1797262994 DONE
+[grupo s2] vista [s1, s2, s3] (quórum 2/3, líder s1), entrou [s1]
+[grupo s2] estado enviado a s1
+[grupo s2] deixou de ser líder
+[s2] não é líder: não dispara nem consome results
+[grupo s2] vista [s2, s3] (quórum 2/3, líder s2), saiu [s1]
+[grupo s2] PASSOU A LÍDER
+[s2] líder: dispara tarefas e consome results
+15:46:54  publish jobs.report   execId=s2-1-1797263214        scheduled=15:46:54 atraso=0s
+[grupo s2] vista [s2] (quórum 2/3, líder nenhum), saiu [s3]
+[grupo s2] deixou de ser líder
+[s2] não é líder: não dispara nem consome results
+A terminar...
+LISTENER: told to exit so returning

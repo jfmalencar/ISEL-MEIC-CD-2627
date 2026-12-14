@@ -1,0 +1,102 @@
+\section{Decisões de desenho}
+
+A decisão central é que o estado do agendador só muda através de três operações (\code{REGISTER},
+\code{DISPATCHED}, \code{FINISHED}), aplicadas por ordem numa única thread de estado. As fases seguintes
+reutilizam esta estrutura: na fase 3 as mesmas operações passam a ser difundidas no grupo Spread em vez de
+aplicadas localmente.
+
+\subsection{Agendador (fases 1 e 2)}
+
+\begin{itemize}
+  \item \textbf{Uma thread de estado.} Os pedidos gRPC, os ticks do relógio (1\,s) e os resultados do RabbitMQ
+        entregam o trabalho à thread \code{state}, que lê e altera o \code{SchedulerState}. Não há locks no estado.
+  \item \textbf{\code{StateLog} como ponto único de alteração.} Em modo \code{single}, o \code{LocalLog} aplica a
+        operação logo. Em modo \code{spread}, o \code{SpreadLog} difunde-a e o future do \code{submit} só conclui
+        quando a operação é entregue e aplicada.
+  \item \textbf{Tarefas e execuções em memória.} Cada tarefa guarda $t_0$, o intervalo e $k$, a próxima
+        ocorrência. Cada execução guarda o estado (\code{DISPATCHED}, \code{DONE}, \code{FAILED}), o
+        \code{result\_path} ou o erro. Não há base de dados.
+  \item \textbf{Ids sem coordenação.} As tarefas têm id \code{nomeDaRéplica-contador} (ex.: \code{s1-3}), único
+        mesmo com pedidos em réplicas diferentes. Uma réplica que recebe o estado continua a numeração a partir do
+        maior id que conhece.
+  \item \textbf{Validação do \code{input\_dir}.} Só são aceites caminhos \code{input/...}, relativos a \code{/data},
+        e o agendador confirma que a diretoria existe (\code{--data-root}). Caso contrário responde
+        \code{INVALID\_ARGUMENT}. O worker volta a validar o caminho.
+\end{itemize}
+
+\subsection{RabbitMQ e worker}
+
+\begin{itemize}
+  \item \textbf{Topologia durável.} Os exchanges e as filas são duráveis e as mensagens persistentes. O agendador e
+        os workers usam confirmações do publicador (\code{confirmSelect} e \code{waitForConfirms}).
+  \item \textbf{Ack manual e \code{basicQos(1, true)}.} Cada worker tem no máximo um job sem ack, mesmo a consumir
+        as três filas. Os jobs seguintes vão para workers livres, e escalar é lançar mais processos.
+  \item \textbf{Execução de um job.} O worker cria \code{results/<taskId>/<scheduledTime>/}, remove um contentor
+        \code{job-<execId>} deixado por um worker que morreu, lança o contentor com docker-java e decide pelo
+        código de saída: 0 dá \code{DONE}; outro valor dá \code{FAILED} com o stderr do contentor. No fim remove o
+        contentor.
+  \item \textbf{Falha da tarefa e falha da infraestrutura são tratadas de forma diferente.} Uma tarefa que termina
+        com erro dá \code{FAILED}, é confirmada e não é repetida. Se o próprio Docker falhar, o worker não publica
+        estado e faz \code{basicNack} com reposição na fila, para outro worker tentar.
+  \item \textbf{Paragem ordenada.} Ao receber SIGTERM, o worker para o contentor em execução. Como não houve ack,
+        o job volta à fila.
+\end{itemize}
+
+\subsection{Ordem dos passos}
+
+A ordem dos passos é o que garante que uma falha entre dois deles não perde trabalho. No pior caso uma execução
+repete-se, o que o enunciado aceita.
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{@{}p{2.4cm}LL@{}}
+\toprule
+\textbf{Passo} & \textbf{Ordem escolhida} & \textbf{Falha entre os dois passos} \\
+\midrule
+Disparo (líder) & Publicar o job e esperar a confirmação, depois difundir \code{DISPATCHED} & O novo líder volta a disparar a mesma ocorrência com o mesmo \code{execId}. Na ordem inversa a ocorrência perdia-se \\
+Worker & Executar, publicar o estado com confirmação, depois ack do job & O job é reentregue e executado de novo. O estado repetido é ignorado \\
+Resultado (líder) & Difundir \code{FINISHED}, depois ack de \code{results} & A mensagem volta à fila e o novo líder trata-a. Com o ack primeiro, a execução ficava \code{DISPATCHED} para sempre \\
+\code{TriggerNow} (qualquer réplica) & Fixar \code{scheduledTime} = agora, difundir \code{TRIGGER}, responder ao cliente; o líder publica e difunde \code{DISPATCHED} sem mexer em $k$ & O pedido perde-se se o líder falhar nesse instante (aceite em 5.1) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Como o RabbitMQ entrega \emph{at-least-once}, todas as atualizações são idempotentes. Um resultado repetido, ou de
+uma execução desconhecida, é ignorado. A diretoria de resultado depende só do \code{execId}, por isso uma
+reexecução reescreve a mesma diretoria.
+
+\subsection{Replicação com Spread (fase 3)}
+
+\begin{itemize}
+  \item \textbf{Máquina de estados replicada.} Cada operação é difundida ao grupo \code{sched} e aplicada por todas
+        as réplicas, incluindo a que a enviou, pela ordem de entrega. As três cópias do estado ficam iguais sem
+        base de dados partilhada.
+  \item \textbf{Serviço SAFE e não AGREED.} Com AGREED, o líder podia receber o seu próprio \code{FINISHED}, fazer o
+        ack de \code{results} e falhar antes de os outros daemons terem a mensagem. O resultado perdia-se. Com SAFE
+        só há entrega quando todos os daemons da vista têm a mensagem.
+  \item \textbf{Líder sem algoritmo de eleição.} O líder é a réplica com o nome mais baixo na vista. Todas recebem
+        as mesmas vistas pela mesma ordem e chegam à mesma conclusão sem trocar mensagens.
+  \item \textbf{Quórum.} Só há líder se a vista tiver a maioria das réplicas configuradas (2 de 3). Numa partição,
+        no máximo um lado dispara.
+  \item \textbf{Mudança de papel.} Ao passar a líder, a réplica liga o \code{Ticker} e o consumidor de
+        \code{results}. O primeiro tick dispara as ocorrências em atraso com o \code{scheduledTime} original. Ao
+        deixar de ser líder, desliga o \code{Ticker} e cancela o consumidor (\code{basicCancel}).
+  \item \textbf{Qualquer réplica atende pedidos.} \code{RegisterTask} e \code{TriggerNow} são difundidos por quem
+        os recebe. As consultas leem a cópia local.
+\end{itemize}
+
+\subsection{Transferência de estado}
+
+Uma réplica que entra no grupo guarda as operações que lhe são entregues e responde \code{UNAVAILABLE} até ter
+estado. Cada membro antigo envia-lhe, por unicast, o snapshot tirado quando processa a vista de entrada. A réplica
+nova instala o primeiro snapshot, ignora os repetidos e aplica as operações guardadas.
+
+Isto é correto por causa da sincronia virtual: as mensagens entregues depois da vista são as mesmas para todos os
+membros. Snapshot mais operações guardadas é, por isso, igual ao estado das outras réplicas. O primeiro membro do
+grupo começa com o estado vazio.
+
+\subsection{Armazenamento partilhado (fase 4)}
+
+O volume GlusterFS \code{replica 3} tem um brick em cada VM e está montado em \code{/data} nas três. O código não
+muda entre as fases 2 e 4: só o \code{--data-root} aponta para o ponto de montagem. Um resultado escrito por um
+worker numa VM fica visível nas outras duas, e o volume continua disponível se uma VM falhar.

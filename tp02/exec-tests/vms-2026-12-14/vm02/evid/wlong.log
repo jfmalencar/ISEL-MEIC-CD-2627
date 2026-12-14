@@ -1,0 +1,7 @@
+nohup: ignoring input
+[wlong] a consumir jobs.report
+[wlong] a consumir jobs.archive
+[wlong] a consumir jobs.checksum
+Worker wlong pronto: imagem tp2-tasks:1.0, dados em /data, duration=40s
+15:39:05 [wlong] job s2-1-1797262734 (report)
+[wlong]   contentor job-s2-1-1797262734: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797262734 --duration 40

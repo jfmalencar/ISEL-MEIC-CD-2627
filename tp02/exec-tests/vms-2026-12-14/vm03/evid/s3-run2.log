@@ -1,0 +1,39 @@
+nohup: ignoring input
+[spread] s3 ligado ao daemon localhost:4803 (grupo privado #s3#vm3)
+Réplica s3 no grupo sched (3 réplicas configuradas, quórum 2)
+[grupo s3] vista [s1, s2, s3] (quórum 2/3, líder s1), entrou [s1, s2, s3]
+[grupo s3] à espera do estado de um membro atual
+[grupo s3] pronta: estado recebido de s1 (0 tarefas, 0 execuções, 0 operações guardadas)
+Agendador s3 (spread): gRPC no porto 9000, RabbitMQ em amqp://tp2:***@tp02-vm01:5672, input_dir verificado em /data
+[watch] cliente ligado (1 ligados)
+[grupo s3] vista [s2, s3] (quórum 2/3, líder s2), saiu [s1]
+[grupo s3] vista [s1, s2, s3] (quórum 2/3, líder s1), entrou [s1]
+[grupo s3] estado enviado a s1
+Dec 14, 2026 3:45:05 PM io.grpc.netty.shaded.io.grpc.netty.NettyServerTransport notifyTerminated
+INFO: Transport failed
+io.grpc.netty.shaded.io.netty.handler.codec.http2.Http2Exception: HTTP/2 client preface string missing or corrupt. Hex dump for received bytes: 000663656e7379730100b3a9030764656661756c74076465
+	at io.grpc.netty.shaded.io.netty.handler.codec.http2.Http2Exception.connectionError(Http2Exception.java:98)
+	at io.grpc.netty.shaded.io.netty.handler.codec.http2.Http2ConnectionHandler$PrefaceDecoder.readClientPrefaceString(Http2ConnectionHandler.java:326)
+	at io.grpc.netty.shaded.io.netty.handler.codec.http2.Http2ConnectionHandler$PrefaceDecoder.decode(Http2ConnectionHandler.java:255)
+	at io.grpc.netty.shaded.io.netty.handler.codec.http2.Http2ConnectionHandler.decode(Http2ConnectionHandler.java:473)
+	at io.grpc.netty.shaded.io.netty.handler.codec.ByteToMessageDecoder.decodeRemovalReentryProtection(ByteToMessageDecoder.java:545)
+	at io.grpc.netty.shaded.io.netty.handler.codec.ByteToMessageDecoder.callDecode(ByteToMessageDecoder.java:484)
+	at io.grpc.netty.shaded.io.netty.handler.codec.ByteToMessageDecoder.channelRead(ByteToMessageDecoder.java:296)
+	at io.grpc.netty.shaded.io.netty.channel.AbstractChannelHandlerContext.fireChannelRead(AbstractChannelHandlerContext.java:357)
+	at io.grpc.netty.shaded.io.netty.channel.DefaultChannelPipeline$HeadContext.channelRead(DefaultChannelPipeline.java:1429)
+	at io.grpc.netty.shaded.io.netty.channel.DefaultChannelPipeline.fireChannelRead(DefaultChannelPipeline.java:918)
+	at io.grpc.netty.shaded.io.netty.channel.epoll.AbstractEpollStreamChannel$EpollStreamUnsafe.epollInReady(AbstractEpollStreamChannel.java:804)
+	at io.grpc.netty.shaded.io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe.handle(AbstractEpollChannel.java:487)
+	at io.grpc.netty.shaded.io.netty.channel.epoll.EpollIoHandler$DefaultEpollIoRegistration.handle(EpollIoHandler.java:349)
+	at io.grpc.netty.shaded.io.netty.channel.epoll.EpollIoHandler.processReady(EpollIoHandler.java:548)
+	at io.grpc.netty.shaded.io.netty.channel.epoll.EpollIoHandler.run(EpollIoHandler.java:491)
+	at io.grpc.netty.shaded.io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at io.grpc.netty.shaded.io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at io.grpc.netty.shaded.io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)
+	at io.grpc.netty.shaded.io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.grpc.netty.shaded.io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+[grupo s3] vista [s2, s3] (quórum 2/3, líder s2), saiu [s1]
+A terminar...
+SpreadException: spread.SpreadException: Connection closed while reading message header

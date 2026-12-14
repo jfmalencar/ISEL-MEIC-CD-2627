@@ -1,0 +1,295 @@
+Ligado ao agendador em 34.51.196.205:9000
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+5
+A observar as execuções. Enter para parar.
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/Users/rodrigovitorino/Documents/Universidade/Mestrado/CD/ISEL-MEIC-CD-2627/tp02/claude-cron/clientApp/build/libs/clientApp-1.0-jar-with-dependencies.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+  [watch] s2-1-1797260839          DISPATCHED planeada 15:07:19
+  [watch] s2-1-1797260839          DONE       planeada 15:07:19  resultado=results/s2-1/1797260839
+  [watch] s2-1-1797260859          DISPATCHED planeada 15:07:39
+  [watch] s2-1-1797260859          DONE       planeada 15:07:39  resultado=results/s2-1/1797260859
+  [watch] s2-1-1797260879          DISPATCHED planeada 15:07:59
+  [watch] s2-1-1797260879          DONE       planeada 15:07:59  resultado=results/s2-1/1797260879
+  [watch] s2-1-1797260899          DISPATCHED planeada 15:08:19
+  [watch] s2-1-1797260899          DONE       planeada 15:08:19  resultado=results/s2-1/1797260899
+  [watch] s2-1-1797260919          DISPATCHED planeada 15:08:39
+  [watch] s2-1-1797260919          DONE       planeada 15:08:39  resultado=results/s2-1/1797260919
+  [watch] s2-1-1797260939          DISPATCHED planeada 15:08:59
+  [watch] s2-1-1797260939          DONE       planeada 15:08:59  resultado=results/s2-1/1797260939
+  [watch] s2-1-1797260959          DISPATCHED planeada 15:09:19
+  [watch] s2-1-1797260959          DONE       planeada 15:09:19  resultado=results/s2-1/1797260959
+  [watch] s2-1-1797260979          DISPATCHED planeada 15:09:39
+  [watch] s2-1-1797260979          DONE       planeada 15:09:39  resultado=results/s2-1/1797260979
+  [watch] s2-1-1797260999          DISPATCHED planeada 15:09:59
+  [watch] s2-1-1797260999          DONE       planeada 15:09:59  resultado=results/s2-1/1797260999
+  [watch] s2-1-1797261019          DISPATCHED planeada 15:10:19
+  [watch] s2-1-1797261019          DONE       planeada 15:10:19  resultado=results/s2-1/1797261019
+  [watch] s2-1-1797261039          DISPATCHED planeada 15:10:39
+  [watch] s2-1-1797261039          DONE       planeada 15:10:39  resultado=results/s2-1/1797261039
+  [watch] s2-1-1797261059          DISPATCHED planeada 15:10:59
+  [watch] s2-1-1797261059          DONE       planeada 15:10:59  resultado=results/s2-1/1797261059
+  [watch] s2-1-1797261079          DISPATCHED planeada 15:11:19
+  [watch] s2-1-1797261079          DONE       planeada 15:11:19  resultado=results/s2-1/1797261079
+  [watch] s2-1-1797261099          DISPATCHED planeada 15:11:39
+  [watch] s2-1-1797261099          DONE       planeada 15:11:39  resultado=results/s2-1/1797261099
+  [watch] s2-1-1797261119          DISPATCHED planeada 15:11:59
+  [watch] s2-1-1797261119          DONE       planeada 15:11:59  resultado=results/s2-1/1797261119
+  [watch] s2-1-1797261139          DISPATCHED planeada 15:12:19
+  [watch] s2-1-1797261139          DONE       planeada 15:12:19  resultado=results/s2-1/1797261139
+  [watch] s2-1-1797261159          DISPATCHED planeada 15:12:39
+  [watch] s2-1-1797261159          DONE       planeada 15:12:39  resultado=results/s2-1/1797261159
+  [watch] s2-1-1797261179          DISPATCHED planeada 15:12:59
+  [watch] s2-1-1797261179          DONE       planeada 15:12:59  resultado=results/s2-1/1797261179
+  [watch] s2-2-1797261186          DISPATCHED planeada 15:13:06
+  [watch] s2-2-1797261186          DONE       planeada 15:13:06  resultado=results/s2-2/1797261186
+  [watch] s2-1-1797261199          DISPATCHED planeada 15:13:19
+  [watch] s2-1-1797261199          DONE       planeada 15:13:19  resultado=results/s2-1/1797261199
+  [watch] s2-2-1797261211          DISPATCHED planeada 15:13:31
+  [watch] s2-2-1797261211          DONE       planeada 15:13:31  resultado=results/s2-2/1797261211
+  [watch] s2-3-1797261216          DISPATCHED planeada 15:13:36
+  [watch] s2-3-1797261216          FAILED     planeada 15:13:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261219          DISPATCHED planeada 15:13:39
+  [watch] s2-1-1797261219          DONE       planeada 15:13:39  resultado=results/s2-1/1797261219
+  [watch] s2-2-1797261236          DISPATCHED planeada 15:13:56
+  [watch] s2-2-1797261236          DONE       planeada 15:13:56  resultado=results/s2-2/1797261236
+  [watch] s2-1-1797261239          DISPATCHED planeada 15:13:59
+  [watch] s2-1-1797261239          DONE       planeada 15:13:59  resultado=results/s2-1/1797261239
+  [watch] s2-3-1797261246          DISPATCHED planeada 15:14:06
+  [watch] s2-3-1797261246          FAILED     planeada 15:14:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261259          DISPATCHED planeada 15:14:19
+  [watch] s2-1-1797261259          DONE       planeada 15:14:19  resultado=results/s2-1/1797261259
+  [watch] s2-2-1797261261          DISPATCHED planeada 15:14:21
+  [watch] s2-2-1797261261          DONE       planeada 15:14:21  resultado=results/s2-2/1797261261
+  [watch] s2-3-1797261276          DISPATCHED planeada 15:14:36
+  [watch] s2-3-1797261276          FAILED     planeada 15:14:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261279          DISPATCHED planeada 15:14:39
+  [watch] s2-1-1797261279          DONE       planeada 15:14:39  resultado=results/s2-1/1797261279
+  [watch] s2-2-1797261286          DISPATCHED planeada 15:14:46
+  [watch] s2-2-1797261286          DONE       planeada 15:14:46  resultado=results/s2-2/1797261286
+  [watch] s2-1-1797261299          DISPATCHED planeada 15:14:59
+  [watch] s2-1-1797261299          DONE       planeada 15:14:59  resultado=results/s2-1/1797261299
+  [watch] s2-3-1797261306          DISPATCHED planeada 15:15:06
+  [watch] s2-3-1797261306          FAILED     planeada 15:15:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-2-1797261311          DISPATCHED planeada 15:15:11
+  [watch] s2-4-1797261311          DISPATCHED planeada 15:15:11
+  [watch] s2-4-1797261311          DONE       planeada 15:15:11  resultado=results/s2-4/1797261311
+  [watch] s2-2-1797261311          DONE       planeada 15:15:11  resultado=results/s2-2/1797261311
+  [watch] s2-1-1797261319          DISPATCHED planeada 15:15:19
+  [watch] s2-1-1797261319          DONE       planeada 15:15:19  resultado=results/s2-1/1797261319
+  [watch] s2-2-1797261336          DISPATCHED planeada 15:15:36
+  [watch] s2-3-1797261336          DISPATCHED planeada 15:15:36
+  [watch] s2-2-1797261336          DONE       planeada 15:15:36  resultado=results/s2-2/1797261336
+  [watch] s2-3-1797261336          FAILED     planeada 15:15:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261339          DISPATCHED planeada 15:15:39
+  [watch] s2-1-1797261339          DONE       planeada 15:15:39  resultado=results/s2-1/1797261339
+  [watch] s2-4-1797261341          DISPATCHED planeada 15:15:41
+  [watch] s2-4-1797261341          DONE       planeada 15:15:41  resultado=results/s2-4/1797261341
+  [watch] s2-1-1797261359          DISPATCHED planeada 15:15:59
+  [watch] s2-1-1797261359          DONE       planeada 15:15:59  resultado=results/s2-1/1797261359
+  [watch] s2-2-1797261361          DISPATCHED planeada 15:16:01
+  [watch] s2-2-1797261361          DONE       planeada 15:16:01  resultado=results/s2-2/1797261361
+  [watch] s2-3-1797261366          DISPATCHED planeada 15:16:06
+  [watch] s2-3-1797261366          FAILED     planeada 15:16:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-4-1797261371          DISPATCHED planeada 15:16:11
+  [watch] s2-4-1797261371          DONE       planeada 15:16:11  resultado=results/s2-4/1797261371
+  [watch] s2-1-1797261379          DISPATCHED planeada 15:16:19
+  [watch] s2-1-1797261379          DONE       planeada 15:16:19  resultado=results/s2-1/1797261379
+  [watch] s2-2-1797261386          DISPATCHED planeada 15:16:26
+  [watch] s2-2-1797261386          DONE       planeada 15:16:26  resultado=results/s2-2/1797261386
+  [watch] s2-3-1797261396          DISPATCHED planeada 15:16:36
+  [watch] s2-3-1797261396          FAILED     planeada 15:16:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261399          DISPATCHED planeada 15:16:39
+  [watch] s2-1-1797261399          DONE       planeada 15:16:39  resultado=results/s2-1/1797261399
+  [watch] s2-4-1797261401          DISPATCHED planeada 15:16:41
+  [watch] s2-4-1797261401          DONE       planeada 15:16:41  resultado=results/s2-4/1797261401
+  [watch] s2-2-1797261411          DISPATCHED planeada 15:16:51
+  [watch] s2-2-1797261411          DONE       planeada 15:16:51  resultado=results/s2-2/1797261411
+  [watch] s2-1-1797261419          DISPATCHED planeada 15:16:59
+  [watch] s2-1-1797261419          DONE       planeada 15:16:59  resultado=results/s2-1/1797261419
+  [watch] s2-3-1797261426          DISPATCHED planeada 15:17:06
+  [watch] s2-3-1797261426          FAILED     planeada 15:17:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-4-1797261431          DISPATCHED planeada 15:17:11
+  [watch] s2-4-1797261431          DONE       planeada 15:17:11  resultado=results/s2-4/1797261431
+  [watch] s2-2-1797261436          DISPATCHED planeada 15:17:16
+  [watch] s2-2-1797261436          DONE       planeada 15:17:16  resultado=results/s2-2/1797261436
+  [watch] s2-1-1797261439          DISPATCHED planeada 15:17:19
+  [watch] s2-1-1797261439          DONE       planeada 15:17:19  resultado=results/s2-1/1797261439
+  [watch] s2-3-1797261456          DISPATCHED planeada 15:17:36
+  [watch] s2-3-1797261456          FAILED     planeada 15:17:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261459          DISPATCHED planeada 15:17:39
+  [watch] s2-1-1797261459          DONE       planeada 15:17:39  resultado=results/s2-1/1797261459
+  [watch] s2-2-1797261461          DISPATCHED planeada 15:17:41
+  [watch] s2-4-1797261461          DISPATCHED planeada 15:17:41
+  [watch] s2-2-1797261461          DONE       planeada 15:17:41  resultado=results/s2-2/1797261461
+  [watch] s2-4-1797261461          DONE       planeada 15:17:41  resultado=results/s2-4/1797261461
+  [watch] s2-1-1797261479          DISPATCHED planeada 15:17:59
+  [watch] s2-1-1797261479          DONE       planeada 15:17:59  resultado=results/s2-1/1797261479
+  [watch] s2-2-1797261486          DISPATCHED planeada 15:18:06
+  [watch] s2-3-1797261486          DISPATCHED planeada 15:18:06
+  [watch] s2-2-1797261486          DONE       planeada 15:18:06  resultado=results/s2-2/1797261486
+  [watch] s2-3-1797261486          FAILED     planeada 15:18:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-4-1797261491          DISPATCHED planeada 15:18:11
+  [watch] s2-4-1797261491          DONE       planeada 15:18:11  resultado=results/s2-4/1797261491
+  [watch] s2-1-1797261499          DISPATCHED planeada 15:18:19
+  [watch] s2-1-1797261499          DONE       planeada 15:18:19  resultado=results/s2-1/1797261499
+  [watch] s2-2-1797261511          DISPATCHED planeada 15:18:31
+  [watch] s2-2-1797261511          DONE       planeada 15:18:31  resultado=results/s2-2/1797261511
+  [watch] s2-3-1797261516          DISPATCHED planeada 15:18:36
+  [watch] s2-3-1797261516          FAILED     planeada 15:18:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261519          DISPATCHED planeada 15:18:39
+  [watch] s2-1-1797261519          DONE       planeada 15:18:39  resultado=results/s2-1/1797261519
+  [watch] s2-4-1797261521          DISPATCHED planeada 15:18:41
+  [watch] s2-4-1797261521          DONE       planeada 15:18:41  resultado=results/s2-4/1797261521
+  [watch] s2-2-1797261536          DISPATCHED planeada 15:18:56
+  [watch] s2-2-1797261536          DONE       planeada 15:18:56  resultado=results/s2-2/1797261536
+  [watch] s2-1-1797261539          DISPATCHED planeada 15:18:59
+  [watch] s2-1-1797261539          DONE       planeada 15:18:59  resultado=results/s2-1/1797261539
+  [watch] s2-3-1797261546          DISPATCHED planeada 15:19:06
+  [watch] s2-3-1797261546          FAILED     planeada 15:19:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-4-1797261551          DISPATCHED planeada 15:19:11
+  [watch] s2-4-1797261551          DONE       planeada 15:19:11  resultado=results/s2-4/1797261551
+  [watch] s2-1-1797261559          DISPATCHED planeada 15:19:19
+  [watch] s2-1-1797261559          DONE       planeada 15:19:19  resultado=results/s2-1/1797261559
+  [watch] s2-2-1797261561          DISPATCHED planeada 15:19:21
+  [watch] s2-2-1797261561          DONE       planeada 15:19:21  resultado=results/s2-2/1797261561
+  [watch] s2-3-1797261576          DISPATCHED planeada 15:19:36
+  [watch] s2-3-1797261576          FAILED     planeada 15:19:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261579          DISPATCHED planeada 15:19:39
+  [watch] s2-1-1797261579          DONE       planeada 15:19:39  resultado=results/s2-1/1797261579
+  [watch] s2-4-1797261581          DISPATCHED planeada 15:19:41
+  [watch] s2-4-1797261581          DONE       planeada 15:19:41  resultado=results/s2-4/1797261581
+  [watch] s2-2-1797261586          DISPATCHED planeada 15:19:46
+  [watch] s2-2-1797261586          DONE       planeada 15:19:46  resultado=results/s2-2/1797261586
+  [watch] s2-1-1797261599          DISPATCHED planeada 15:19:59
+  [watch] s2-1-1797261599          DONE       planeada 15:19:59  resultado=results/s2-1/1797261599
+  [watch] s2-3-1797261606          DISPATCHED planeada 15:20:06
+  [watch] s2-3-1797261606          FAILED     planeada 15:20:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-2-1797261611          DISPATCHED planeada 15:20:11
+  [watch] s2-4-1797261611          DISPATCHED planeada 15:20:11
+  [watch] s2-4-1797261611          DONE       planeada 15:20:11  resultado=results/s2-4/1797261611
+  [watch] s2-1-1797261612          DISPATCHED planeada 15:20:12
+  [watch] s2-2-1797261611          DONE       planeada 15:20:11  resultado=results/s2-2/1797261611
+  [watch] s2-1-1797261612          DONE       planeada 15:20:12  resultado=results/s2-1/1797261612
+  [watch] s2-1-1797261619          DISPATCHED planeada 15:20:19
+  [watch] s2-1-1797261619          DONE       planeada 15:20:19  resultado=results/s2-1/1797261619
+  [watch] s2-2-1797261636          DISPATCHED planeada 15:20:36
+  [watch] s2-3-1797261636          DISPATCHED planeada 15:20:36
+  [watch] s2-3-1797261636          FAILED     planeada 15:20:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-2-1797261636          DONE       planeada 15:20:36  resultado=results/s2-2/1797261636
+  [watch] s2-1-1797261639          DISPATCHED planeada 15:20:39
+  [watch] s2-1-1797261639          DONE       planeada 15:20:39  resultado=results/s2-1/1797261639
+  [watch] s2-4-1797261641          DISPATCHED planeada 15:20:41
+  [watch] s2-4-1797261641          DONE       planeada 15:20:41  resultado=results/s2-4/1797261641
+  [watch] s2-1-1797261659          DISPATCHED planeada 15:20:59
+  [watch] s2-1-1797261659          DONE       planeada 15:20:59  resultado=results/s2-1/1797261659
+  [watch] s2-2-1797261661          DISPATCHED planeada 15:21:01
+  [watch] s2-2-1797261661          DONE       planeada 15:21:01  resultado=results/s2-2/1797261661
+  [watch] s2-3-1797261666          DISPATCHED planeada 15:21:06
+  [watch] s2-3-1797261666          FAILED     planeada 15:21:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-4-1797261671          DISPATCHED planeada 15:21:11
+  [watch] s2-4-1797261671          DONE       planeada 15:21:11  resultado=results/s2-4/1797261671
+  [watch] s2-1-1797261679          DISPATCHED planeada 15:21:19
+  [watch] s2-1-1797261679          DONE       planeada 15:21:19  resultado=results/s2-1/1797261679
+  [watch] s2-2-1797261686          DISPATCHED planeada 15:21:26
+  [watch] s2-2-1797261686          DONE       planeada 15:21:26  resultado=results/s2-2/1797261686
+  [watch] s2-3-1797261696          DISPATCHED planeada 15:21:36
+  [watch] s2-3-1797261696          FAILED     planeada 15:21:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261699          DISPATCHED planeada 15:21:39
+  [watch] s2-1-1797261699          DONE       planeada 15:21:39  resultado=results/s2-1/1797261699
+  [watch] s2-4-1797261701          DISPATCHED planeada 15:21:41
+  [watch] s2-4-1797261701          DONE       planeada 15:21:41  resultado=results/s2-4/1797261701
+  [watch] s2-2-1797261711          DISPATCHED planeada 15:21:51
+  [watch] s2-2-1797261711          DONE       planeada 15:21:51  resultado=results/s2-2/1797261711
+  [watch] s2-1-1797261719          DISPATCHED planeada 15:21:59
+  [watch] s2-1-1797261719          DONE       planeada 15:21:59  resultado=results/s2-1/1797261719
+  [watch] s2-3-1797261726          DISPATCHED planeada 15:22:06
+  [watch] s2-3-1797261726          FAILED     planeada 15:22:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-4-1797261731          DISPATCHED planeada 15:22:11
+  [watch] s2-4-1797261731          DONE       planeada 15:22:11  resultado=results/s2-4/1797261731
+  [watch] s2-2-1797261736          DISPATCHED planeada 15:22:16
+  [watch] s2-2-1797261736          DONE       planeada 15:22:16  resultado=results/s2-2/1797261736
+  [watch] s2-1-1797261739          DISPATCHED planeada 15:22:19
+  [watch] s2-1-1797261739          DONE       planeada 15:22:19  resultado=results/s2-1/1797261739
+  [watch] s2-1-1797261747          DISPATCHED planeada 15:22:27
+  [watch] s2-1-1797261747          DONE       planeada 15:22:27  resultado=results/s2-1/1797261747
+  [watch] s2-3-1797261756          DISPATCHED planeada 15:22:36
+  [watch] s2-3-1797261756          FAILED     planeada 15:22:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261759          DISPATCHED planeada 15:22:39
+  [watch] s2-1-1797261759          DONE       planeada 15:22:39  resultado=results/s2-1/1797261759
+  [watch] s2-2-1797261761          DISPATCHED planeada 15:22:41
+  [watch] s2-4-1797261761          DISPATCHED planeada 15:22:41
+  [watch] s2-4-1797261761          DONE       planeada 15:22:41  resultado=results/s2-4/1797261761
+  [watch] s2-2-1797261761          DONE       planeada 15:22:41  resultado=results/s2-2/1797261761
+  [watch] s2-1-1797261779          DISPATCHED planeada 15:22:59
+  [watch] s2-1-1797261779          DONE       planeada 15:22:59  resultado=results/s2-1/1797261779
+  [watch] s2-2-1797261786          DISPATCHED planeada 15:23:06
+  [watch] s2-3-1797261786          DISPATCHED planeada 15:23:06
+  [watch] s2-2-1797261786          DONE       planeada 15:23:06  resultado=results/s2-2/1797261786
+  [watch] s2-3-1797261786          FAILED     planeada 15:23:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-4-1797261791          DISPATCHED planeada 15:23:11
+  [watch] s2-4-1797261791          DONE       planeada 15:23:11  resultado=results/s2-4/1797261791
+  [watch] s2-1-1797261799          DISPATCHED planeada 15:23:19
+  [watch] s2-1-1797261799          DONE       planeada 15:23:19  resultado=results/s2-1/1797261799
+  [watch] s2-2-1797261811          DISPATCHED planeada 15:23:31
+  [watch] s2-2-1797261811          DONE       planeada 15:23:31  resultado=results/s2-2/1797261811
+  [watch] s2-3-1797261816          DISPATCHED planeada 15:23:36
+  [watch] s2-3-1797261816          FAILED     planeada 15:23:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261819          DISPATCHED planeada 15:23:39
+  [watch] s2-1-1797261819          DONE       planeada 15:23:39  resultado=results/s2-1/1797261819
+  [watch] s2-4-1797261821          DISPATCHED planeada 15:23:41
+  [watch] s2-4-1797261821          DONE       planeada 15:23:41  resultado=results/s2-4/1797261821
+  [watch] s2-2-1797261836          DISPATCHED planeada 15:23:56
+  [watch] s2-2-1797261836          DONE       planeada 15:23:56  resultado=results/s2-2/1797261836
+  [watch] s2-1-1797261839          DISPATCHED planeada 15:23:59
+  [watch] s2-1-1797261839          DONE       planeada 15:23:59  resultado=results/s2-1/1797261839
+  [watch] s2-3-1797261846          DISPATCHED planeada 15:24:06
+  [watch] s2-3-1797261846          FAILED     planeada 15:24:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-4-1797261851          DISPATCHED planeada 15:24:11
+  [watch] s2-4-1797261851          DONE       planeada 15:24:11  resultado=results/s2-4/1797261851
+  [watch] s2-1-1797261859          DISPATCHED planeada 15:24:19
+  [watch] s2-1-1797261859          DONE       planeada 15:24:19  resultado=results/s2-1/1797261859
+  [watch] s2-2-1797261861          DISPATCHED planeada 15:24:21
+  [watch] s2-2-1797261861          DONE       planeada 15:24:21  resultado=results/s2-2/1797261861
+  [watch] s2-3-1797261876          DISPATCHED planeada 15:24:36
+  [watch] s2-3-1797261876          FAILED     planeada 15:24:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261879          DISPATCHED planeada 15:24:39
+  [watch] s2-1-1797261879          DONE       planeada 15:24:39  resultado=results/s2-1/1797261879
+  [watch] s2-4-1797261881          DISPATCHED planeada 15:24:41
+  [watch] s2-4-1797261881          DONE       planeada 15:24:41  resultado=results/s2-4/1797261881
+  [watch] s2-2-1797261886          DISPATCHED planeada 15:24:46
+  [watch] s2-2-1797261886          DONE       planeada 15:24:46  resultado=results/s2-2/1797261886
+  [watch] s2-1-1797261899          DISPATCHED planeada 15:24:59
+  [watch] s2-1-1797261899          DONE       planeada 15:24:59  resultado=results/s2-1/1797261899
+  [watch] s2-3-1797261906          DISPATCHED planeada 15:25:06
+  [watch] s2-3-1797261906          FAILED     planeada 15:25:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-2-1797261911          DISPATCHED planeada 15:25:11
+  [watch] s2-4-1797261911          DISPATCHED planeada 15:25:11
+  [watch] s2-2-1797261911          DONE       planeada 15:25:11  resultado=results/s2-2/1797261911
+  [watch] s2-4-1797261911          DONE       planeada 15:25:11  resultado=results/s2-4/1797261911
+  [watch] s2-1-1797261919          DISPATCHED planeada 15:25:19
+  [watch] s2-1-1797261919          DONE       planeada 15:25:19  resultado=results/s2-1/1797261919
+  [watch] s2-2-1797261936          DISPATCHED planeada 15:25:36
+  [watch] s2-3-1797261936          DISPATCHED planeada 15:25:36
+  [watch] s2-2-1797261936          DONE       planeada 15:25:36  resultado=results/s2-2/1797261936
+  [watch] s2-3-1797261936          FAILED     planeada 15:25:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  [watch] s2-1-1797261939          DISPATCHED planeada 15:25:39
+  [watch] o agendador terminou a subscrição.
+99
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+99

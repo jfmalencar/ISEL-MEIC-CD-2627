@@ -1,0 +1,9 @@
+nohup: ignoring input
+[w1] a consumir jobs.report
+[w1] a consumir jobs.archive
+[w1] a consumir jobs.checksum
+Worker w1 pronto: imagem tp2-tasks:1.0, dados em /data
+15:38:14 [w1] job s2-1-1797262694 (report)
+[w1]   contentor job-s2-1-1797262694: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797262694
+[w1]   código 0, resultado em results/s2-1/1797262694 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:38:16Z", "finished_at": "2026-12-14T15:38:16Z", "elapsed_seconds": 0.022, "files": 3, "rows": 150, "products": 6}
+15:38:16 [w1] s2-1-1797262694 -> DONE (ack)

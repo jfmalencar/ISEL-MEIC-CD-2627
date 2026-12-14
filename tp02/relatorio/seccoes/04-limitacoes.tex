@@ -1,0 +1,23 @@
+\section{Limitações conhecidas}\label{sec:limitacoes}
+
+As limitações abaixo são aceites pelo enunciado ou ficam fora do seu âmbito; nenhuma perde uma ocorrência
+periódica enquanto houver quórum.
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{@{}p{4cm}LL@{}}
+\toprule
+\textbf{Limitação} & \textbf{Consequência} & \textbf{Enquadramento} \\
+\midrule
+O estado só existe em memória & Perde-se se as 3 réplicas falharem ao mesmo tempo & Aceite no enunciado (5.4) \\
+\code{TriggerNow} recebido no instante em que o líder falha & O pedido perde-se & Aceite no enunciado (5.1) \\
+\code{TriggerNow} sem quórum & O cliente recebe um \code{execId} que não chega a ser executado & O pedido devia ser recusado com \code{UNAVAILABLE} \\
+Uma réplica com nome mais baixo volta ao grupo & O líder atual cede logo; há um intervalo curto sem líder até ela ter o estado & As ocorrências desse intervalo são disparadas com atraso, com o \code{scheduledTime} original \\
+Partições de rede & Só o quórum as protege; não há reconciliação de estados divergentes & Fora do âmbito \\
+Worker vivo mas bloqueado & Mantém o job; o RabbitMQ só o reentrega quando o canal fecha ou ao fim do \code{consumer\_timeout} (30\,min) & Não há limite de tempo por tarefa \\
+Worker terminado com \code{kill -9} & O contentor continua a correr nessa VM até terminar & O worker que recebe o job reentregue remove-o só se estiver na mesma máquina \\
+Reexecução de uma tarefa & A diretoria de resultado pode estar incompleta enquanto a tarefa corre de novo & Aceite no enunciado \\
+Um job de cada vez por worker & Para correr mais jobs em paralelo é preciso lançar mais processos & Escolha de desenho; um canal por thread seria a extensão natural \\
+\bottomrule
+\end{tabularx}
+\end{table}

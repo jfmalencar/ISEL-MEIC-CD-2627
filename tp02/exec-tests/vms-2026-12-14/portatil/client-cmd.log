@@ -1,0 +1,150 @@
+Ligado ao agendador em 34.51.182.59:9000
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+1
+Tipo (report, archive, checksum)? report
+Intervalo em segundos? 20
+Diretoria de entrada, relativa a /data (input/sales para report, input/documents para archive e checksum)? input/sales
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/Users/rodrigovitorino/Documents/Universidade/Mestrado/CD/ISEL-MEIC-CD-2627/tp02/claude-cron/clientApp/build/libs/clientApp-1.0-jar-with-dependencies.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+Tarefa registada: s2-1
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+1
+Tipo (report, archive, checksum)? archive
+Intervalo em segundos? 25
+Diretoria de entrada, relativa a /data (input/sales para report, input/documents para archive e checksum)? input/documents
+Tarefa registada: s2-2
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+1
+Tipo (report, archive, checksum)? chechsum
+Intervalo em segundos? 30
+Diretoria de entrada, relativa a /data (input/sales para report, input/documents para archive e checksum)? input/documents
+Erro: INVALID_ARGUMENT - tipo inválido 'chechsum' (válidos: [report, archive, checksum])
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+1
+Tipo (report, archive, checksum)? retpo   port
+Intervalo em segundos? 30
+Diretoria de entrada, relativa a /data (input/sales para report, input/documents para archive e checksum)? input/documents
+Tarefa registada: s2-3
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+1
+Tipo (report, archive, checksum)? reposr  rt
+Intervalo em segundos? 20
+Diretoria de entrada, relativa a /data (input/sales para report, input/documents para archive e checksum)? input/não e  existe
+Erro: INVALID_ARGUMENT - input_dir não existe na pasta de dados: input/nãoexiste (procurado em /data/input/nãoexiste)
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+1
+Tipo (report, archive, checksum)? checksusm  m
+Intervalo em segundos? 30
+Diretoria de entrada, relativa a /data (input/sales para report, input/documents para archive e checksum)? input/documents
+Tarefa registada: s2-4
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+4
+Id da tarefa? s2-3
+  s2-3-1797261216          FAILED     planeada 15:13:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  s2-3-1797261246          FAILED     planeada 15:14:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  s2-3-1797261276          FAILED     planeada 15:14:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  s2-3-1797261306          FAILED     planeada 15:15:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  s2-3-1797261336          FAILED     planeada 15:15:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  s2-3-1797261366          FAILED     planeada 15:16:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  s2-3-1797261396          FAILED     planeada 15:16:36  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+  s2-3-1797261426          FAILED     planeada 15:17:06  erro=código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+8 execução(ões).
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+4
+Id da tarefa? s2-4
+  s2-4-1797261311          DONE       planeada 15:15:11  resultado=results/s2-4/1797261311
+  s2-4-1797261341          DONE       planeada 15:15:41  resultado=results/s2-4/1797261341
+  s2-4-1797261371          DONE       planeada 15:16:11  resultado=results/s2-4/1797261371
+  s2-4-1797261401          DONE       planeada 15:16:41  resultado=results/s2-4/1797261401
+  s2-4-1797261431          DONE       planeada 15:17:11  resultado=results/s2-4/1797261431
+  s2-4-1797261461          DONE       planeada 15:17:41  resultado=results/s2-4/1797261461
+6 execução(ões).
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+2
+Id da tarefa? s2-1
+Execução criada: s2-1-1797261612
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+2
+Id da tarefa? s2-1
+Execução criada: s2-1-1797261747
+
+    MENU
+ 1 - RegisterTask
+ 2 - TriggerNow
+ 3 - ListTasks
+ 4 - ListExecutions
+ 5 - WatchExecutions
+99 - Sair
+99

@@ -1,0 +1,67 @@
+% Relatório do TP2 — Cron Distribuído
+% Compilar: latexmk -pdf relatorio.tex   (ou: pdflatex relatorio.tex duas vezes)
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1.7cm]{geometry}
+\usepackage{microtype}
+\DisableLigatures[-]{family=tt*}  % "--data-root" não vira travessão
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+% Espaçamento compacto (limite de 5 páginas)
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{0.3em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% Excertos de logs
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  frame=single,
+  rulecolor=\color{black!30},
+  backgroundcolor=\color{black!3},
+  columns=fullflexible,
+  breaklines=true,
+  inputencoding=utf8,
+  extendedchars=true,
+  literate={á}{{\'a}}1 {à}{{\`a}}1 {ã}{{\~a}}1 {â}{{\^a}}1 {é}{{\'e}}1 {ê}{{\^e}}1
+           {í}{{\'i}}1 {ó}{{\'o}}1 {õ}{{\~o}}1 {ô}{{\^o}}1 {ú}{{\'u}}1 {ç}{{\c{c}}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {À}{{\`A}}1
+           {Ã}{{\~A}}1 {Õ}{{\~O}}1 {Ç}{{\c{C}}}1 {→}{{$\rightarrow$}}1 {…}{{...}}3
+}
+
+% Marca do que falta preencher (apagar antes da entrega)
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[A preencher:} #1\textbf{]}}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Computação Distribuída — TP2\\\large Cron Distribuído (fases 1 a 4)}
+\author{Rodrigo Vitorino (49448) \and Jessé Alencar (51745) \and Francisco Sousa (50795)}
+\date{Dezembro de 2026}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries Computação Distribuída — TP2: Cron Distribuído (fases 1 a 4)}\\[0.4em]
+  Rodrigo Vitorino (49448) \quad Jessé Alencar (51745) \quad Francisco Sousa (50795)\\[0.2em]
+  {\small ISEL — Dezembro de 2026}
+\end{center}
+
+\input{seccoes/05-ia}
+\input{seccoes/01-arquitetura}
+\input{seccoes/02-decisoes}
+\input{seccoes/03-evidencias}
+\input{seccoes/04-limitacoes}
+
+\end{document}

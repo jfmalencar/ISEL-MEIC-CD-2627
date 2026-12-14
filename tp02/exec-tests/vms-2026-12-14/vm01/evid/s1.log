@@ -1,0 +1,285 @@
+Script started on 2026-12-14 14:55:04+00:00 [COMMAND="java -jar ~/scheduler.jar --mode spread --name s1 --port 9000 --rabbit amqp://tp2:tp2pass@tp02-vm01:5672 --data-root /data --reset-queues" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="93" LINES="17"]
+Filas esvaziadas (--reset-queues).
+[spread] s1 ligado ao daemon localhost:4803 (grupo privado #s1#vm1)
+Réplica s1 no grupo sched (3 réplicas configuradas, quórum 2)
+[grupo s1] vista [s1] (quórum 2/3, líder nenhum), entrou [s1]
+[grupo s1] pronta: primeiro membro do grupo, estado vazio
+Agendador s1 (spread): gRPC no porto 9000, RabbitMQ em amqp://tp2:***@tp02-vm01:5672, input_dir verificado em /data
+[grupo s1] vista [s1, s2] (quórum 2/3, líder s1), entrou [s2]
+[grupo s1] estado enviado a s2
+[grupo s1] PASSOU A LÍDER
+[s1] líder: dispara tarefas e consome results
+[grupo s1] vista [s1, s2, s3] (quórum 2/3, líder s1), entrou [s3]
+[grupo s1] estado enviado a s3
+15:07:19  publish jobs.report   execId=s2-1-1797260839        scheduled=15:07:19 atraso=0s
+[results] s2-1-1797260839 DONE
+15:07:39  publish jobs.report   execId=s2-1-1797260859        scheduled=15:07:39 atraso=0s
+[results] s2-1-1797260859 DONE
+15:07:59  publish jobs.report   execId=s2-1-1797260879        scheduled=15:07:59 atraso=0s
+[results] s2-1-1797260879 DONE
+15:08:19  publish jobs.report   execId=s2-1-1797260899        scheduled=15:08:19 atraso=0s
+[results] s2-1-1797260899 DONE
+15:08:39  publish jobs.report   execId=s2-1-1797260919        scheduled=15:08:39 atraso=0s
+[results] s2-1-1797260919 DONE
+15:08:59  publish jobs.report   execId=s2-1-1797260939        scheduled=15:08:59 atraso=0s
+[results] s2-1-1797260939 DONE
+15:09:19  publish jobs.report   execId=s2-1-1797260959        scheduled=15:09:19 atraso=0s
+[results] s2-1-1797260959 DONE
+15:09:39  publish jobs.report   execId=s2-1-1797260979        scheduled=15:09:39 atraso=0s
+[results] s2-1-1797260979 DONE
+15:09:59  publish jobs.report   execId=s2-1-1797260999        scheduled=15:09:59 atraso=0s
+[results] s2-1-1797260999 DONE
+15:10:19  publish jobs.report   execId=s2-1-1797261019        scheduled=15:10:19 atraso=0s
+[results] s2-1-1797261019 DONE
+15:10:39  publish jobs.report   execId=s2-1-1797261039        scheduled=15:10:39 atraso=0s
+[results] s2-1-1797261039 DONE
+15:10:59  publish jobs.report   execId=s2-1-1797261059        scheduled=15:10:59 atraso=0s
+[results] s2-1-1797261059 DONE
+15:11:19  publish jobs.report   execId=s2-1-1797261079        scheduled=15:11:19 atraso=0s
+[results] s2-1-1797261079 DONE
+15:11:39  publish jobs.report   execId=s2-1-1797261099        scheduled=15:11:39 atraso=0s
+[results] s2-1-1797261099 DONE
+15:11:59  publish jobs.report   execId=s2-1-1797261119        scheduled=15:11:59 atraso=0s
+[results] s2-1-1797261119 DONE
+15:12:19  publish jobs.report   execId=s2-1-1797261139        scheduled=15:12:19 atraso=0s
+[results] s2-1-1797261139 DONE
+15:12:39  publish jobs.report   execId=s2-1-1797261159        scheduled=15:12:39 atraso=0s
+[results] s2-1-1797261159 DONE
+15:12:59  publish jobs.report   execId=s2-1-1797261179        scheduled=15:12:59 atraso=0s
+[results] s2-1-1797261179 DONE
+15:13:06  publish jobs.archive  execId=s2-2-1797261186        scheduled=15:13:06 atraso=0s
+[results] s2-2-1797261186 DONE
+15:13:19  publish jobs.report   execId=s2-1-1797261199        scheduled=15:13:19 atraso=0s
+[results] s2-1-1797261199 DONE
+15:13:31  publish jobs.archive  execId=s2-2-1797261211        scheduled=15:13:31 atraso=0s
+[results] s2-2-1797261211 DONE
+15:13:36  publish jobs.report   execId=s2-3-1797261216        scheduled=15:13:36 atraso=0s
+[results] s2-3-1797261216 FAILED
+15:13:39  publish jobs.report   execId=s2-1-1797261219        scheduled=15:13:39 atraso=0s
+[results] s2-1-1797261219 DONE
+15:13:56  publish jobs.archive  execId=s2-2-1797261236        scheduled=15:13:56 atraso=0s
+[results] s2-2-1797261236 DONE
+15:13:59  publish jobs.report   execId=s2-1-1797261239        scheduled=15:13:59 atraso=0s
+[results] s2-1-1797261239 DONE
+15:14:06  publish jobs.report   execId=s2-3-1797261246        scheduled=15:14:06 atraso=0s
+[results] s2-3-1797261246 FAILED
+15:14:19  publish jobs.report   execId=s2-1-1797261259        scheduled=15:14:19 atraso=0s
+[results] s2-1-1797261259 DONE
+15:14:21  publish jobs.archive  execId=s2-2-1797261261        scheduled=15:14:21 atraso=0s
+[results] s2-2-1797261261 DONE
+15:14:36  publish jobs.report   execId=s2-3-1797261276        scheduled=15:14:36 atraso=0s
+[results] s2-3-1797261276 FAILED
+15:14:39  publish jobs.report   execId=s2-1-1797261279        scheduled=15:14:39 atraso=0s
+[results] s2-1-1797261279 DONE
+15:14:46  publish jobs.archive  execId=s2-2-1797261286        scheduled=15:14:46 atraso=0s
+[results] s2-2-1797261286 DONE
+15:14:59  publish jobs.report   execId=s2-1-1797261299        scheduled=15:14:59 atraso=0s
+[results] s2-1-1797261299 DONE
+15:15:06  publish jobs.report   execId=s2-3-1797261306        scheduled=15:15:06 atraso=0s
+[results] s2-3-1797261306 FAILED
+15:15:11  publish jobs.archive  execId=s2-2-1797261311        scheduled=15:15:11 atraso=0s
+15:15:11  publish jobs.checksum execId=s2-4-1797261311        scheduled=15:15:11 atraso=0s
+[results] s2-4-1797261311 DONE
+[results] s2-2-1797261311 DONE
+15:15:19  publish jobs.report   execId=s2-1-1797261319        scheduled=15:15:19 atraso=0s
+[results] s2-1-1797261319 DONE
+15:15:36  publish jobs.archive  execId=s2-2-1797261336        scheduled=15:15:36 atraso=0s
+15:15:36  publish jobs.report   execId=s2-3-1797261336        scheduled=15:15:36 atraso=0s
+[results] s2-2-1797261336 DONE
+[results] s2-3-1797261336 FAILED
+15:15:39  publish jobs.report   execId=s2-1-1797261339        scheduled=15:15:39 atraso=0s
+[results] s2-1-1797261339 DONE
+15:15:41  publish jobs.checksum execId=s2-4-1797261341        scheduled=15:15:41 atraso=0s
+[results] s2-4-1797261341 DONE
+15:15:59  publish jobs.report   execId=s2-1-1797261359        scheduled=15:15:59 atraso=0s
+[results] s2-1-1797261359 DONE
+15:16:01  publish jobs.archive  execId=s2-2-1797261361        scheduled=15:16:01 atraso=0s
+[results] s2-2-1797261361 DONE
+15:16:06  publish jobs.report   execId=s2-3-1797261366        scheduled=15:16:06 atraso=0s
+[results] s2-3-1797261366 FAILED
+15:16:11  publish jobs.checksum execId=s2-4-1797261371        scheduled=15:16:11 atraso=0s
+[results] s2-4-1797261371 DONE
+15:16:19  publish jobs.report   execId=s2-1-1797261379        scheduled=15:16:19 atraso=0s
+[results] s2-1-1797261379 DONE
+15:16:26  publish jobs.archive  execId=s2-2-1797261386        scheduled=15:16:26 atraso=0s
+[results] s2-2-1797261386 DONE
+15:16:36  publish jobs.report   execId=s2-3-1797261396        scheduled=15:16:36 atraso=0s
+[results] s2-3-1797261396 FAILED
+15:16:39  publish jobs.report   execId=s2-1-1797261399        scheduled=15:16:39 atraso=0s
+[results] s2-1-1797261399 DONE
+15:16:41  publish jobs.checksum execId=s2-4-1797261401        scheduled=15:16:41 atraso=0s
+[results] s2-4-1797261401 DONE
+15:16:51  publish jobs.archive  execId=s2-2-1797261411        scheduled=15:16:51 atraso=0s
+[results] s2-2-1797261411 DONE
+15:16:59  publish jobs.report   execId=s2-1-1797261419        scheduled=15:16:59 atraso=0s
+[results] s2-1-1797261419 DONE
+15:17:06  publish jobs.report   execId=s2-3-1797261426        scheduled=15:17:06 atraso=0s
+[results] s2-3-1797261426 FAILED
+15:17:11  publish jobs.checksum execId=s2-4-1797261431        scheduled=15:17:11 atraso=0s
+[results] s2-4-1797261431 DONE
+15:17:16  publish jobs.archive  execId=s2-2-1797261436        scheduled=15:17:16 atraso=0s
+[results] s2-2-1797261436 DONE
+15:17:19  publish jobs.report   execId=s2-1-1797261439        scheduled=15:17:19 atraso=0s
+[results] s2-1-1797261439 DONE
+15:17:36  publish jobs.report   execId=s2-3-1797261456        scheduled=15:17:36 atraso=0s
+[results] s2-3-1797261456 FAILED
+15:17:39  publish jobs.report   execId=s2-1-1797261459        scheduled=15:17:39 atraso=0s
+[results] s2-1-1797261459 DONE
+15:17:41  publish jobs.archive  execId=s2-2-1797261461        scheduled=15:17:41 atraso=0s
+15:17:41  publish jobs.checksum execId=s2-4-1797261461        scheduled=15:17:41 atraso=0s
+[results] s2-2-1797261461 DONE
+[results] s2-4-1797261461 DONE
+15:17:59  publish jobs.report   execId=s2-1-1797261479        scheduled=15:17:59 atraso=0s
+[results] s2-1-1797261479 DONE
+15:18:06  publish jobs.archive  execId=s2-2-1797261486        scheduled=15:18:06 atraso=0s
+15:18:06  publish jobs.report   execId=s2-3-1797261486        scheduled=15:18:06 atraso=0s
+[results] s2-2-1797261486 DONE
+[results] s2-3-1797261486 FAILED
+15:18:11  publish jobs.checksum execId=s2-4-1797261491        scheduled=15:18:11 atraso=0s
+[results] s2-4-1797261491 DONE
+15:18:19  publish jobs.report   execId=s2-1-1797261499        scheduled=15:18:19 atraso=0s
+[results] s2-1-1797261499 DONE
+15:18:31  publish jobs.archive  execId=s2-2-1797261511        scheduled=15:18:31 atraso=0s
+[results] s2-2-1797261511 DONE
+15:18:36  publish jobs.report   execId=s2-3-1797261516        scheduled=15:18:36 atraso=0s
+[results] s2-3-1797261516 FAILED
+15:18:39  publish jobs.report   execId=s2-1-1797261519        scheduled=15:18:39 atraso=0s
+[results] s2-1-1797261519 DONE
+15:18:41  publish jobs.checksum execId=s2-4-1797261521        scheduled=15:18:41 atraso=0s
+[results] s2-4-1797261521 DONE
+15:18:56  publish jobs.archive  execId=s2-2-1797261536        scheduled=15:18:56 atraso=0s
+[results] s2-2-1797261536 DONE
+15:18:59  publish jobs.report   execId=s2-1-1797261539        scheduled=15:18:59 atraso=0s
+[results] s2-1-1797261539 DONE
+15:19:06  publish jobs.report   execId=s2-3-1797261546        scheduled=15:19:06 atraso=0s
+[results] s2-3-1797261546 FAILED
+15:19:11  publish jobs.checksum execId=s2-4-1797261551        scheduled=15:19:11 atraso=0s
+[results] s2-4-1797261551 DONE
+15:19:19  publish jobs.report   execId=s2-1-1797261559        scheduled=15:19:19 atraso=0s
+[results] s2-1-1797261559 DONE
+15:19:21  publish jobs.archive  execId=s2-2-1797261561        scheduled=15:19:21 atraso=0s
+[results] s2-2-1797261561 DONE
+15:19:36  publish jobs.report   execId=s2-3-1797261576        scheduled=15:19:36 atraso=0s
+[results] s2-3-1797261576 FAILED
+15:19:39  publish jobs.report   execId=s2-1-1797261579        scheduled=15:19:39 atraso=0s
+[results] s2-1-1797261579 DONE
+15:19:41  publish jobs.checksum execId=s2-4-1797261581        scheduled=15:19:41 atraso=0s
+[results] s2-4-1797261581 DONE
+15:19:46  publish jobs.archive  execId=s2-2-1797261586        scheduled=15:19:46 atraso=0s
+[results] s2-2-1797261586 DONE
+15:19:59  publish jobs.report   execId=s2-1-1797261599        scheduled=15:19:59 atraso=0s
+[results] s2-1-1797261599 DONE
+15:20:06  publish jobs.report   execId=s2-3-1797261606        scheduled=15:20:06 atraso=0s
+[results] s2-3-1797261606 FAILED
+15:20:11  publish jobs.archive  execId=s2-2-1797261611        scheduled=15:20:11 atraso=0s
+15:20:11  publish jobs.checksum execId=s2-4-1797261611        scheduled=15:20:11 atraso=0s
+[results] s2-4-1797261611 DONE
+15:20:12  publish jobs.report   execId=s2-1-1797261612        scheduled=15:20:12 atraso=0s  (TriggerNow)
+[results] s2-2-1797261611 DONE
+[results] s2-1-1797261612 DONE
+15:20:19  publish jobs.report   execId=s2-1-1797261619        scheduled=15:20:19 atraso=0s
+[results] s2-1-1797261619 DONE
+15:20:36  publish jobs.archive  execId=s2-2-1797261636        scheduled=15:20:36 atraso=0s
+15:20:36  publish jobs.report   execId=s2-3-1797261636        scheduled=15:20:36 atraso=0s
+[results] s2-3-1797261636 FAILED
+[results] s2-2-1797261636 DONE
+15:20:39  publish jobs.report   execId=s2-1-1797261639        scheduled=15:20:39 atraso=0s
+[results] s2-1-1797261639 DONE
+15:20:41  publish jobs.checksum execId=s2-4-1797261641        scheduled=15:20:41 atraso=0s
+[results] s2-4-1797261641 DONE
+15:20:59  publish jobs.report   execId=s2-1-1797261659        scheduled=15:20:59 atraso=0s
+[results] s2-1-1797261659 DONE
+15:21:01  publish jobs.archive  execId=s2-2-1797261661        scheduled=15:21:01 atraso=0s
+[results] s2-2-1797261661 DONE
+15:21:06  publish jobs.report   execId=s2-3-1797261666        scheduled=15:21:06 atraso=0s
+[results] s2-3-1797261666 FAILED
+15:21:11  publish jobs.checksum execId=s2-4-1797261671        scheduled=15:21:11 atraso=0s
+[results] s2-4-1797261671 DONE
+15:21:19  publish jobs.report   execId=s2-1-1797261679        scheduled=15:21:19 atraso=0s
+[results] s2-1-1797261679 DONE
+15:21:26  publish jobs.archive  execId=s2-2-1797261686        scheduled=15:21:26 atraso=0s
+[results] s2-2-1797261686 DONE
+15:21:36  publish jobs.report   execId=s2-3-1797261696        scheduled=15:21:36 atraso=0s
+[results] s2-3-1797261696 FAILED
+15:21:39  publish jobs.report   execId=s2-1-1797261699        scheduled=15:21:39 atraso=0s
+[results] s2-1-1797261699 DONE
+15:21:41  publish jobs.checksum execId=s2-4-1797261701        scheduled=15:21:41 atraso=0s
+[results] s2-4-1797261701 DONE
+15:21:51  publish jobs.archive  execId=s2-2-1797261711        scheduled=15:21:51 atraso=0s
+[results] s2-2-1797261711 DONE
+15:21:59  publish jobs.report   execId=s2-1-1797261719        scheduled=15:21:59 atraso=0s
+[results] s2-1-1797261719 DONE
+15:22:06  publish jobs.report   execId=s2-3-1797261726        scheduled=15:22:06 atraso=0s
+[results] s2-3-1797261726 FAILED
+15:22:11  publish jobs.checksum execId=s2-4-1797261731        scheduled=15:22:11 atraso=0s
+[results] s2-4-1797261731 DONE
+15:22:16  publish jobs.archive  execId=s2-2-1797261736        scheduled=15:22:16 atraso=0s
+[results] s2-2-1797261736 DONE
+15:22:19  publish jobs.report   execId=s2-1-1797261739        scheduled=15:22:19 atraso=0s
+[results] s2-1-1797261739 DONE
+15:22:27  publish jobs.report   execId=s2-1-1797261747        scheduled=15:22:27 atraso=0s  (TriggerNow)
+[results] s2-1-1797261747 DONE
+15:22:36  publish jobs.report   execId=s2-3-1797261756        scheduled=15:22:36 atraso=0s
+[results] s2-3-1797261756 FAILED
+15:22:39  publish jobs.report   execId=s2-1-1797261759        scheduled=15:22:39 atraso=0s
+[results] s2-1-1797261759 DONE
+15:22:41  publish jobs.archive  execId=s2-2-1797261761        scheduled=15:22:41 atraso=0s
+15:22:41  publish jobs.checksum execId=s2-4-1797261761        scheduled=15:22:41 atraso=0s
+[results] s2-4-1797261761 DONE
+[results] s2-2-1797261761 DONE
+15:22:59  publish jobs.report   execId=s2-1-1797261779        scheduled=15:22:59 atraso=0s
+[results] s2-1-1797261779 DONE
+15:23:06  publish jobs.archive  execId=s2-2-1797261786        scheduled=15:23:06 atraso=0s
+15:23:06  publish jobs.report   execId=s2-3-1797261786        scheduled=15:23:06 atraso=0s
+[results] s2-2-1797261786 DONE
+[results] s2-3-1797261786 FAILED
+15:23:11  publish jobs.checksum execId=s2-4-1797261791        scheduled=15:23:11 atraso=0s
+[results] s2-4-1797261791 DONE
+15:23:19  publish jobs.report   execId=s2-1-1797261799        scheduled=15:23:19 atraso=0s
+[results] s2-1-1797261799 DONE
+15:23:31  publish jobs.archive  execId=s2-2-1797261811        scheduled=15:23:31 atraso=0s
+[results] s2-2-1797261811 DONE
+15:23:36  publish jobs.report   execId=s2-3-1797261816        scheduled=15:23:36 atraso=0s
+[results] s2-3-1797261816 FAILED
+15:23:39  publish jobs.report   execId=s2-1-1797261819        scheduled=15:23:39 atraso=0s
+[results] s2-1-1797261819 DONE
+15:23:41  publish jobs.checksum execId=s2-4-1797261821        scheduled=15:23:41 atraso=0s
+[results] s2-4-1797261821 DONE
+15:23:56  publish jobs.archive  execId=s2-2-1797261836        scheduled=15:23:56 atraso=0s
+[results] s2-2-1797261836 DONE
+15:23:59  publish jobs.report   execId=s2-1-1797261839        scheduled=15:23:59 atraso=0s
+[results] s2-1-1797261839 DONE
+15:24:06  publish jobs.report   execId=s2-3-1797261846        scheduled=15:24:06 atraso=0s
+[results] s2-3-1797261846 FAILED
+15:24:11  publish jobs.checksum execId=s2-4-1797261851        scheduled=15:24:11 atraso=0s
+[results] s2-4-1797261851 DONE
+15:24:19  publish jobs.report   execId=s2-1-1797261859        scheduled=15:24:19 atraso=0s
+[results] s2-1-1797261859 DONE
+15:24:21  publish jobs.archive  execId=s2-2-1797261861        scheduled=15:24:21 atraso=0s
+[results] s2-2-1797261861 DONE
+15:24:36  publish jobs.report   execId=s2-3-1797261876        scheduled=15:24:36 atraso=0s
+[results] s2-3-1797261876 FAILED
+15:24:39  publish jobs.report   execId=s2-1-1797261879        scheduled=15:24:39 atraso=0s
+[results] s2-1-1797261879 DONE
+15:24:41  publish jobs.checksum execId=s2-4-1797261881        scheduled=15:24:41 atraso=0s
+[results] s2-4-1797261881 DONE
+15:24:46  publish jobs.archive  execId=s2-2-1797261886        scheduled=15:24:46 atraso=0s
+[results] s2-2-1797261886 DONE
+15:24:59  publish jobs.report   execId=s2-1-1797261899        scheduled=15:24:59 atraso=0s
+[results] s2-1-1797261899 DONE
+15:25:06  publish jobs.report   execId=s2-3-1797261906        scheduled=15:25:06 atraso=0s
+[results] s2-3-1797261906 FAILED
+15:25:11  publish jobs.archive  execId=s2-2-1797261911        scheduled=15:25:11 atraso=0s
+15:25:11  publish jobs.checksum execId=s2-4-1797261911        scheduled=15:25:11 atraso=0s
+[results] s2-2-1797261911 DONE
+[results] s2-4-1797261911 DONE
+15:25:19  publish jobs.report   execId=s2-1-1797261919        scheduled=15:25:19 atraso=0s
+[results] s2-1-1797261919 DONE
+15:25:36  publish jobs.archive  execId=s2-2-1797261936        scheduled=15:25:36 atraso=0s
+15:25:36  publish jobs.report   execId=s2-3-1797261936        scheduled=15:25:36 atraso=0s
+[results] s2-2-1797261936 DONE
+[results] s2-3-1797261936 FAILED
+^CA terminar...
+LISTENER: told to exit so returning
+
+Script done on 2026-12-14 15:25:38+00:00 [COMMAND_EXIT_CODE="130"]

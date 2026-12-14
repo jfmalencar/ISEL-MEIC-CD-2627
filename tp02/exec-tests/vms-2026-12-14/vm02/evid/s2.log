@@ -1,0 +1,24 @@
+Script started on 2026-12-14 14:55:42+00:00 [COMMAND="java -jar ~/scheduler.jar --mode spread --name s2 --port 9000 --rabbit amqp://tp2:tp2pass@tp02-vm01:5672 --data-root /data" TERM="xterm-256color" TTY="/dev/pts/3" COLUMNS="93" LINES="20"]
+[spread] s2 ligado ao daemon localhost:4803 (grupo privado #s2#vm2)
+Réplica s2 no grupo sched (3 réplicas configuradas, quórum 2)
+[grupo s2] vista [s1, s2] (quórum 2/3, líder s1), entrou [s1, s2]
+[grupo s2] à espera do estado de um membro atual
+[grupo s2] pronta: estado recebido de s1 (0 tarefas, 0 execuções, 0 operações guardadas)
+Agendador s2 (spread): gRPC no porto 9000, RabbitMQ em amqp://tp2:***@tp02-vm01:5672, input_dir verificado em /data
+[grupo s2] vista [s1, s2, s3] (quórum 2/3, líder s1), entrou [s3]
+[grupo s2] estado enviado a s3
+[grpc] RegisterTask s2-1 (report, de 20 em 20 s, input/sales)
+[grpc] RegisterTask s2-2 (archive, de 25 em 25 s, input/documents)
+[grpc] RegisterTask s2-3 (report, de 30 em 30 s, input/documents)
+[grpc] RegisterTask s2-4 (checksum, de 30 em 30 s, input/documents)
+[grupo s2] vista [s2, s3] (quórum 2/3, líder s2), saiu [s1]
+[grupo s2] PASSOU A LÍDER
+[s2] líder: dispara tarefas e consome results
+15:25:39  publish jobs.report   execId=s2-1-1797261939        scheduled=15:25:39 atraso=0s
+[grupo s2] vista [s2] (quórum 2/3, líder nenhum), saiu [s3]
+[grupo s2] deixou de ser líder
+[s2] não é líder: não dispara nem consome results
+^CA terminar...
+LISTENER: told to exit so returning
+
+Script done on 2026-12-14 15:25:41+00:00 [COMMAND_EXIT_CODE="130"]

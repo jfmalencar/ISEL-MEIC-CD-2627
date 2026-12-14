@@ -1,0 +1,60 @@
+tp02-vm03
+localhost:/tp2vol  8.7G  6.5G  2.3G  75% /data
+ 
+Volume Name: tp2vol
+Type: Replicate
+Volume ID: 0d39a1af-11e5-4a90-baab-e5334a3a1640
+Status: Started
+Snapshot Count: 0
+Number of Bricks: 1 x 3 = 3
+Transport-type: tcp
+Bricks:
+Brick1: tp02-vm01:/bricks/tp2vol
+Brick2: tp02-vm02:/bricks/tp2vol
+Brick3: tp02-vm03:/bricks/tp2vol
+Options Reconfigured:
+performance.client-io-threads: off
+transport.address-family: inet
+storage.fips-mode-rchecksum: on
+cluster.granular-entry-heal: on
+/data/results:
+s2-1
+s3-1
+
+/data/results/s2-1:
+1797260839
+1797260859
+1797260879
+1797260899
+1797260919
+1797260939
+1797260959
+1797260979
+1797260999
+
+/data/results/s2-1/1797260839:
+report.csv
+summary.json
+
+/data/results/s2-1/1797260859:
+report.csv
+summary.json
+
+/data/results/s2-1/1797260879:
+report.csv
+summary.json
+
+/data/results/s2-1/1797260899:
+report.csv
+summary.json
+
+product,quantity,revenue
+auscultadores,330,16467.00
+cabo-hdmi,239,1909.61
+monitor,195,34905.00
+portatil,133,119567.00
+rato,314,3925.00
+teclado,321,7992.90
+product,quantity,revenue
+auscultadores,330,16467.00
+cabo-hdmi,239,1909.61

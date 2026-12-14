@@ -1,0 +1,39 @@
+nohup: ignoring input
+Filas esvaziadas (--reset-queues).
+[spread] s1 ligado ao daemon localhost:4803 (grupo privado #s1#vm1)
+Réplica s1 no grupo sched (3 réplicas configuradas, quórum 2)
+[grupo s1] vista [s1] (quórum 2/3, líder nenhum), entrou [s1]
+[grupo s1] pronta: primeiro membro do grupo, estado vazio
+Agendador s1 (spread): gRPC no porto 9000, RabbitMQ em amqp://tp2:***@tp02-vm01:5672, input_dir verificado em /data
+[grupo s1] vista [s1, s2] (quórum 2/3, líder s1), entrou [s2]
+[grupo s1] estado enviado a s2
+[grupo s1] PASSOU A LÍDER
+[s1] líder: dispara tarefas e consome results
+[grupo s1] vista [s1, s2, s3] (quórum 2/3, líder s1), entrou [s3]
+[grupo s1] estado enviado a s3
+15:38:14  publish jobs.report   execId=s2-1-1797262694        scheduled=15:38:14 atraso=0s
+[results] s2-1-1797262694 DONE
+15:38:34  publish jobs.report   execId=s2-1-1797262714        scheduled=15:38:34 atraso=0s
+[results] s2-1-1797262714 DONE
+15:38:54  publish jobs.report   execId=s2-1-1797262734        scheduled=15:38:54 atraso=0s
+15:39:14  publish jobs.report   execId=s2-1-1797262754        scheduled=15:39:14 atraso=0s
+15:39:34  publish jobs.report   execId=s2-1-1797262774        scheduled=15:39:34 atraso=0s
+[results] s2-1-1797262734 DONE
+[results] s2-1-1797262754 DONE
+[results] s2-1-1797262774 DONE
+15:39:54  publish jobs.report   execId=s2-1-1797262794        scheduled=15:39:54 atraso=0s
+[results] s2-1-1797262794 DONE
+15:40:14  publish jobs.report   execId=s2-1-1797262814        scheduled=15:40:14 atraso=0s
+[results] s2-1-1797262814 DONE
+15:40:34  publish jobs.report   execId=s2-1-1797262834        scheduled=15:40:34 atraso=0s
+[results] s2-1-1797262834 DONE
+15:40:54  publish jobs.report   execId=s2-1-1797262854        scheduled=15:40:54 atraso=0s
+[results] s2-1-1797262854 DONE
+15:41:14  publish jobs.report   execId=s2-1-1797262874        scheduled=15:41:14 atraso=0s
+[results] s2-1-1797262874 DONE
+15:41:34  publish jobs.report   execId=s2-1-1797262894        scheduled=15:41:34 atraso=0s
+[results] s2-1-1797262894 DONE
+15:41:54  publish jobs.report   execId=s2-1-1797262914        scheduled=15:41:54 atraso=0s
+[results] s2-1-1797262914 DONE
+15:42:14  publish jobs.report   execId=s2-1-1797262934        scheduled=15:42:14 atraso=0s
+[results] s2-1-1797262934 DONE

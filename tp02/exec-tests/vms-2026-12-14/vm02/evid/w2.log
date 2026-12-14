@@ -1,0 +1,187 @@
+Script started on 2026-12-14 15:00:25+00:00 [COMMAND="java -jar ~/worker.jar --name w2 --rabbit amqp://tp2:tp2pass@tp02-vm01:5672 --data-root /data" TERM="xterm-256color" TTY="/dev/pts/1" COLUMNS="93" LINES="20"]
+[w2] a consumir jobs.report
+[w2] a consumir jobs.archive
+[w2] a consumir jobs.checksum
+Worker w2 pronto: imagem tp2-tasks:1.0, dados em /data
+15:07:39 [w2] job s2-1-1797260859 (report)
+[w2]   contentor job-s2-1-1797260859: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797260859
+[w2]   código 0, resultado em results/s2-1/1797260859 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:07:40Z", "finished_at": "2026-12-14T15:07:40Z", "elapsed_seconds": 0.023, "files": 3, "rows": 150, "products": 6}
+15:07:41 [w2] s2-1-1797260859 -> DONE (ack)
+15:08:39 [w2] job s2-1-1797260919 (report)
+[w2]   contentor job-s2-1-1797260919: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797260919
+[w2]   código 0, resultado em results/s2-1/1797260919 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:08:40Z", "finished_at": "2026-12-14T15:08:40Z", "elapsed_seconds": 0.016, "files": 3, "rows": 150, "products": 6}
+15:08:40 [w2] s2-1-1797260919 -> DONE (ack)
+15:09:39 [w2] job s2-1-1797260979 (report)
+[w2]   contentor job-s2-1-1797260979: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797260979
+[w2]   código 0, resultado em results/s2-1/1797260979 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:09:40Z", "finished_at": "2026-12-14T15:09:40Z", "elapsed_seconds": 0.01, "files": 3, "rows": 150, "products": 6}
+15:09:40 [w2] s2-1-1797260979 -> DONE (ack)
+15:10:39 [w2] job s2-1-1797261039 (report)
+[w2]   contentor job-s2-1-1797261039: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261039
+[w2]   código 0, resultado em results/s2-1/1797261039 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:10:40Z", "finished_at": "2026-12-14T15:10:40Z", "elapsed_seconds": 0.01, "files": 3, "rows": 150, "products": 6}
+15:10:40 [w2] s2-1-1797261039 -> DONE (ack)
+15:11:39 [w2] job s2-1-1797261099 (report)
+[w2]   contentor job-s2-1-1797261099: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261099
+[w2]   código 0, resultado em results/s2-1/1797261099 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:11:40Z", "finished_at": "2026-12-14T15:11:40Z", "elapsed_seconds": 0.011, "files": 3, "rows": 150, "products": 6}
+15:11:40 [w2] s2-1-1797261099 -> DONE (ack)
+15:12:39 [w2] job s2-1-1797261159 (report)
+[w2]   contentor job-s2-1-1797261159: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261159
+[w2]   código 0, resultado em results/s2-1/1797261159 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:12:40Z", "finished_at": "2026-12-14T15:12:40Z", "elapsed_seconds": 0.01, "files": 3, "rows": 150, "products": 6}
+15:12:40 [w2] s2-1-1797261159 -> DONE (ack)
+15:13:31 [w2] job s2-2-1797261211 (archive)
+[w2]   contentor job-s2-2-1797261211: tp2-tasks:1.0 archive --input input/documents --output results/s2-2/1797261211
+[w2]   código 0, resultado em results/s2-2/1797261211 {"type": "archive", "input": "input/documents", "started_at": "2026-12-14T15:13:32Z", "finished_at": "2026-12-14T15:13:32Z", "elapsed_seconds": 0.071, "files": 11, "bytes": 131192}
+15:13:32 [w2] s2-2-1797261211 -> DONE (ack)
+15:13:36 [w2] job s2-3-1797261216 (report)
+[w2]   contentor job-s2-3-1797261216: tp2-tasks:1.0 report --input input/documents --output results/s2-3/1797261216
+[w2]   código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+15:13:37 [w2] s2-3-1797261216 -> FAILED (ack)
+15:14:06 [w2] job s2-3-1797261246 (report)
+[w2]   contentor job-s2-3-1797261246: tp2-tasks:1.0 report --input input/documents --output results/s2-3/1797261246
+[w2]   código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+15:14:07 [w2] s2-3-1797261246 -> FAILED (ack)
+15:14:39 [w2] job s2-1-1797261279 (report)
+[w2]   contentor job-s2-1-1797261279: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261279
+[w2]   código 0, resultado em results/s2-1/1797261279 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:14:40Z", "finished_at": "2026-12-14T15:14:40Z", "elapsed_seconds": 0.01, "files": 3, "rows": 150, "products": 6}
+15:14:40 [w2] s2-1-1797261279 -> DONE (ack)
+15:14:46 [w2] job s2-2-1797261286 (archive)
+[w2]   contentor job-s2-2-1797261286: tp2-tasks:1.0 archive --input input/documents --output results/s2-2/1797261286
+[w2]   código 0, resultado em results/s2-2/1797261286 {"type": "archive", "input": "input/documents", "started_at": "2026-12-14T15:14:47Z", "finished_at": "2026-12-14T15:14:47Z", "elapsed_seconds": 0.03, "files": 11, "bytes": 131192}
+15:14:47 [w2] s2-2-1797261286 -> DONE (ack)
+15:15:19 [w2] job s2-1-1797261319 (report)
+[w2]   contentor job-s2-1-1797261319: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261319
+[w2]   código 0, resultado em results/s2-1/1797261319 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:15:20Z", "finished_at": "2026-12-14T15:15:20Z", "elapsed_seconds": 0.009, "files": 3, "rows": 150, "products": 6}
+15:15:20 [w2] s2-1-1797261319 -> DONE (ack)
+15:15:41 [w2] job s2-4-1797261341 (checksum)
+[w2]   contentor job-s2-4-1797261341: tp2-tasks:1.0 checksum --input input/documents --output results/s2-4/1797261341
+[w2]   código 0, resultado em results/s2-4/1797261341 {"type": "checksum", "input": "input/documents", "started_at": "2026-12-14T15:15:42Z", "finished_at": "2026-12-14T15:15:42Z", "elapsed_seconds": 0.022, "files": 11}
+15:15:42 [w2] s2-4-1797261341 -> DONE (ack)
+15:15:59 [w2] job s2-1-1797261359 (report)
+[w2]   contentor job-s2-1-1797261359: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261359
+[w2]   código 0, resultado em results/s2-1/1797261359 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:16:00Z", "finished_at": "2026-12-14T15:16:00Z", "elapsed_seconds": 0.009, "files": 3, "rows": 150, "products": 6}
+15:16:00 [w2] s2-1-1797261359 -> DONE (ack)
+15:16:01 [w2] job s2-2-1797261361 (archive)
+[w2]   contentor job-s2-2-1797261361: tp2-tasks:1.0 archive --input input/documents --output results/s2-2/1797261361
+[w2]   código 0, resultado em results/s2-2/1797261361 {"type": "archive", "input": "input/documents", "started_at": "2026-12-14T15:16:02Z", "finished_at": "2026-12-14T15:16:02Z", "elapsed_seconds": 0.034, "files": 11, "bytes": 131192}
+15:16:02 [w2] s2-2-1797261361 -> DONE (ack)
+15:16:36 [w2] job s2-3-1797261396 (report)
+[w2]   contentor job-s2-3-1797261396: tp2-tasks:1.0 report --input input/documents --output results/s2-3/1797261396
+[w2]   código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+15:16:37 [w2] s2-3-1797261396 -> FAILED (ack)
+15:17:06 [w2] job s2-3-1797261426 (report)
+[w2]   contentor job-s2-3-1797261426: tp2-tasks:1.0 report --input input/documents --output results/s2-3/1797261426
+[w2]   código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+15:17:07 [w2] s2-3-1797261426 -> FAILED (ack)
+15:17:11 [w2] job s2-4-1797261431 (checksum)
+[w2]   contentor job-s2-4-1797261431: tp2-tasks:1.0 checksum --input input/documents --output results/s2-4/1797261431
+[w2]   código 0, resultado em results/s2-4/1797261431 {"type": "checksum", "input": "input/documents", "started_at": "2026-12-14T15:17:12Z", "finished_at": "2026-12-14T15:17:12Z", "elapsed_seconds": 0.023, "files": 11}
+15:17:12 [w2] s2-4-1797261431 -> DONE (ack)
+15:17:16 [w2] job s2-2-1797261436 (archive)
+[w2]   contentor job-s2-2-1797261436: tp2-tasks:1.0 archive --input input/documents --output results/s2-2/1797261436
+[w2]   código 0, resultado em results/s2-2/1797261436 {"type": "archive", "input": "input/documents", "started_at": "2026-12-14T15:17:17Z", "finished_at": "2026-12-14T15:17:17Z", "elapsed_seconds": 0.032, "files": 11, "bytes": 131192}
+15:17:17 [w2] s2-2-1797261436 -> DONE (ack)
+15:17:39 [w2] job s2-1-1797261459 (report)
+[w2]   contentor job-s2-1-1797261459: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261459
+[w2]   código 0, resultado em results/s2-1/1797261459 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:17:40Z", "finished_at": "2026-12-14T15:17:40Z", "elapsed_seconds": 0.01, "files": 3, "rows": 150, "products": 6}
+15:17:40 [w2] s2-1-1797261459 -> DONE (ack)
+15:18:19 [w2] job s2-1-1797261499 (report)
+[w2]   contentor job-s2-1-1797261499: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261499
+[w2]   código 0, resultado em results/s2-1/1797261499 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:18:20Z", "finished_at": "2026-12-14T15:18:20Z", "elapsed_seconds": 0.01, "files": 3, "rows": 150, "products": 6}
+15:18:20 [w2] s2-1-1797261499 -> DONE (ack)
+15:18:31 [w2] job s2-2-1797261511 (archive)
+[w2]   contentor job-s2-2-1797261511: tp2-tasks:1.0 archive --input input/documents --output results/s2-2/1797261511
+[w2]   código 0, resultado em results/s2-2/1797261511 {"type": "archive", "input": "input/documents", "started_at": "2026-12-14T15:18:32Z", "finished_at": "2026-12-14T15:18:32Z", "elapsed_seconds": 0.057, "files": 11, "bytes": 131192}
+15:18:32 [w2] s2-2-1797261511 -> DONE (ack)
+15:18:41 [w2] job s2-4-1797261521 (checksum)
+[w2]   contentor job-s2-4-1797261521: tp2-tasks:1.0 checksum --input input/documents --output results/s2-4/1797261521
+[w2]   código 0, resultado em results/s2-4/1797261521 {"type": "checksum", "input": "input/documents", "started_at": "2026-12-14T15:18:42Z", "finished_at": "2026-12-14T15:18:42Z", "elapsed_seconds": 0.024, "files": 11}
+15:18:42 [w2] s2-4-1797261521 -> DONE (ack)
+15:18:59 [w2] job s2-1-1797261539 (report)
+[w2]   contentor job-s2-1-1797261539: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261539
+[w2]   código 0, resultado em results/s2-1/1797261539 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:19:00Z", "finished_at": "2026-12-14T15:19:00Z", "elapsed_seconds": 0.014, "files": 3, "rows": 150, "products": 6}
+15:19:00 [w2] s2-1-1797261539 -> DONE (ack)
+15:19:36 [w2] job s2-3-1797261576 (report)
+[w2]   contentor job-s2-3-1797261576: tp2-tasks:1.0 report --input input/documents --output results/s2-3/1797261576
+[w2]   código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+15:19:37 [w2] s2-3-1797261576 -> FAILED (ack)
+15:19:46 [w2] job s2-2-1797261586 (archive)
+[w2]   contentor job-s2-2-1797261586: tp2-tasks:1.0 archive --input input/documents --output results/s2-2/1797261586
+[w2]   código 0, resultado em results/s2-2/1797261586 {"type": "archive", "input": "input/documents", "started_at": "2026-12-14T15:19:47Z", "finished_at": "2026-12-14T15:19:47Z", "elapsed_seconds": 0.031, "files": 11, "bytes": 131192}
+15:19:47 [w2] s2-2-1797261586 -> DONE (ack)
+15:20:06 [w2] job s2-3-1797261606 (report)
+[w2]   contentor job-s2-3-1797261606: tp2-tasks:1.0 report --input input/documents --output results/s2-3/1797261606
+[w2]   código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+15:20:07 [w2] s2-3-1797261606 -> FAILED (ack)
+15:20:11 [w2] job s2-4-1797261611 (checksum)
+[w2]   contentor job-s2-4-1797261611: tp2-tasks:1.0 checksum --input input/documents --output results/s2-4/1797261611
+[w2]   código 0, resultado em results/s2-4/1797261611 {"type": "checksum", "input": "input/documents", "started_at": "2026-12-14T15:20:12Z", "finished_at": "2026-12-14T15:20:12Z", "elapsed_seconds": 0.022, "files": 11}
+15:20:12 [w2] s2-4-1797261611 -> DONE (ack)
+15:20:36 [w2] job s2-3-1797261636 (report)
+[w2]   contentor job-s2-3-1797261636: tp2-tasks:1.0 report --input input/documents --output results/s2-3/1797261636
+[w2]   código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+15:20:37 [w2] s2-3-1797261636 -> FAILED (ack)
+15:21:01 [w2] job s2-2-1797261661 (archive)
+[w2]   contentor job-s2-2-1797261661: tp2-tasks:1.0 archive --input input/documents --output results/s2-2/1797261661
+[w2]   código 0, resultado em results/s2-2/1797261661 {"type": "archive", "input": "input/documents", "started_at": "2026-12-14T15:21:02Z", "finished_at": "2026-12-14T15:21:02Z", "elapsed_seconds": 0.036, "files": 11, "bytes": 131192}
+15:21:02 [w2] s2-2-1797261661 -> DONE (ack)
+15:21:06 [w2] job s2-3-1797261666 (report)
+[w2]   contentor job-s2-3-1797261666: tp2-tasks:1.0 report --input input/documents --output results/s2-3/1797261666
+[w2]   código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+15:21:07 [w2] s2-3-1797261666 -> FAILED (ack)
+15:21:39 [w2] job s2-1-1797261699 (report)
+[w2]   contentor job-s2-1-1797261699: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261699
+[w2]   código 0, resultado em results/s2-1/1797261699 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:21:40Z", "finished_at": "2026-12-14T15:21:40Z", "elapsed_seconds": 0.01, "files": 3, "rows": 150, "products": 6}
+15:21:40 [w2] s2-1-1797261699 -> DONE (ack)
+15:21:41 [w2] job s2-4-1797261701 (checksum)
+[w2]   contentor job-s2-4-1797261701: tp2-tasks:1.0 checksum --input input/documents --output results/s2-4/1797261701
+[w2]   código 0, resultado em results/s2-4/1797261701 {"type": "checksum", "input": "input/documents", "started_at": "2026-12-14T15:21:42Z", "finished_at": "2026-12-14T15:21:42Z", "elapsed_seconds": 0.022, "files": 11}
+15:21:42 [w2] s2-4-1797261701 -> DONE (ack)
+15:22:16 [w2] job s2-2-1797261736 (archive)
+[w2]   contentor job-s2-2-1797261736: tp2-tasks:1.0 archive --input input/documents --output results/s2-2/1797261736
+[w2]   código 0, resultado em results/s2-2/1797261736 {"type": "archive", "input": "input/documents", "started_at": "2026-12-14T15:22:17Z", "finished_at": "2026-12-14T15:22:17Z", "elapsed_seconds": 0.033, "files": 11, "bytes": 131192}
+15:22:17 [w2] s2-2-1797261736 -> DONE (ack)
+15:22:19 [w2] job s2-1-1797261739 (report)
+[w2]   contentor job-s2-1-1797261739: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261739
+[w2]   código 0, resultado em results/s2-1/1797261739 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:22:20Z", "finished_at": "2026-12-14T15:22:20Z", "elapsed_seconds": 0.011, "files": 3, "rows": 150, "products": 6}
+15:22:20 [w2] s2-1-1797261739 -> DONE (ack)
+15:22:39 [w2] job s2-1-1797261759 (report)
+[w2]   contentor job-s2-1-1797261759: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261759
+[w2]   código 0, resultado em results/s2-1/1797261759 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:22:40Z", "finished_at": "2026-12-14T15:22:40Z", "elapsed_seconds": 0.009, "files": 3, "rows": 150, "products": 6}
+15:22:40 [w2] s2-1-1797261759 -> DONE (ack)
+15:23:11 [w2] job s2-4-1797261791 (checksum)
+[w2]   contentor job-s2-4-1797261791: tp2-tasks:1.0 checksum --input input/documents --output results/s2-4/1797261791
+[w2]   código 0, resultado em results/s2-4/1797261791 {"type": "checksum", "input": "input/documents", "started_at": "2026-12-14T15:23:12Z", "finished_at": "2026-12-14T15:23:12Z", "elapsed_seconds": 0.024, "files": 11}
+15:23:12 [w2] s2-4-1797261791 -> DONE (ack)
+15:23:19 [w2] job s2-1-1797261799 (report)
+[w2]   contentor job-s2-1-1797261799: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261799
+[w2]   código 0, resultado em results/s2-1/1797261799 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:23:20Z", "finished_at": "2026-12-14T15:23:20Z", "elapsed_seconds": 0.011, "files": 3, "rows": 150, "products": 6}
+15:23:20 [w2] s2-1-1797261799 -> DONE (ack)
+15:23:31 [w2] job s2-2-1797261811 (archive)
+[w2]   contentor job-s2-2-1797261811: tp2-tasks:1.0 archive --input input/documents --output results/s2-2/1797261811
+[w2]   código 0, resultado em results/s2-2/1797261811 {"type": "archive", "input": "input/documents", "started_at": "2026-12-14T15:23:32Z", "finished_at": "2026-12-14T15:23:32Z", "elapsed_seconds": 0.044, "files": 11, "bytes": 131192}
+15:23:32 [w2] s2-2-1797261811 -> DONE (ack)
+15:23:59 [w2] job s2-1-1797261839 (report)
+[w2]   contentor job-s2-1-1797261839: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261839
+[w2]   código 0, resultado em results/s2-1/1797261839 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:24:00Z", "finished_at": "2026-12-14T15:24:00Z", "elapsed_seconds": 0.01, "files": 3, "rows": 150, "products": 6}
+15:24:00 [w2] s2-1-1797261839 -> DONE (ack)
+15:24:36 [w2] job s2-3-1797261876 (report)
+[w2]   contentor job-s2-3-1797261876: tp2-tasks:1.0 report --input input/documents --output results/s2-3/1797261876
+[w2]   código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+15:24:37 [w2] s2-3-1797261876 -> FAILED (ack)
+15:24:41 [w2] job s2-4-1797261881 (checksum)
+[w2]   contentor job-s2-4-1797261881: tp2-tasks:1.0 checksum --input input/documents --output results/s2-4/1797261881
+[w2]   código 0, resultado em results/s2-4/1797261881 {"type": "checksum", "input": "input/documents", "started_at": "2026-12-14T15:24:42Z", "finished_at": "2026-12-14T15:24:42Z", "elapsed_seconds": 0.023, "files": 11}
+15:24:42 [w2] s2-4-1797261881 -> DONE (ack)
+15:24:46 [w2] job s2-2-1797261886 (archive)
+[w2]   contentor job-s2-2-1797261886: tp2-tasks:1.0 archive --input input/documents --output results/s2-2/1797261886
+[w2]   código 0, resultado em results/s2-2/1797261886 {"type": "archive", "input": "input/documents", "started_at": "2026-12-14T15:24:47Z", "finished_at": "2026-12-14T15:24:47Z", "elapsed_seconds": 0.035, "files": 11, "bytes": 131192}
+15:24:47 [w2] s2-2-1797261886 -> DONE (ack)
+15:25:06 [w2] job s2-3-1797261906 (report)
+[w2]   contentor job-s2-3-1797261906: tp2-tasks:1.0 report --input input/documents --output results/s2-3/1797261906
+[w2]   código 1: ERRO: report: nenhum ficheiro CSV em /data/input/documents
+15:25:07 [w2] s2-3-1797261906 -> FAILED (ack)
+15:25:39 [w2] job s2-1-1797261939 (report)
+[w2]   contentor job-s2-1-1797261939: tp2-tasks:1.0 report --input input/sales --output results/s2-1/1797261939
+[w2]   código 0, resultado em results/s2-1/1797261939 {"type": "report", "input": "input/sales", "started_at": "2026-12-14T15:25:39Z", "finished_at": "2026-12-14T15:25:39Z", "elapsed_seconds": 0.009, "files": 3, "rows": 150, "products": 6}
+15:25:40 [w2] s2-1-1797261939 -> DONE (ack)
+^C
+Script done on 2026-12-14 15:32:38+00:00 [COMMAND_EXIT_CODE="130"]
