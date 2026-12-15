@@ -5,7 +5,7 @@ import cron.common.ResultMessage;
 
 /**
  * Executa um job e devolve o estado a publicar (DONE ou FAILED).
- * {@link ContainerExecutor}: lança o contentor tp2-tasks (fase 2). {@link DryRunExecutor}: só escreve o que faria (--dry-run, fase 1).
+ * {@link ContainerExecutor}: lança o contentor tp2-tasks. {@link DryRunExecutor}: só escreve o que faria (--dry-run).
  */
 public interface JobExecutor {
 

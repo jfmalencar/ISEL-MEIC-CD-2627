@@ -8,11 +8,11 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 /**
- * Estado do agendador: tarefas registadas e histórico de execuções (enunciado 2.2 e 5.4).
+ * Estado do agendador: tarefas registadas e histórico de execuções.
  *
  * O estado só muda através de operações ({@link Op}) aplicadas com {@link #apply(Op)}. É determinístico:
- * duas réplicas que apliquem as mesmas operações pela mesma ordem ficam iguais. Na fase 1 as operações são
- * aplicadas logo (LocalLog); na fase 3 são difundidas ao grupo Spread com ordem total e aplicadas por todas
+ * duas réplicas que apliquem as mesmas operações pela mesma ordem ficam iguais. No modo single as operações são
+ * aplicadas logo (LocalLog); no modo spread são difundidas ao grupo Spread com ordem total e aplicadas por todas
  * as réplicas, sem alterar esta classe.
  *
  * Não é thread-safe de propósito: só a thread de estado (ver SchedulerServer) lhe acede.
@@ -36,7 +36,7 @@ public final class SchedulerState {
         }
     }
 
-    /** Operações que alteram o estado (mensagens REGISTER, DISPATCHED, DONE/FAILED da tabela 5.4). */
+    /** Operações que alteram o estado (mensagens REGISTER, DISPATCHED, DONE/FAILED do grupo). */
     public sealed interface Op permits Register, Dispatched, Finished { }
 
     /** Regista uma tarefa com o t0 fixado por quem recebeu o pedido. */
@@ -61,7 +61,7 @@ public final class SchedulerState {
     /** Uma tarefa no snapshot: definição, instante de registo e índice da próxima ocorrência periódica. */
     public record TaskSnapshot(TaskDefinition task, long t0, long nextK) { }
 
-    /** Estado completo, para o state transfer da fase 3 (enunciado 5.4). Tarefas e execuções pela ordem interna. */
+    /** Estado completo, para o state transfer. Tarefas e execuções pela ordem interna. */
     public record Snapshot(List<TaskSnapshot> tasks, List<ExecutionRecord> executions) { }
 
     private static final class TaskEntry {
@@ -96,7 +96,7 @@ public final class SchedulerState {
 
     /**
      * Aplica uma operação. Todas são idempotentes: aplicar a mesma operação duas vezes não muda o resultado,
-     * o que é necessário porque o RabbitMQ entrega "at-least-once" (enunciado 4.2).
+     * o que é necessário porque o RabbitMQ entrega "at-least-once".
      *
      * @return true se o estado mudou
      */
@@ -206,7 +206,7 @@ public final class SchedulerState {
     // ------------------------------------------------------------------ consultas
 
     /**
-     * Ocorrências periódicas em atraso (scheduledTime ≤ now), por tarefa e por ordem de k (enunciado 2.2).
+     * Ocorrências periódicas em atraso (scheduledTime ≤ now), por tarefa e por ordem de k.
      * Não altera o estado: o k só avança quando o DISPATCHED correspondente é aplicado.
      */
     public List<Occurrence> overdue(long now) {

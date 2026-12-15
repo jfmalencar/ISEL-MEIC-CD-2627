@@ -15,17 +15,17 @@ import java.util.Map;
 import java.util.concurrent.Executor;
 
 /**
- * Ligação de uma réplica do agendador ao Spread (fase 3): implementa o transporte do {@link ReplicaCore}.
+ * Ligação de uma réplica do agendador ao Spread: implementa o transporte do {@link ReplicaCore}.
  *
  *  - liga-se a um daemon com o nome da réplica como nome privado (ex.: s1 → grupo privado #s1#&lt;daemon&gt;) e
  *    pede as notificações de membership;
  *  - entra no grupo "sched";
- *  - difunde com SAFE_MESS: ordem total e entrega só quando todos os daemons têm a mensagem (CD-06.2 p18). Com AGREED,
+ *  - difunde com SAFE_MESS: ordem total e entrega só quando todos os daemons têm a mensagem. Com AGREED,
  *    o líder podia entregar um estado, fazer o ack de results e falhar antes de os outros o receberem;
  *  - o STATE vai por unicast para o grupo privado do membro que entrou;
  *  - o listener do Spread não faz nada ao estado: entrega mensagens e vistas à thread de estado, pela ordem em que
  *    chegam. As exceções são apanhadas, porque uma exceção num callback terminava a thread de receção do Spread
- *    e a réplica deixava de receber mensagens sem aviso (SafeListener do lab07).
+ *    e a réplica deixava de receber mensagens sem aviso.
  */
 public final class SpreadReplica implements ReplicaCore.Transport {
 

@@ -12,7 +12,7 @@ import java.util.concurrent.TimeoutException;
  * Publica jobs no exchange "jobs" (direct) com routing key = tipo, em mensagens persistentes.
  *
  * Usa publisher confirms: publish só retorna quando o broker confirmou que tem a mensagem. Sem isto, "publicar
- * antes de difundir DISPATCHED" (enunciado 5.3) não garantia nada, porque basicPublish é assíncrono.
+ * antes de difundir DISPATCHED" não garantia nada, porque basicPublish é assíncrono.
  *
  * O canal é exclusivo desta classe e só é usado na thread de estado (os canais não são thread-safe).
  */

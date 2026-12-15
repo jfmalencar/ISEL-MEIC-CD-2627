@@ -31,7 +31,7 @@ aplicadas localmente.
         os workers usam confirmações do publicador (\code{confirmSelect} e \code{waitForConfirms}).
   \item \textbf{Ack manual e \code{basicQos(1, true)}.} Cada worker tem no máximo um job sem ack, mesmo a consumir
         as três filas. Os jobs seguintes vão para workers livres, e escalar é lançar mais processos.
-  \item \textbf{Execução de um job.} O worker cria \code{results/<taskId>/<scheduledTime>/}, remove um contentor
+  \item \textbf{Execução de um job.} O worker cria \code{results/<taskId>/}\allowbreak\code{<scheduledTime>/}, remove um contentor
         \code{job-<execId>} deixado por um worker que morreu, lança o contentor com docker-java e decide pelo
         código de saída: 0 dá \code{DONE}; outro valor dá \code{FAILED} com o stderr do contentor. No fim remove o
         contentor.
@@ -41,6 +41,21 @@ aplicadas localmente.
   \item \textbf{Paragem ordenada.} Ao receber SIGTERM, o worker para o contentor em execução. Como não houve ack,
         o job volta à fila.
 \end{itemize}
+
+\subsection{Estrutura das mensagens}
+
+As mensagens são JSON e levam só referências para \code{/data}, nunca ficheiros:
+
+\begin{lstlisting}[columns=fixed]
+jobs.<tipo>  {"exec_id": "s2-1-1797260839", "task_id": "s2-1", "type": "report",
+              "scheduled_time": 1797260839, "input_dir": "input/sales"}
+results      {"exec_id": "s2-1-1797260839", "task_id": "s2-1", "state": "DONE", "worker": "w2",
+              "result_path": "results/s2-1/1797260839", "error": ""}
+\end{lstlisting}
+
+No grupo Spread circula uma \code{GroupMessage} com um campo \code{kind}: \code{OP} (uma operação \code{REGISTER},
+\code{DISPATCHED} ou \code{FINISHED}), \code{TRIGGER} (\code{taskId} e \code{scheduledTime}) ou \code{STATE} (o
+snapshot enviado por unicast a quem entra).
 
 \subsection{Ordem dos passos}
 

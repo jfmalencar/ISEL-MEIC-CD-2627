@@ -1,7 +1,7 @@
 package cron.common;
 
 /**
- * Estado de uma execução, publicado pelo worker no exchange results (enunciado, 3.4).
+ * Estado de uma execução, publicado pelo worker no exchange results.
  * state é DONE ou FAILED; result_path só em DONE; error só em FAILED.
  */
 public record ResultMessage(String execId, String taskId, String state, String worker,

@@ -23,8 +23,8 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Fase 2 (enunciado 4.2): executa o job num contentor da imagem tp2-tasks, com a biblioteca docker-java
- * (como no TP1). Equivale a:
+ * Executa o job num contentor da imagem tp2-tasks, com a biblioteca docker-java.
+ * Equivale a:
  *
  *   mkdir -p &lt;dataRoot&gt;/results/&lt;taskId&gt;/&lt;scheduledTime&gt;
  *   docker rm -f job-&lt;execId&gt;
@@ -132,7 +132,7 @@ public final class ContainerExecutor implements JobExecutor {
             return ResultMessage.failed(job, workerName, truncate(error));
         } finally {
             runningContainer = null;
-            // o contentor é sempre removido, mesmo em erro (lição do TP1)
+            // o contentor é sempre removido, mesmo em erro, para não ficarem contentores órfãos
             try {
                 removeIfExists(containerId, false);
             } catch (RuntimeException e) {
@@ -142,7 +142,7 @@ public final class ContainerExecutor implements JobExecutor {
     }
 
     /**
-     * Fase 4: chamado pelo shutdown hook do worker (Ctrl+C, Stop no IntelliJ, SIGTERM). Para e remove o contentor em
+     * Chamado pelo shutdown hook do worker (Ctrl+C, Stop no IntelliJ, SIGTERM). Para e remove o contentor em
      * execução. Sem isto, o contentor continuava a correr nesta VM enquanto o job reentregue era executado noutra:
      * o "docker rm -f job-&lt;execId&gt;" do outro worker só chega aos contentores da VM dele.
      * Com kill -9 o shutdown hook não corre, e o contentor fica a correr até terminar (limitação conhecida).

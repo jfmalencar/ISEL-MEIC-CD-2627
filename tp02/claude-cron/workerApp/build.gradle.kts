@@ -18,7 +18,7 @@ dependencies {
     // resolvido pelo includeBuild do settings.gradle.kts; o worker não usa gRPC
     implementation("isel.cron:cronCommon:1.0")
 
-    // lançamento dos contentores tp2-tasks (mesma biblioteca e versão do TP1)
+    // lançamento dos contentores tp2-tasks
     implementation("com.github.docker-java:docker-java-core:$dockerJavaVersion")
     implementation("com.github.docker-java:docker-java-transport-httpclient5:$dockerJavaVersion")
 

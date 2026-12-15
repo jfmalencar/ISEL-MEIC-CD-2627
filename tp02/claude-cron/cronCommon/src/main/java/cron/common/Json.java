@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets;
 
 /**
  * Conversão das mensagens RabbitMQ de e para JSON (UTF-8).
- * Os nomes dos campos Java (execId) passam a snake_case (exec_id), como nos exemplos do enunciado.
+ * Os nomes dos campos Java (execId) passam a snake_case (exec_id).
  */
 public final class Json {
 

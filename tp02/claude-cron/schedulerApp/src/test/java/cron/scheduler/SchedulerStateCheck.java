@@ -22,7 +22,7 @@ public final class SchedulerStateCheck {
     private static int failures = 0;
 
     public static void main(String[] args) {
-        exemploDoEnunciado();
+        duasTarefasComIntervalosDiferentes();
         tickAtrasadoDisparaTodasAsOcorrencias();
         triggerNowNaoMexeNoK();
         dispatchedRepetidoNaoAvancaKDuasVezes();
@@ -53,9 +53,9 @@ public final class SchedulerStateCheck {
 
     private static final long T0 = 1_761_566_405L;   // 12:00:05 no exemplo (o valor exato não importa)
 
-    // Enunciado 2.2: t7 archive de 30 em 30 s e t8 report de 60 em 60 s, registadas às 12:00:05
-    private static void exemploDoEnunciado() {
-        System.out.println("== exemplo da secção 2.2");
+    // t7 archive de 30 em 30 s e t8 report de 60 em 60 s, registadas às 12:00:05
+    private static void duasTarefasComIntervalosDiferentes() {
+        System.out.println("== exemplo: duas tarefas com intervalos diferentes");
         SchedulerState s = new SchedulerState();
         s.apply(new Register(new TaskDefinition("t7", "archive", 30, "input/documents"), T0));
         s.apply(new Register(new TaskDefinition("t8", "report", 60, "input/sales"), T0));
@@ -171,7 +171,7 @@ public final class SchedulerStateCheck {
         check("ocorrência k=1 conta a partir do t0 original", s.overdue(T0 + 10).size(), 1);
     }
 
-    // Fase 3: state transfer
+    // state transfer: snapshot e install
     private static void snapshotEInstall() {
         System.out.println("== snapshot e install (state transfer)");
         SchedulerState a = new SchedulerState();

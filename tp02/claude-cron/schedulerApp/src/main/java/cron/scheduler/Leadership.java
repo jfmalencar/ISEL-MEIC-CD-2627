@@ -3,7 +3,7 @@ package cron.scheduler;
 import java.io.IOException;
 
 /**
- * Papel de líder na fase 3 (enunciado 5.5): só o líder dispara tarefas e consome a fila results.
+ * Papel de líder no modo spread: só o líder dispara tarefas e consome a fila results.
  * Uma réplica que deixa de ser líder deixa de disparar e cancela o seu consumidor de results.
  * Os métodos são chamados na thread de estado, pelo ReplicaCore.
  */

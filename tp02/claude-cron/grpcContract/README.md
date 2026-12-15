@@ -25,12 +25,10 @@ Quem usa este projeto: `schedulerApp` (implementa o serviço) e `clientApp` (cha
 | Ficheiro | O que faz |
 |---|---|
 | `src/main/proto/Scheduler.proto` | Contrato do serviço `Scheduler`, igual ao esboço da secção 3.2 do enunciado. Define as 5 operações e as 5 mensagens (ver tabelas abaixo). As opções `java_multiple_files` e `java_package = "cron.grpc"` fazem com que cada mensagem e o serviço sejam gerados como classes separadas no pacote `cron.grpc`. |
-| `build.gradle.kts` | Configura o plugin `com.google.protobuf`, que descarrega o `protoc` 3.25.9 e o gerador gRPC 1.84.0 certos para o sistema operativo, e gera o código no build. As dependências gRPC são `api`, por isso quem depende do contrato recebe também o gRPC. Coordenadas: `isel.cron:grpcContract:1.0`. |
-| `settings.gradle.kts` | Nome do projeto (`grpcContract`). É este nome, com o `group`, que os outros projetos usam para o encontrar através de `includeBuild`. |
 
 ### Operações
 
-| rpc | Tipo de chamada (CD-04.2 p8) | Significado |
+| rpc | Tipo de chamada | Significado |
 |---|---|---|
 | `RegisterTask(TaskDef) → TaskId` | unária | Regista uma tarefa periódica; o agendador atribui o id |
 | `TriggerNow(TaskId) → ExecId` | unária | Dispara já uma ocorrência extra da tarefa |

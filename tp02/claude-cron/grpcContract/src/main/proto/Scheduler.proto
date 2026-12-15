@@ -1,4 +1,4 @@
-// Contrato do agendador (enunciado do TP2, secção 3.2), sem alterações nas operações nem nas mensagens.
+// Contrato gRPC do agendador: registo, disparo imediato, listagens e subscrição das execuções.
 syntax = "proto3";
 
 option java_multiple_files = true;

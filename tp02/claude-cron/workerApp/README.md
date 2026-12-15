@@ -18,7 +18,7 @@ Fase 2: execução real das tarefas. O modo da fase 1 (só escrever o comando) c
                                                                                    └──── pasta de dados (/data) ◄──┘
 ```
 
-Depende de `cronCommon` (mensagens, topologia, validação do `input_dir`) e da biblioteca docker-java (a mesma do TP1).
+Depende de `cronCommon` (mensagens, topologia, validação do `input_dir`) e da biblioteca docker-java.
 Não usa gRPC.
 
 ## Arquitetura interna
@@ -67,7 +67,7 @@ correr e a escrever na mesma diretoria do volume partilhado.
 
 **Limitação:** com `kill -9` o shutdown hook não corre. O contentor fica a correr até terminar e o job reentregue é
 executado ao mesmo tempo noutra VM. Como as tarefas são deterministas e escrevem só na diretoria do `execId`, o
-resultado final é o mesmo (enunciado 4.2; CD-07 p14, pergunta 3), mas durante a reexecução a diretoria pode ter um
+resultado final é o mesmo (enunciado 4.2), mas durante a reexecução a diretoria pode ter um
 resultado incompleto.
 
 O contentor corre como root (como no comando do enunciado), para poder reescrever a diretoria de resultado de uma reentrega vinda de outro worker ou de outra VM.
@@ -76,13 +76,11 @@ O contentor corre como root (como no comando do enunciado), para poder reescreve
 
 | Ficheiro | O que faz |
 |---|---|
-| `Worker.java` | Ponto de entrada (`main`). Lê os argumentos, valida os tipos e a pasta de dados (tem de ter `input/` e `results/`), cria o cliente Docker como no TP1 (`DOCKER_HOST` ou o socket/named pipe por omissão) e confirma que a imagem existe (é construída localmente, não está num registry). Liga ao RabbitMQ, declara a topologia e arranca o `JobConsumer` com o executor certo. O shutdown hook fecha as ligações: o job em curso, sem ack, volta à fila. |
+| `Worker.java` | Ponto de entrada (`main`). Lê os argumentos, valida os tipos e a pasta de dados (tem de ter `input/` e `results/`), cria o cliente Docker (`DOCKER_HOST` ou o socket/named pipe por omissão) e confirma que a imagem existe (é construída localmente, não está num registry). Liga ao RabbitMQ, declara a topologia e arranca o `JobConsumer` com o executor certo. O shutdown hook fecha as ligações: o job em curso, sem ack, volta à fila. |
 | `JobConsumer.java` | Consome as filas dos tipos pedidos com ack manual e `basicQos(1, true)`. Por job: lê o JSON (descarta mensagens inválidas), assinala reentregas (`** REENTREGA **`), chama o executor, publica o estado no exchange `results` com confirmação do broker e só depois faz o ack. Se a publicação falhar ou houver um erro de infraestrutura, repõe o job na fila. Usa dois canais: um para consumir e fazer os acks, outro para publicar os estados. |
 | `JobExecutor.java` | Interface "executar um job e devolver o estado a publicar", e `shutdown()` para parar o que estiver a executar quando o worker termina. Separa o protocolo de mensagens (no `JobConsumer`) da forma de executar. |
 | `ContainerExecutor.java` | Executor da fase 2: os passos descritos acima, com a biblioteca docker-java. Verifica outra vez o `input_dir` (só `input/...`): se for inválido devolve FAILED sem lançar o contentor. O erro guardado é limitado a 1000 caracteres. No `shutdown()` para o contentor em execução e faz o job voltar à fila em vez de o reportar como FAILED. |
 | `DryRunExecutor.java` | Executor da fase 1 (`--dry-run`): escreve o comando que executaria, espera `--duration` segundos e devolve DONE com `result_path` vazio. |
-| `build.gradle.kts` | Aplicação com o plugin shadow. Depende de `isel.cron:cronCommon:1.0` e do docker-java 3.7.1 (`docker-java-core` e `docker-java-transport-httpclient5`). |
-| `settings.gradle.kts` | `includeBuild` do `cronCommon`. |
 
 ## Compilar e executar
 

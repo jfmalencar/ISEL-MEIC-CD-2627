@@ -22,20 +22,20 @@ import java.util.function.BooleanSupplier;
  *        [--name s1] [--port 9000] [--rabbit amqp://guest:guest@localhost:5672] [--reset-queues]
  *        [--mode single|spread] [--spread localhost:4803] [--group sched] [--replicas 3] [--data-root /data]
  *
- * --mode single (fases 1–2): uma só instância, sempre líder, operações aplicadas logo (LocalLog).
- * --mode spread (fase 3): réplica de um grupo Spread. As operações são difundidas e aplicadas por todas as réplicas
+ * --mode single: uma só instância, sempre líder, operações aplicadas logo (LocalLog).
+ * --mode spread: réplica de um grupo Spread. As operações são difundidas e aplicadas por todas as réplicas
  *   (SpreadLog); só o líder (nome mais baixo numa vista com quórum) dispara e consome results; quem entra recebe o
  *   estado de um membro atual antes de responder a pedidos. O --name é o nome privado no Spread (máx. 10 caracteres)
  *   e tem de ser diferente em cada réplica; --replicas é o número de réplicas configuradas (quórum = maioria).
  *
- * --data-root (opcional, fase 4): pasta de dados partilhada; o RegisterTask rejeita um input_dir que não exista lá.
- *   Sem este argumento o agendador não precisa de acesso aos dados (fases 1–3 no PC).
+ * --data-root (opcional): pasta de dados partilhada (/data); o RegisterTask rejeita um input_dir que não exista lá.
+ *   Sem este argumento o agendador não precisa de acesso aos dados.
  *
  * Threads:
  *   - thread de estado (única): ticks, alterações ao estado, vistas e mensagens do grupo, envio para o WatchExecutions;
  *   - threads do gRPC: recebem os pedidos e entregam o trabalho à thread de estado;
  *   - thread do consumidor RabbitMQ: recebe os resultados, entrega-os à thread de estado e faz o ack;
- *   - thread do Spread (fase 3): entrega mensagens e vistas à thread de estado, pela ordem de chegada.
+ *   - thread do Spread (modo spread): entrega mensagens e vistas à thread de estado, pela ordem de chegada.
  */
 public final class SchedulerServer {
 
@@ -85,7 +85,7 @@ public final class SchedulerServer {
         SpreadReplica spread = null;
 
         if (!replicated) {
-            // fases 1–2: agendador único e sempre líder
+            // modo single: agendador único e sempre líder
             log = new LocalLog(state);
             ticker = new Ticker(state, log, publisher, Ticker::nowSeconds);
             results = new ResultConsumer(rabbit.createChannel(), stateThread, log);
@@ -93,7 +93,7 @@ public final class SchedulerServer {
             trigger = ticker::triggerNow;
             ready = () -> true;
         } else {
-            // fase 3: réplica no grupo Spread
+            // modo spread: réplica no grupo Spread
             String[] daemon = args.get("spread", "localhost:4803").split(":");
             String daemonHost = daemon[0];
             int daemonPort = daemon.length > 1 ? Integer.parseInt(daemon[1]) : 4803;
@@ -109,7 +109,7 @@ public final class SchedulerServer {
             ticker.setEnabled(false);                       // só dispara quando for líder
             results = new ResultConsumer(rabbit.createChannel(), stateThread, log);   // só consome quando for líder
             leadership.bind(ticker, results);
-            // TriggerNow: fixa o scheduledTime, difunde TRIGGER e responde já; o líder publica o job (enunciado 5.1)
+            // TriggerNow: fixa o scheduledTime, difunde TRIGGER e responde já; o líder publica o job
             trigger = taskId -> {
                 long scheduledTime = Ticker.nowSeconds();
                 core.broadcastTrigger(taskId, scheduledTime);
@@ -123,7 +123,7 @@ public final class SchedulerServer {
                     name, args.get("group", "sched"), replicas, replicas / 2 + 1);
         }
 
-        // disparo: um tick por segundo na thread de estado (na fase 3 só faz algo no líder)
+        // disparo: um tick por segundo na thread de estado (no modo spread só faz algo no líder)
         stateThread.scheduleAtFixedRate(ticker, 1, 1, TimeUnit.SECONDS);
 
         // gRPC: qualquer réplica aceita pedidos

@@ -19,7 +19,7 @@ Dois modos:
 ```
 
 Depende de `grpcContract` (serviço gRPC), de `cronCommon` (mensagens e topologia RabbitMQ) e, na fase 3, da biblioteca
-Java do Spread 5.0.1 (`libs/spread-5.0.1.jar`, a mesma do lab07).
+Java do Spread 5.0.1 (`libs/spread-5.0.1.jar`).
 
 ## Arquitetura interna
 
@@ -51,7 +51,7 @@ replicada, enunciado 5.4).
 - **Quórum:** só há líder se a vista tiver a maioria das réplicas configuradas (2 de 3). Sem maioria ninguém dispara nem consome `results`.
 - **Mudança de papel** (`Leadership`): ao passar a líder liga o `Ticker` e o consumidor de `results`; o primeiro tick dispara as ocorrências em atraso com o `scheduledTime` original. Ao deixar de ser líder desliga o `Ticker` e cancela o consumidor (`basicCancel`).
 - **State transfer:** a réplica que entra fica à espera e guarda as operações que lhe são entregues. Cada membro antigo com estado envia-lhe, por unicast, o snapshot tirado no momento em que processa a vista de entrada. A réplica nova instala o primeiro que chega, aplica as operações guardadas e só então responde a pedidos (até lá, `UNAVAILABLE`). Pela sincronia virtual, as mensagens entregues depois da vista são as mesmas para todos os membros, por isso snapshot + operações guardadas = estado das outras. O primeiro membro do grupo começa com o estado vazio.
-- **SAFE e não AGREED** (CD-06.2 p18): com AGREED, o líder podia entregar um `FINISHED`, fazer o ack de `results` e falhar antes de os outros o receberem; o estado perdia-se e a mensagem já tinha saído da fila. Com SAFE só há entrega quando todos os daemons têm a mensagem. O lab07 também usa SAFE.
+- **SAFE e não AGREED:** com AGREED, o líder podia entregar um `FINISHED`, fazer o ack de `results` e falhar antes de os outros o receberem; o estado perdia-se e a mensagem já tinha saído da fila. Com SAFE só há entrega quando todos os daemons têm a mensagem.
 
 ### Ordens que importam (enunciado 5.3)
 
@@ -74,7 +74,7 @@ replicada, enunciado 5.4).
 | `GroupView.java` | Vista do grupo e regras de liderança, lógica pura: membros ordenados por nome, quem entrou e saiu, quórum (maioria das réplicas configuradas), líder. |
 | `GroupMessage.java` | Mensagens do grupo: `OP` (REGISTER, DISPATCHED ou FINISHED, com a origem e um id de pedido), `TRIGGER(taskId, scheduledTime)` e `STATE(snapshot)`. |
 | `GroupCodec.java` | Converte as mensagens do grupo de e para JSON (Gson), para enviar no Spread; rejeita mensagens inválidas. |
-| `SpreadReplica.java` | Ligação ao Spread: liga ao daemon com o nome da réplica como nome privado (máx. 10 caracteres), entra no grupo `sched`, difunde com SAFE, envia o `STATE` por unicast para o grupo privado do membro (`#s2#daemon`). O listener só passa mensagens e vistas regulares do grupo à thread de estado, e apanha todas as exceções (uma exceção no callback terminava a receção do Spread, como no `SafeListener` do lab07). |
+| `SpreadReplica.java` | Ligação ao Spread: liga ao daemon com o nome da réplica como nome privado (máx. 10 caracteres), entra no grupo `sched`, difunde com SAFE, envia o `STATE` por unicast para o grupo privado do membro (`#s2#daemon`). O listener só passa mensagens e vistas regulares do grupo à thread de estado, e apanha todas as exceções (uma exceção no callback terminava a receção do Spread). |
 | `Leadership.java` | Ações ao ganhar ou perder a liderança: `Ticker.setEnabled` e `ResultConsumer.start/stop`; executa os `TRIGGER` no líder. |
 | `Ticker.java` | Ciclo de disparo (enunciado 2.2): a cada segundo, se estiver ligado, publica cada ocorrência em atraso e só depois submete `Dispatched`. `triggerNow` (modo single) e `fireTrigger` (líder, modo spread) disparam uma ocorrência extra sem mexer no `k`. O `inFlight` evita publicar duas vezes a mesma ocorrência enquanto o `Dispatched` circula no grupo; é limpo quando a réplica deixa de ser líder. |
 | `JobPublisher.java` | Publica o job no exchange `jobs` (routing key = tipo, persistente) e espera a confirmação do broker. |
@@ -82,10 +82,8 @@ replicada, enunciado 5.4).
 | `SchedulerService.java` | As 5 operações gRPC. Valida o `RegisterTask` (tipo, intervalo, `input_dir` só `input/...` e, com `--data-root`, que a diretoria existe) e gera o id `réplica-N`, continuando a numeração dos ids que já existam no estado (uma réplica que reinicia com o mesmo nome não repete ids). O `TriggerNow` usa a estratégia do modo (publicar logo ou difundir `TRIGGER`). Enquanto a réplica não tem estado responde `UNAVAILABLE`. |
 | `ExecutionWatchers.java` | Clientes do `WatchExecutions`: envia-lhes cada mudança de execução (em todas as réplicas, porque todas aplicam as operações). |
 | `Protos.java` | Converte o estado nas mensagens do contrato gRPC. |
-| `libs/spread-5.0.1.jar` | Biblioteca Java do Spread (não está no Maven Central). |
 | `src/test/.../SchedulerStateCheck.java` | 42 verificações do estado, sem bibliotecas: exemplo da secção 2.2, ticks atrasados, TriggerNow, idempotência, snapshot/install. |
 | `src/test/.../ReplicaCoreCheck.java` | 23 verificações do `ReplicaCore` com um grupo simulado (ordem total + vistas como pontos de sincronização): arranque, registos em réplicas diferentes, réplica que entra a meio de operações, TRIGGER só no líder, falha do líder, perda de quórum, regresso de uma réplica com o mesmo nome, STATE repetido. |
-| `build.gradle.kts` / `settings.gradle.kts` | Build com o plugin shadow; dependências do contrato, do cronCommon e do jar do Spread. |
 
 ## Compilar e executar
 

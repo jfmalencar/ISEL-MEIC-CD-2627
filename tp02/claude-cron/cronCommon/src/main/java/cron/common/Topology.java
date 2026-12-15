@@ -9,7 +9,7 @@ import com.rabbitmq.client.ConnectionFactory;
 import java.io.IOException;
 
 /**
- * Topologia RabbitMQ do TP2 (enunciado, 3.3), definida num só sítio para o agendador e os workers:
+ * Topologia RabbitMQ, definida num só sítio para o agendador e os workers:
  *
  *   exchange jobs (direct, durável) --routing key = tipo--> filas jobs.report | jobs.archive | jobs.checksum
  *   exchange results (fanout, durável) --> fila results (consumida pelo agendador)
@@ -61,7 +61,7 @@ public final class Topology {
     }
 
     /**
-     * Liga ao broker a partir de um URI amqp://user:pass@host:5672 (como no lab06).
+     * Liga ao broker a partir de um URI amqp://user:pass@host:5672.
      * Nota: o utilizador guest do RabbitMQ só aceita ligações a partir de localhost.
      */
     public static Connection connect(String uri, String connectionName) throws Exception {

@@ -23,7 +23,7 @@ import java.util.Scanner;
  * Cliente do agendador (menu de consola).
  *
  * Uso: java -jar clientApp-1.0-jar-with-dependencies.jar [host] [porto]     (por omissão localhost 9000)
- * Na fase 3 pode ligar-se a qualquer réplica: basta indicar o respetivo host e porto.
+ * Pode ligar-se a qualquer réplica do agendador: basta indicar o respetivo host e porto.
  */
 public final class Client {
 

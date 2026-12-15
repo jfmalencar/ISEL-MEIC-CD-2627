@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.concurrent.CountDownLatch;
 
 /**
- * Worker: consome jobs e executa-os num contentor tp2-tasks (fase 2), ou só regista o que faria (--dry-run, fase 1).
+ * Worker: consome jobs e executa-os num contentor tp2-tasks, ou só regista o que faria (--dry-run).
  *
  * Uso:
  *   java -jar workerApp-1.0-jar-with-dependencies.jar
@@ -30,7 +30,7 @@ import java.util.concurrent.CountDownLatch;
  *                C:\ISEL\1_Semestre\CD\Pratica\repo\tp02\data). Tem de conter input/ e results/.
  *   --duration N tarefa longa simulada: a imagem espera N segundos antes de executar (demonstração da reentrega)
  *   --fail       todas as tarefas deste worker falham de propósito (demonstração de FAILED)
- *   --dry-run    fase 1: não lança contentores, só escreve o comando (com --duration a servir de espera)
+ *   --dry-run    não lança contentores, só escreve o comando (com --duration a servir de espera)
  *
  * Sem estado: podem correr quantos workers se quiser.
  */
@@ -43,7 +43,7 @@ public final class Worker {
         String name = args.get("name", "w1");
         String rabbitUri = args.get("rabbit", "amqp://guest:guest@localhost:5672");
         boolean dryRun = args.has("dry-run");
-        // --sleep era o nome da opção na fase 1; continua a ser aceite
+        // --sleep: sinónimo de --duration
         int duration = args.getInt("duration", args.getInt("sleep", 0));
         boolean fail = args.has("fail");
         String image = args.get("image", "tp2-tasks:1.0");
@@ -69,7 +69,7 @@ public final class Worker {
         JobConsumer consumer = new JobConsumer(name, rabbit.createChannel(), rabbit.createChannel(), executor);
         consumer.start(types);
         System.out.printf("Worker %s pronto: %s%s%s%n", name,
-                dryRun ? "dry-run (fase 1)" : "imagem " + image + ", dados em " + dataRoot,
+                dryRun ? "dry-run" : "imagem " + image + ", dados em " + dataRoot,
                 duration > 0 ? ", duration=" + duration + "s" : "",
                 fail ? ", --fail" : "");
 
@@ -108,7 +108,7 @@ public final class Worker {
         return types;
     }
 
-    /** A pasta de dados tem de ter input/ e results/ (estrutura de data.zip, enunciado 4.1). */
+    /** A pasta de dados tem de ter input/ e results/ (estrutura de data.zip). */
     private static void checkDataRoot(Path dataRoot, String received) {
         if (!Files.isDirectory(dataRoot.resolve("input")) || !Files.isDirectory(dataRoot.resolve("results"))) {
             System.err.println("A pasta de dados " + dataRoot + " não tem input/ e results/. Indique-a com --data-root.");
@@ -119,7 +119,7 @@ public final class Worker {
         }
     }
 
-    /** Cliente Docker como no TP1: usa DOCKER_HOST ou o socket/named pipe por omissão do sistema. */
+    /** Cliente Docker: usa DOCKER_HOST ou o socket/named pipe por omissão do sistema. */
     private static DockerClient createDockerClient() {
         DockerClientConfig config = DefaultDockerClientConfig.createDefaultConfigBuilder().build();
         ApacheDockerHttpClient http = new ApacheDockerHttpClient.Builder()

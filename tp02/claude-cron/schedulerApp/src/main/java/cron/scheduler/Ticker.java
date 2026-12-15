@@ -10,14 +10,14 @@ import java.util.Set;
 import java.util.function.LongSupplier;
 
 /**
- * Ciclo de disparo (enunciado 2.2), adaptado do SchedulerMock: corre de segundo a segundo na thread de estado.
+ * Ciclo de disparo: corre de segundo a segundo na thread de estado.
  *
  * Por cada ocorrência: 1) publica o job e espera a confirmação do broker; 2) só depois submete DISPATCHED.
- * Esta ordem é a da fase 3 (5.3): se o agendador falhar entre os dois passos, a ocorrência volta a ser
+ * Esta ordem garante que nada se perde: se o agendador falhar entre os dois passos, a ocorrência volta a ser
  * disparada com o mesmo execId (execução repetida, aceitável); na ordem inversa perdia-se.
  *
- * inFlight: execIds já publicados cujo DISPATCHED ainda não foi aplicado. Na fase 1 é sempre vazio entre ticks
- * (o LocalLog aplica logo); na fase 3 evita que o tick seguinte publique outra vez a mesma ocorrência enquanto o
+ * inFlight: execIds já publicados cujo DISPATCHED ainda não foi aplicado. No modo single é sempre vazio entre ticks
+ * (o LocalLog aplica logo); no modo spread evita que o tick seguinte publique outra vez a mesma ocorrência enquanto o
  * DISPATCHED anda no grupo Spread.
  */
 public final class Ticker implements Runnable {
@@ -30,7 +30,7 @@ public final class Ticker implements Runnable {
     private final JobPublisher publisher;
     private final LongSupplier clock;
     private final Set<String> inFlight = new HashSet<>();
-    private volatile boolean enabled = true;   // na fase 3 só o líder dispara
+    private volatile boolean enabled = true;   // no modo spread só o líder dispara
 
     public Ticker(SchedulerState state, StateLog log, JobPublisher publisher, LongSupplier clock) {
         this.state = state;
@@ -44,7 +44,7 @@ public final class Ticker implements Runnable {
     }
 
     /**
-     * Liga ou desliga o disparo (fase 3: só o líder dispara). Chamado na thread de estado.
+     * Liga ou desliga o disparo (no modo spread só o líder dispara). Chamado na thread de estado.
      * Ao desligar esquece o inFlight: se voltar a ser líder, parte só do estado replicado.
      */
     public void setEnabled(boolean enabled) {
@@ -83,7 +83,7 @@ public final class Ticker implements Runnable {
     }
 
     /**
-     * TriggerNow (enunciado 2.2): ocorrência extra com scheduledTime = agora; o k não muda.
+     * TriggerNow: ocorrência extra com scheduledTime = agora; o k não muda.
      * Corre na thread de estado.
      *
      * @return o execId da ocorrência criada
@@ -100,9 +100,9 @@ public final class Ticker implements Runnable {
     }
 
     /**
-     * Fase 3: o líder recebeu um TRIGGER difundido por uma réplica (que já fixou o scheduledTime e respondeu ao
+     * Modo spread: o líder recebeu um TRIGGER difundido por uma réplica (que já fixou o scheduledTime e respondeu ao
      * cliente). Publica o job e difunde DISPATCHED, sem mexer no k. Corre na thread de estado.
-     * Se falhar, o TriggerNow perde-se (aceite no enunciado, 5.1).
+     * Se falhar, o TriggerNow perde-se.
      */
     public void fireTrigger(String taskId, long scheduledTime) {
         SchedulerState.TaskDefinition task = state.task(taskId);

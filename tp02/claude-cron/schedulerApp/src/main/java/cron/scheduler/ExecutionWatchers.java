@@ -8,7 +8,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Clientes ligados ao WatchExecutions: cada mudança de estado de uma execução é-lhes enviada a partir do momento
- * em que se ligam, até se desligarem (enunciado 3.2).
+ * em que se ligam, até se desligarem.
  *
  * {@link #notify} só é chamado na thread de estado, por isso nunca há dois onNext em simultâneo no mesmo
  * observer (um StreamObserver não é thread-safe).

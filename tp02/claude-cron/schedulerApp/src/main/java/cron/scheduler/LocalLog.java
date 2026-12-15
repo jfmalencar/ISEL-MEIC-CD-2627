@@ -2,7 +2,7 @@ package cron.scheduler;
 
 import java.util.concurrent.CompletableFuture;
 
-/** Fases 1 e 2: um só agendador, as operações são aplicadas de imediato. */
+/** Modo single: um só agendador, as operações são aplicadas de imediato. */
 public final class LocalLog implements StateLog {
 
     private final SchedulerState state;

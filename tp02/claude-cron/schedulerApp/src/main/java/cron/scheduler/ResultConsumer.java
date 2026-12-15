@@ -13,10 +13,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Consome a fila "results" com ack manual (enunciado 3.3).
+ * Consome a fila "results" com ack manual.
  *
  * Por cada mensagem: submete DONE/FAILED na thread de estado, espera que seja aplicado e só depois faz o ack.
- * Na fase 3 isto é a regra "ack de results só depois de difundir o estado" (5.3): se o agendador falhar antes,
+ * No modo spread isto é a regra "ack de results só depois de difundir o estado": se o agendador falhar antes,
  * a mensagem volta à fila e é consumida pelo novo líder. Como as atualizações são idempotentes, um resultado
  * repetido não estraga nada.
  *
@@ -38,14 +38,14 @@ public final class ResultConsumer {
         channel.basicQos(50);
     }
 
-    /** Começa a consumir (na fase 3: quando esta réplica passa a líder). */
+    /** Começa a consumir (no modo spread: quando esta réplica passa a líder). */
     public synchronized void start() throws IOException {
         if (consumerTag == null) {
             consumerTag = channel.basicConsume(Topology.RESULTS_QUEUE, false, onDeliver(), onCancel());
         }
     }
 
-    /** Deixa de consumir (na fase 3: quando esta réplica deixa de ser líder). As mensagens sem ack voltam à fila. */
+    /** Deixa de consumir (no modo spread: quando esta réplica deixa de ser líder). As mensagens sem ack voltam à fila. */
     public synchronized void stop() throws IOException {
         if (consumerTag != null) {
             channel.basicCancel(consumerTag);
@@ -66,7 +66,7 @@ public final class ResultConsumer {
                 return;
             }
             try {
-                // aplicar na thread de estado e esperar que a operação seja aplicada (na fase 3: difundida e entregue)
+                // aplicar na thread de estado e esperar que a operação seja aplicada (no modo spread: difundida e entregue)
                 CompletableFuture<Boolean> applied = CompletableFuture
                         .supplyAsync(() -> log.submit(op), stateThread)
                         .thenCompose(f -> f);

@@ -35,8 +35,6 @@ Quem usa este projeto: `schedulerApp` e `workerApp`. O `clientApp` não depende 
 | `src/main/java/cron/common/InputDirs.java` | Regra para o `input_dir` de uma tarefa: só caminhos relativos dentro de `input/` (ex.: `input/sales`), sem `\`, `:`, `..` nem segmentos vazios. O contentor resolve os caminhos a partir de `/data` e o mesmo caminho absoluto não existe no anfitrião e no contentor, por isso só a forma relativa funciona em todo o lado. Usada pelo agendador (rejeita o registo) e pelo worker (verifica outra vez antes de lançar o contentor). |
 | `src/main/java/cron/common/TaskTypes.java` | Os três tipos de tarefa predefinidos (`report`, `archive`, `checksum`) e a validação de um tipo. A lista determina as filas criadas pela `Topology`. |
 | `src/main/java/cron/common/Args.java` | Leitura dos argumentos de linha de comandos no formato `--chave valor` e `--opcao`, usada pelo agendador e pelo worker. |
-| `build.gradle.kts` | Biblioteca Java (`java-library`) com `amqp-client` 5.37.0 e `gson` 2.11.0 como dependências `api`, para que quem depende do cronCommon as receba também. Coordenadas: `isel.cron:cronCommon:1.0`. |
-| `settings.gradle.kts` | Nome do projeto (`cronCommon`), usado pelo `includeBuild` das apps. |
 
 ## Exemplos das mensagens (JSON)
 

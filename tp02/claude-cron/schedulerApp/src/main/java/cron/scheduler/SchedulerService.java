@@ -24,12 +24,12 @@ import java.util.concurrent.TimeoutException;
 import java.util.function.BooleanSupplier;
 
 /**
- * Implementação do contrato gRPC (enunciado 3.2).
+ * Implementação do contrato gRPC.
  * O RegisterTask valida o tipo, o intervalo e o input_dir (só input/..., ver InputDirs; com --data-root, que existe).
  *
  * Os handlers correm nas threads do gRPC, mas tudo o que lê ou altera o estado é executado na thread de estado
  * (onState), tal como os ticks. Assim não há corridas entre pedidos, ticks e resultados.
- * Os erros são enviados com Status (CD-04.2 p19): um Throwable simples chegaria ao cliente como UNKNOWN.
+ * Os erros são enviados com Status: um Throwable simples chegaria ao cliente como UNKNOWN.
  */
 public final class SchedulerService extends SchedulerGrpc.SchedulerImplBase {
 
@@ -37,7 +37,7 @@ public final class SchedulerService extends SchedulerGrpc.SchedulerImplBase {
 
     /**
      * Como se executa um TriggerNow (corre na thread de estado, depois de confirmar que a tarefa existe).
-     * Fases 1–2: o Ticker publica logo. Fase 3: a réplica difunde TRIGGER e só o líder publica (enunciado 5.1).
+     * Modo single: o Ticker publica logo. Modo spread: a réplica difunde TRIGGER e só o líder publica.
      */
     public interface Trigger {
         String trigger(String taskId) throws Exception;
@@ -47,12 +47,12 @@ public final class SchedulerService extends SchedulerGrpc.SchedulerImplBase {
     private final SchedulerState state;
     private final StateLog log;
     private final Trigger trigger;
-    private final BooleanSupplier ready;     // fase 3: false até a réplica receber o estado (state transfer)
+    private final BooleanSupplier ready;     // false até a réplica receber o estado (state transfer)
     private final ExecutorService stateThread;
     private final ExecutionWatchers watchers;
-    // fase 4: pasta de dados partilhada (/data, volume Gluster) para confirmar que o input_dir existe; null = não verifica
+    // pasta de dados partilhada (/data, volume Gluster) para confirmar que o input_dir existe; null = não verifica
     private final Path dataRoot;
-    // id = nome da réplica + contador local: único sem coordenação, mesmo com várias réplicas (enunciado 5.1).
+    // id = nome da réplica + contador local: único sem coordenação, mesmo com várias réplicas.
     // Só usado na thread de estado; continua a partir dos ids que já existem no estado (réplica que reinicia).
     private int nextTaskNumber = 1;
 
@@ -83,7 +83,7 @@ public final class SchedulerService extends SchedulerGrpc.SchedulerImplBase {
             if (inputProblem != null) {
                 throw invalid(inputProblem);
             }
-            // fase 4 (enunciado 2.1): com /data montado, confirmar já que a diretoria de entrada existe. Sem isto, um
+            // com /data montado, confirmar já que a diretoria de entrada existe. Sem isto, um
             // input_dir inexistente só era detetado no worker e cada execução da tarefa terminava em FAILED
             if (dataRoot != null) {
                 Path input = dataRoot.resolve(InputDirs.normalize(req.getInputDir()));
@@ -94,7 +94,7 @@ public final class SchedulerService extends SchedulerGrpc.SchedulerImplBase {
             }
             long t0 = Ticker.nowSeconds();   // t0 fixado uma única vez, por quem recebe o pedido
             SchedulerState.TaskDefinition[] created = new SchedulerState.TaskDefinition[1];
-            // o future só conclui quando o REGISTER é entregue (fase 3: difundido ao grupo); espera-se fora da thread de estado
+            // o future só conclui quando o REGISTER é entregue (no modo spread: difundido ao grupo); espera-se fora da thread de estado
             onState(() -> {
                 int n = Math.max(nextTaskNumber, state.maxTaskNumber(replicaName) + 1);
                 nextTaskNumber = n + 1;
@@ -175,8 +175,8 @@ public final class SchedulerService extends SchedulerGrpc.SchedulerImplBase {
     // ------------------------------------------------------------------ auxiliares
 
     /**
-     * Executa na thread de estado e espera pelo resultado. Se a réplica ainda não tem o estado (fase 3, réplica que
-     * acabou de entrar), responde UNAVAILABLE: o enunciado pede o state transfer antes de responder a pedidos.
+     * Executa na thread de estado e espera pelo resultado. Se a réplica ainda não tem o estado (réplica que
+     * acabou de entrar), responde UNAVAILABLE: só responde a pedidos depois do state transfer.
      */
     private <T> T onState(Callable<T> work) throws Exception {
         Callable<T> checked = () -> {

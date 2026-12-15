@@ -6,7 +6,7 @@ import java.util.Set;
 import java.util.TreeSet;
 
 /**
- * Vista atual do grupo de agendadores e regras de liderança (enunciado 5.2). Lógica pura, sem Spread.
+ * Vista atual do grupo de agendadores e regras de liderança. Lógica pura, sem Spread.
  *
  *  - líder = membro com o nome mais baixo na vista; todas as réplicas recebem as mesmas vistas pela mesma ordem,
  *    por isso chegam à mesma conclusão sem trocar mensagens;

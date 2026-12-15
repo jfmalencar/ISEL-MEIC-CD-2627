@@ -7,8 +7,8 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Réplica do agendador num grupo com ordem total: máquina de estados replicada (enunciado 5.4), liderança (5.2) e
- * state transfer (5.5). Lógica pura: o transporte (Spread) é injetado, para poder ser testada com um grupo simulado.
+ * Réplica do agendador num grupo com ordem total: máquina de estados replicada, liderança e
+ * state transfer. Lógica pura: o transporte (Spread) é injetado, para poder ser testada com um grupo simulado.
  *
  * Todos os métodos são chamados na thread de estado, pela ordem em que o grupo entrega as mensagens e as vistas.
  *
@@ -80,7 +80,7 @@ public final class ReplicaCore {
         return f;
     }
 
-    /** TriggerNow recebido por esta réplica: difunde TRIGGER; só o líder o executa (enunciado 5.1). */
+    /** TriggerNow recebido por esta réplica: difunde TRIGGER; só o líder o executa. */
     public void broadcastTrigger(String taskId, long scheduledTime) throws Exception {
         transport.multicast(GroupMessage.trigger(name, taskId, scheduledTime));
     }
@@ -137,7 +137,7 @@ public final class ReplicaCore {
                 }
             }
         } else if (view.isAlone()) {
-            // todos os membros antigos saíram antes de enviar o estado: o enunciado assume que isto não acontece
+            // todos os membros antigos saíram antes de enviar o estado: assume-se que isto não acontece
             log("AVISO: nenhum membro com estado no grupo; a continuar com o estado vazio");
             for (GroupMessage m : pending) {
                 state.apply(m.op());

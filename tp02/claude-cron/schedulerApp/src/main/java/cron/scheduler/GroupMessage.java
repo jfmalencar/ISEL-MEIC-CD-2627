@@ -1,7 +1,7 @@
 package cron.scheduler;
 
 /**
- * Mensagens trocadas entre as réplicas do agendador no grupo Spread (enunciado 5.4).
+ * Mensagens trocadas entre as réplicas do agendador no grupo Spread.
  *
  *  - OP: uma alteração ao estado (REGISTER, DISPATCHED ou FINISHED = DONE/FAILED), difundida ao grupo com ordem
  *    total e aplicada por todas as réplicas, incluindo a que a enviou;

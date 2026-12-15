@@ -43,7 +43,7 @@ com *publisher confirms*. Todos os componentes declaram a topologia ao arrancar 
 - **Ids das tarefas:** `nomeDaRéplica-contador` (ex.: `s1-3`), únicos sem coordenação (prepara a fase 3).
 - **`input_dir` só da forma `input/...`:** o contentor resolve os caminhos a partir de `/data` e o mesmo caminho absoluto não existe no anfitrião e no contentor (ex.: `C:\...` vs `/data`). O agendador rejeita outros caminhos com `INVALID_ARGUMENT` e o worker volta a verificar.
 - **Execução de um job (fase 2):** criar `results/<taskId>/<scheduledTime>/` → `docker rm -f job-<execId>` (contentor deixado por um worker que morreu) → lançar o contentor com docker-java → estado pelo código de saída (0 DONE, outro FAILED com o stderr) → remover o contentor. A diretoria depende só do `execId`, por isso uma reentrega reescreve-a.
-- **Fase 3 — máquina de estados replicada:** as operações são difundidas ao grupo `sched` com SAFE e aplicadas por todas as réplicas (incluindo a que enviou) pela ordem de entrega. SAFE e não AGREED porque o líder faz o ack de `results` depois de difundir o estado: com AGREED podia entregar, fazer o ack e falhar antes de os outros receberem (CD-06.2 p18).
+- **Fase 3 — máquina de estados replicada:** as operações são difundidas ao grupo `sched` com SAFE e aplicadas por todas as réplicas (incluindo a que enviou) pela ordem de entrega. SAFE e não AGREED porque o líder faz o ack de `results` depois de difundir o estado: com AGREED podia entregar, fazer o ack e falhar antes de os outros receberem.
 - **Fase 3 — liderança:** líder = nome mais baixo na vista, sem troca de mensagens; só com quórum (2 de 3). Ao ganhar a liderança liga o disparo e o consumo de `results`; ao perdê-la desliga-os e cancela o consumidor.
 - **Fase 3 — state transfer:** quem entra guarda as operações recebidas; cada membro antigo envia-lhe por unicast o snapshot tirado no momento da vista; instala o primeiro e aplica as operações guardadas. Até lá responde `UNAVAILABLE`.
 - **Falha da tarefa vs falha da infraestrutura:** uma tarefa que falha dá FAILED e não é repetida; se o Docker não responder, o job volta à fila sem publicar estado.
@@ -73,7 +73,7 @@ Imagem das tarefas (uma vez em cada máquina onde corram workers), na pasta `tp0
 docker build -t tp2-tasks:1.0 .
 ```
 
-RabbitMQ (CD-05.1 p21):
+RabbitMQ:
 
 ```bash
 docker run -d --hostname rabbithost --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:management
@@ -124,7 +124,7 @@ Evidências para o relatório: `dir /s data\results` (ou `ls -R /data/results`),
 
 ## Demonstrações da fase 3 (enunciado 5.6)
 
-Um daemon Spread a correr (lab07: WSL2 ou VM). As 3 réplicas na mesma máquina, com nomes e portos diferentes:
+Um daemon Spread a correr (WSL2 ou VM). As 3 réplicas na mesma máquina, com nomes e portos diferentes:
 
 ```bash
 java -jar schedulerApp/build/libs/schedulerApp-1.0-jar-with-dependencies.jar --mode spread --name s1 --port 9001 --reset-queues
@@ -151,4 +151,4 @@ Evidências para o relatório: logs das réplicas (vistas, `PASSOU A LÍDER`, `e
 
 ## O que fica para as fases seguintes
 
-- Fase 4: configuração, mais duas alterações de código já feitas: o agendador aceita `--data-root /data` para rejeitar no registo um `input_dir` que não existe, e o worker para o seu contentor quando termina (o job volta à fila). Em cada uma das 3 VMs: volume Gluster montado em `/data`, um daemon Spread (configuração do `spread-gcp-3vm.md` do lab07), uma réplica do agendador (`--mode spread --spread localhost:4803 --data-root /data`) e workers com `--data-root /data`. O RabbitMQ corre numa das VMs e as réplicas e os workers das outras ligam-se a ele com um utilizador próprio (`--rabbit amqp://user:pass@IP:5672`).
+- Fase 4: configuração, mais duas alterações de código já feitas: o agendador aceita `--data-root /data` para rejeitar no registo um `input_dir` que não existe, e o worker para o seu contentor quando termina (o job volta à fila). Em cada uma das 3 VMs: volume Gluster montado em `/data`, um daemon Spread (um segmento por daemon no `spread.conf`, com os IPs internos das 3 VMs), uma réplica do agendador (`--mode spread --spread localhost:4803 --data-root /data`) e workers com `--data-root /data`. O RabbitMQ corre numa das VMs e as réplicas e os workers das outras ligam-se a ele com um utilizador próprio (`--rabbit amqp://user:pass@IP:5672`).

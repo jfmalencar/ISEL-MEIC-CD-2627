@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.concurrent.TimeoutException;
 
 /**
- * Consome as filas jobs.&lt;tipo&gt; com ack manual (enunciado 3.3 e 4.2).
+ * Consome as filas jobs.&lt;tipo&gt; com ack manual.
  *
  * Por job: executa, publica o estado no exchange "results" (com confirmação do broker) e SÓ DEPOIS faz o ack.
  * Se o worker morrer antes do ack, o RabbitMQ reentrega o job a outro worker (at-least-once); se morrer depois
